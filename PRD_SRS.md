@@ -2,9 +2,9 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | 0.5 / 학습 묶음·성장 보상·학습 시간 표시 |
+| 문서 버전 | 0.6 / 첫 학습 선택·상태별 Home·학습 결과 요약 |
 | 작성일 | 2026-10-07 |
-| 최종 수정일 | 2026-10-16 |
+| 최종 수정일 | 2026-10-17 |
 | 제품명 | TurtleSign |
 | 플랫폼 | iOS · Android 모바일 앱 |
 | 대상 | 한국을 방문했거나 방문할 예정이며 한글을 대략 읽을 수 있는 외국인 |
@@ -437,6 +437,7 @@ MVP는 앱에 포함된 콘텐츠 팩, 기기 내 데이터 저장소, 화면·�
 | SCR-06 | Session result | 전체 화면 | 마지막 큐 항목 처리 완료 |
 | SCR-07 | Settings | 보조 전체 화면 | Home 상단 설정 |
 | SCR-09 | My turtle | 하단 탭 | 하단 탭, Home 성장 요약 |
+| SCR-12 | Choose your pack | 보조 전체 화면 | Practice 종료·Home 주요 CTA |
 | SCR-11 | Learning pack | 보조 전체 화면 | Home 학습 묶음·패스 예시 |
 | SCR-10 | Turtle Pass | 보조 전체 화면 | 잠금 화면·무료 한도·설정 |
 | SCR-08 | Content issue | 보조 전체 화면 | 학습 화면의 오류 정보 버튼 |
@@ -454,14 +455,18 @@ flowchart TD
   Launch[앱 실행] --> First{온보딩 완료?}
   First -->|아니오| W[SCR-01 Welcome]
   W --> P[SCR-02 Practice swipe]
-  P -->|Start learning 또는 Skip demo| S[SCR-05 Study]
+  P -->|Choose a learning pack 또는 Skip demo| Packs[SCR-12 Choose your pack]
+  Packs --> B[SCR-11 Learning pack]
+  B -->|Study| Guard
+  S[SCR-05 Study]
   First -->|예| H[SCR-03 Home]
   H <-->|하단 탭| R[SCR-04 Review]
   H -->|설정| G[SCR-07 Settings]
   G -->|초기화 요청| Reset[OVR-03 Reset progress]
   Reset -->|초기화 성공| W
   H -->|이어하기| S
-  H -->|학습 시작| Guard{진행 중 세션?}
+  H -->|묶음 선택| Packs
+  Packs -->|전체 간판 학습| Guard{진행 중 세션?}
   R -->|복습 시작| Guard
   Guard -->|없음| S
   Guard -->|있음| Replace[OVR-02 Replace session]
@@ -504,10 +509,10 @@ flowchart TD
 상단 뒤로가기와 `Try one card` → 설명 `Swipe up to reveal the meaning. Left or right to choose.` → 예시 사진 → 뜻 펼침 영역 → 두 평가 버튼 → 안내 및 시작 CTA.
 
 - 예시 표현은 `약국`, 뜻은 `Pharmacy`, 상황은 `A place to buy medicine.`이다.
-- 좌우 스와이프와 버튼 조작은 SCR-05와 같다. 예시는 어떤 방향이든 평가하면 중앙에 `Nice. Choose how familiar each sign feels.`를 표시하고 `Start learning`을 활성화한다.
+- 좌우 스와이프와 버튼 조작은 SCR-05와 같다. 예시는 어떤 방향이든 평가하면 중앙에 `Nice. Choose how familiar each sign feels.`를 표시하고 `Choose a learning pack`을 활성화한다.
 - 예시에서는 평가 이벤트·학습 상태·복습 예정일을 저장하지 않는다. 사진을 실제 세션에서 다시 만날 수 있다.
-- 첫 평가 전 CTA는 비활성화하며 보조 버튼 `Skip demo`는 항상 제공한다. Skip demo와 Start learning은 일반 세션을 생성하고 SCR-05로 이동한다.
-- 세션 생성과 `onboardingDone=true` 저장이 성공한 뒤 이동한다. 실패하면 현재 화면에서 재시도를 제공한다.
+- 첫 평가 전 주요 CTA는 비활성화하며 보조 버튼 `Skip demo & choose a pack`은 항상 제공한다. 두 경로 모두 SCR-12로 이동하며 세션을 생성하거나 무료 한도를 소비하지 않는다.
+- 연습 종료에서 `onboardingDone=true`만 저장한 뒤 SCR-12로 이동한다. 저장 실패 시 연습 화면에서 재시도한다. 무료 한도는 이후 실제 세션 생성 저장 성공 시에만 사용한다.
 - 첫 평가 뒤에는 예시를 더 넘기지 않는다. 방향별 설명 `Left: Learn again` / `Right: Know it`을 계속 보여준다.
 - 뒤로가기는 SCR-01. 온보딩 중 종료하면 다음 실행에서 SCR-01로 시작한다.
 
@@ -619,20 +624,20 @@ flowchart TD
 
 **목적:** 세션에서 수행한 자기평가를 요약하고 홈으로 돌아간다.
 
-위에서 아래로: 제목 → 총 평가 수 → 두 평가별 요약 → 조건부 건너뛰기 수 → 다음 복습 안내 → 되돌리기 → 주요 CTA.
+위에서 아래로: 작은 거북이 → 묶음 제목 → 유효 평가 수·Learn again 수 → 오늘 본 표현별 자기평가 → 다시 보고 싶은 표현 → 조건부 건너뛰기 수 → 무료 다음 학습/패스 먹이 시간 안내 → 되돌리기 → 주요 CTA. 상세는 18절을 따른다.
 
 | 요소 | 문구 | 규칙 |
 |---|---|---|
-| 제목 | `Session complete` | 정답·점수·레벨 표시 없음 |
-| 평가 수 | `You reviewed {rated} signs.` | 유효 평가 수 |
+| 제목 | `{packTitle}, explored.` 또는 `A few more signs explored.` | 정답·점수·숙달 판정 없음 |
+| 평가 수 | `{rated} signs explored · {learn} marked Learn again` | 유효 평가 수 |
 | 왼쪽 요약 | `Learn again · {learn}` | 유효 learn 이벤트 수 |
 | 오른쪽 요약 | `Know it · {know}` | 유효 know 이벤트 수 |
 | 건너뛰기 | `{skipped} signs skipped because content was unavailable.` | skipped > 0일 때만 |
-| 복습 안내 | `Next review: {date}` | 전체 학습 상태의 가장 이른 예정일. 이미 도래한 항목은 Today |
+| 표현 요약 | `Signs you explored` | 한국어 표현·Learn again/Marked familiar. 시험 점수와 구분 |
 | 되돌리기 | `Undo last choice` | 마지막 평가가 유효하고 권한이 유지된 경우 |
 | 주요 CTA | `Back to home` | 완료 세션의 되돌리기 권한 종료 후 Home |
 
-모든 큐 항목이 건너뛰어졌다면 제목은 `No signs reviewed`, 본문은 `The photos couldn't be loaded. Your learning progress hasn't changed.`로 변경한다. 평가 0건을 성공 학습으로 표시하지 않는다. 다음 예정일이 없으면 복습 안내는 숨긴다.
+모든 큐 항목이 건너뛰어졌다면 제목은 `No signs reviewed`, 본문은 `The photos couldn't be loaded. Your learning progress hasn't changed.`로 변경한다. 평가 0건을 성공 학습으로 표시하지 않는다. 무료는 다음 무료 학습 안내를, 패스는 오늘 먹이 진행을 표시한다.
 
 결과에서 새 세션 시작 버튼은 두지 않는다. 시스템 뒤로가기는 Back to home과 같다. 결과 직후 앱이 종료되면 다음 실행은 홈으로 가고 완료 세션은 재개하지 않는다.
 
@@ -895,3 +900,55 @@ SCR-10에서 혜택 문구뿐 아니라 첫날/30개 급여 후 성장 비교와
 | FR-26 | 가치 미리보기 | 성장 비교·묶음 예시 탐색이 실제 사용자 데이터를 바꾸지 않음 |
 
 추가 프레임: Home_learning-packs, Learning-pack_new, Learning-pack_seen, Learning-pack_daily-limit, Study_active-time, Study_food-earned, Turtle_first-feed, Turtle_story-5, Turtle_story-10, Turtle_evolution, Turtle_then-now, Turtle-pass_examples.
+
+
+## 18. 첫 학습 진입과 상태별 Home — 2026-10-17
+
+작업 브랜치는 `codex/first-learning-flow`다. 이번 변경은 첫 묶음 선택, Home 행동 우선순위, 학습 결과 요약이며 거북이 원본 리깅·배포 자동화는 포함하지 않는다. 기존 정책·콘텐츠 ID·저장 키·학습 이력을 유지한다.
+
+### 18.1 SCR-12 Choose your pack
+
+첫 진입: Welcome → Practice → Choose a learning pack / Skip demo & choose a pack → SCR-12 → 묶음 상세 → 실제 세션 시작. 연습 종료와 묶음 탐색·상세 미리보기에서는 무료 횟수를 차감하지 않는다. 온보딩 완료만 기록한다. 시작 전 앱을 종료하면 Home에서 다시 묶음을 고를 수 있다.
+
+상단 Back → `What would you like to read?` → 하루 무료 안내 → 기존 세션이 있으면 이어하기 링크 → 공항·이동·식사 묶음 → 한도 소비 시점 안내 → 선택적 전체 간판 학습. 묶음 밖의 기존 일상 표현은 하단 `Explore all signs`로 접근하며 하루 한도는 동일하게 공유한다. 첫 화면에서 자동으로 일반 학습을 시작하지 않는다.
+
+### 18.2 Home 우선순위
+
+주요 행동 카드는 한 번에 하나를 표시한다. 우선순위는 다음과 같다.
+
+| 순서 | 상태 | 주요 행동 | 보조 정보 |
+|---|---|---|---|
+| 1 | active 세션 있음 | Continue session | 묶음 이름·평가 수·남은 카드. 무료 이어하기 추가 차감 없음 |
+| 2 | 무료 오늘 한도 사용·active 없음 | 다음 묶음 미리보기 | 오늘 본 한국어 표현, 다음 무료 세션은 내일. 샘플 모두 소진 시 추가 콘텐츠가 필요함을 명시 |
+| 3 | 패스·먹이 보유·active 없음 | Visit & feed your turtle | 보유량. 자동 급여하지 않음. 다음 묶음 선택은 보조 |
+| 4 | 학습 가능·active 없음 | Choose a learning pack / Choose your next pack | 신규·유료 상태에 맞춘 설명 |
+| 5 | 무료 새 콘텐츠 소진 | Browse learning packs | 이미 본 표현과 패스 복습 안내. 내일 새 콘텐츠가 자동 생성된다고 약속하지 않음 |
+
+중단한 세션은 보유 먹이보다 우선한다. 패스 전용 active 세션이 남은 무료 사용자에게는 Continue with Turtle Pass를 표시하고 권한 검사 후 안내한다. 주요 카드 아래에 패스의 오늘 시간 진행, 패스 복습 진입, 묶음 탐색을 배치한다. 무료에게 학습과 관계없는 복습 CTA를 주요 행동으로 노출하지 않는다. 기존 사진 모음 장식은 Home에서 제거하여 선택지를 줄인다.
+
+### 18.3 SCR-06의 학습 내용 요약
+
+유효 rated 큐 항목만 원래 세션 순서대로 표시한다. 건너뛴 표현과 되돌려 pending인 표현은 요약하지 않는다. 실제 학습한 표현을 객관적으로 숙달했다고 표시하지 않는다.
+
+- 제목: 묶음 세션은 `{title}, explored.`, 전체 간판 세션은 `A few more signs explored.`
+- 요약: `{rated} signs explored · {learn} marked Learn again`.
+- 표현 목록: 한국어 원문과 `Learn again` / `Marked familiar` 자기평가 라벨.
+- 보조 안내: `Your choices, not a test score.`
+- learn 항목이 있으면 `You wanted another look at` 아래 한국어 표현을 묶어 표시한다. 무료에게 복습 실행 버튼·뜻·음성을 제공하지 않으며 패스 복습 포함 안내만 표시한다.
+- learn 항목이 없으면 이번에 Learn again을 선택하지 않았다고 표시한다. 정확도 100%·완전 숙달 등으로 표현하지 않는다.
+- 무료는 다음 학습 및 묶음 탐색 안내, 패스는 기존 실제 학습 시간/먹이 진행을 표시한다.
+- Undo 후 마지막 카드가 복구되고 다시 평가하면 결과도 현재 큐로 다시 계산한다. 결과→Home 이동 시 기존 undo 종료 정책을 유지한다.
+- 평가 0개·전부 skipped이면 `No signs reviewed.`와 기존 사진 실패 안내를 표시한다.
+
+Home의 ‘오늘 본 표현’은 완료 세션 referenceDate가 오늘인 경우만 표시하며 한국어 원문만 정적 칩으로 제공한다. 새 복습 세션을 만드는 기능이 아니다. 새 저장 필드는 도입하지 않고 기존 세션·평가 데이터로 계산한다.
+
+### 18.4 인수 기준
+
+| ID | 요구사항 | 검증 |
+|---|---|---|
+| FR-27 | 첫 묶음 선택 | 연습 종료·건너뛰기·상세 미리보기까지 session=null, 무료 사용 기록 없음. 실제 시작 후에만 기록 |
+| FR-28 | Home의 단일 주요 행동 | active+먹이이면 재개 우선, 무료 완료는 다음 학습 안내, 패스 먹이 0이면 다음 묶음 선택 |
+| FR-29 | 결과 내용·평가 구분 | 큐의 유효 표현과 learn 수 일치. skipped 제외, Undo/재평가 반영. 객관적 정답률 표시 없음 |
+| FR-30 | 호환성과 접근성 | 기존 진행 중 세션·먹이·무료 한도 보존. 320px에서도 탐색·CTA 접근 가능 |
+
+추가 프레임: Choose-pack_before-start, Home_first-choice, Home_resume-priority, Home_free-recap, Home_food-ready, Home_pass-next, Result_pack-recap, Result_revisit, Result_all-skipped.
