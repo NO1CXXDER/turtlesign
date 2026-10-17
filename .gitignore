@@ -1,0 +1,20 @@
+# Local dependencies and secrets
+node_modules/
+.env
+.env.*
+!.env.example
+
+# OS, Python, and editor caches
+.DS_Store
+__pycache__/
+*.py[cod]
+*.swp
+
+# Generated QA captures and scratch debugging
+prototype/qa/
+prototype/debug-touch.js
+
+# Duplicate downloads and draft source lists; the build uses *-web.jpg
+prototype/assets/photo-[0-9][0-9].jpg
+prototype/assets/journey-*.jpg
+prototype/assets/journey-sources-draft.json

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "exp_001",
+    "korean": "약국",
+    "english": "Pharmacy",
+    "context": "A place to buy medicine. Look for this word on pharmacy signs.",
+    "category": "Everyday services",
+    "photoIndex": 4,
+    "imageId": "photo-04.jpg",
+    "target": [
+      0.5,
+      0.16,
+      0.08,
+      0.43
+    ],
+    "alt": "Red and white lettering on a glass-fronted shop."
+  },
+  {
+    "id": "exp_002",
+    "korean": "품절",
+    "english": "Sold out",
+    "context": "An item is no longer available. This notice was photographed in 2020.",
+    "category": "Shops",
+    "photoIndex": 0,
+    "imageId": "photo-00.jpg",
+    "target": [
+      0.16,
+      0.15,
+      0.22,
+      0.38
+    ],
+    "alt": "A printed notice on a glass door beside vertical lettering."
+  },
+  {
+    "id": "exp_003",
+    "korean": "커피",
+    "english": "Coffee",
+    "context": "A familiar word to look for when you want a cup of coffee.",
+    "category": "Food & drink",
+    "photoIndex": 3,
+    "imageId": "photo-03.jpg",
+    "target": [
+      0.51,
+      0.02,
+      0.22,
+      0.115
+    ],
+    "alt": "A shop entrance with illuminated Korean lettering."
+  },
+  {
+    "id": "exp_004",
+    "korean": "자전거 보관소",
+    "english": "Bicycle parking",
+    "context": "A designated place to leave your bicycle.",
+    "category": "Travel & stays",
+    "photoIndex": 5,
+    "imageId": "photo-05.jpg",
+    "target": [
+      0.48,
+      0.46,
+      0.4,
+      0.052
+    ],
+    "alt": "A small roofed area with a blue sign."
+  },
+  {
+    "id": "exp_005",
+    "korean": "우체국",
+    "english": "Post office",
+    "context": "A place to send letters and parcels. This sign includes a place name.",
+    "category": "Everyday services",
+    "photoIndex": 6,
+    "imageId": "photo-06.jpg",
+    "target": [
+      0.834,
+      0.58,
+      0.032,
+      0.11
+    ],
+    "alt": "A public building with a tall red and white sign."
+  },
+  {
+    "id": "exp_006",
+    "korean": "역",
+    "english": "Station",
+    "context": "This word appears at the end of many station names, such as 서울역.",
+    "category": "Travel & stays",
+    "photoIndex": 7,
+    "imageId": "photo-07.jpg",
+    "target": [
+      0.49,
+      0.315,
+      0.084,
+      0.075
+    ],
+    "alt": "Large Korean letters near the top of a public building."
+  },
+  {
+    "id": "exp_007",
+    "korean": "동물원",
+    "english": "Zoo",
+    "context": "A place where you can see animals. The other letters are the zoo’s name.",
+    "category": "Travel & stays",
+    "photoIndex": 9,
+    "imageId": "photo-09.jpg",
+    "target": [
+      0.445,
+      0.61,
+      0.41,
+      0.19
+    ],
+    "alt": "A wooden entrance sign with animal illustrations."
+  },
+  {
+    "id": "exp_008",
+    "korean": "약",
+    "english": "Medicine",
+    "context": "This single character is often displayed outside a pharmacy.",
+    "category": "Shops",
+    "photoIndex": 4,
+    "imageId": "photo-04.jpg",
+    "target": [
+      0.7,
+      0.05,
+      0.23,
+      0.3
+    ],
+    "alt": "Large red Korean lettering on a glass storefront."
+  },
+  {
+    "id": "exp_009",
+    "korean": "정식",
+    "english": "Set meal",
+    "context": "A meal served with several dishes together. Try zooming in on the yellow sign.",
+    "category": "Food & drink",
+    "photoIndex": 2,
+    "imageId": "photo-02.jpg",
+    "target": [
+      0.4,
+      0.449,
+      0.035,
+      0.034
+    ],
+    "alt": "An alley lined with wooden buildings and vertical signs."
+  },
+  {
+    "id": "exp_010",
+    "korean": "환영합니다",
+    "english": "Welcome",
+    "context": "A friendly greeting that welcomes visitors to a place.",
+    "category": "Everyday services",
+    "photoIndex": 8,
+    "imageId": "photo-08.jpg",
+    "target": [
+      0.57,
+      0.39,
+      0.38,
+      0.2
+    ],
+    "alt": "Two lines of large Korean lettering on a stone-filled wall."
+  },
+  {
+    "id": "exp_011",
+    "korean": "출구",
+    "english": "Exit",
+    "context": "An exit leading outside. This photo shows an airport-area rail station exit, not terminal arrivals.",
+    "category": "Airport arrival",
+    "photoIndex": 11,
+    "imageId": "photo-11.jpg",
+    "target": [
+      0.498,
+      0.605,
+      0.025,
+      0.02
+    ],
+    "alt": "A yellow exit label on an airport cargo terminal station sign."
+  },
+  {
+    "id": "exp_012",
+    "korean": "공항",
+    "english": "Airport",
+    "context": "The airport part of 인천공항, the Korean name of Incheon Airport.",
+    "category": "Airport arrival",
+    "photoIndex": 10,
+    "imageId": "photo-10.jpg",
+    "target": [
+      0.445,
+      0.1,
+      0.143,
+      0.16
+    ],
+    "alt": "An airport station sign naming Incheon Airport Terminal 2."
+  },
+  {
+    "id": "exp_013",
+    "korean": "터미널",
+    "english": "Terminal",
+    "context": "A terminal building. The number before this word identifies the terminal.",
+    "category": "Airport arrival",
+    "photoIndex": 10,
+    "imageId": "photo-10.jpg",
+    "target": [
+      0.71,
+      0.12,
+      0.14,
+      0.16
+    ],
+    "alt": "A terminal number and Korean lettering on an airport station sign."
+  },
+  {
+    "id": "exp_014",
+    "korean": "서울역",
+    "english": "Seoul Station",
+    "context": "The name of Seoul Station, a destination shown on this airport train sign.",
+    "category": "Getting to your stay",
+    "photoIndex": 10,
+    "imageId": "photo-10.jpg",
+    "target": [
+      0.48,
+      0.76,
+      0.14,
+      0.12
+    ],
+    "alt": "The Seoul Station destination shown beside a direction arrow."
+  },
+  {
+    "id": "exp_015",
+    "korean": "공항버스",
+    "english": "Airport bus",
+    "context": "A bus serving the airport. This historical photo also includes a 2020 service notice; it is not current travel advice.",
+    "category": "Getting to your stay",
+    "photoIndex": 12,
+    "imageId": "photo-12.jpg",
+    "target": [
+      0.15,
+      0.18,
+      0.325,
+      0.066
+    ],
+    "alt": "An airport bus stop sign above a historical service notice."
+  }
+]
