@@ -1,6 +1,6 @@
 # TurtleSign · 인터랙티브 HTML 프로토타입
 
-현재 앱 표시 버전은 **0.9**, 설계 문서는 **0.9**이다. `../design.html`은 CSS·JavaScript·사진·캐릭터를 포함한 독립 HTML이며, 파일을 열어 체험할 때 빌드나 의존성 설치가 필요 없다. 현재 브라우저 기능 검증은 Google Chrome 기준이다. Safari·모바일 실기기 호환은 별도 검증한다.
+현재 앱 표시 버전은 **0.10**, 설계 문서는 **0.10**이다. `../design.html`은 CSS·JavaScript·사진·캐릭터를 포함한 독립 HTML이며, 파일을 열어 체험할 때 빌드나 의존성 설치가 필요 없다. 현재 브라우저 기능 검증은 Google Chrome 기준이다. Safari·모바일 실기기 호환은 별도 검증한다.
 
 제품 정책과 화면 명세는 [통합 PRD·SRS](../PRD_SRS.md), 미구현 개선점은 [개선 목록](../IMPROVEMENTS.md), 실행할 검증 목록은 [루트 README](../README.md)를 따른다.
 
@@ -27,7 +27,7 @@
 | 저장 | schema=1 단일 localStorage 레코드 | 계정·서버·기기 간 동기화·백업 복원 없음 |
 | 결제 | pass boolean으로 체험 전환 | 실제 결제·구매 복원·만료 검증 없음 |
 | 계측 | 평가·되돌리기 이벤트 | 전체 파일럿 행동 이벤트·제품 효과 측정 없음 |
-| 버전 | 앱 0.9, 콘텐츠 버전 문자열 1.1 | Settings의 15 signs 표기는 실제 17개와 불일치. IMP-01에서 추적 |
+| 버전 | 앱 0.10, 콘텐츠 버전 문자열 1.1 | Settings의 15 signs 표기는 실제 17개와 불일치. IMP-01에서 추적 |
 | 콘텐츠 업데이트 | 기존 ID·큐 보존, 알 수 없는 큐 ID는 읽기 오류 | 삭제 항목별 복구·세션별 콘텐츠 버전 스냅샷은 미구현 |
 
 사진·뜻·평가·복습은 외부 요청 없이 동작하며 사진 출처 링크를 누르면 외부 페이지로 이동한다. 로컬 파일과 localhost는 같은 학습 저장소로 간주하지 않는다. 브라우저 데이터 삭제·기기 변경 시 기록 보존은 보장하지 않는다.
@@ -75,7 +75,7 @@ python3 prototype/build.py
 
 원본 수정 후 `python3 prototype/build.py`로 루트 design.html을 다시 생성해 함께 커밋한다. 파일 체험은 별도 서버가 필요 없다.
 
-현재 정책 검증은 루트 README의 pass / pass-edge / growth / journey / first-flow / readability-growth / sync-timer / recovery-schedule와 사진 도입 Python 테스트를 사용한다. `qa.js`는 초기 정책 기준의 참고용 스크립트이며 현재 합격 판정에 사용하지 않는다. 캡처 `qa/`는 Git에서 제외한다. 각 검증은 별도 브라우저 환경을 사용한다.
+현재 정책 검증은 루트 README의 pass / pass-edge / growth / journey / first-flow / readability-growth / sync-timer / recovery-schedule / progress-guards와 사진 도입 Python 테스트를 사용한다. `qa.js`는 초기 정책 기준의 참고용 스크립트이며 현재 합격 판정에 사용하지 않는다. 캡처 `qa/`는 Git에서 제외한다. 각 검증은 별도 브라우저 환경을 사용한다.
 
 Chrome 기능 검증 통과와 정식 NFR 충족을 구분한다. 실기기 성능·음성 품질·200% 글자 확대·VoiceOver/TalkBack·접근성 대비·학습 효과는 별도로 검증해야 한다. 화면 바로가기의 Result는 레이아웃 시연이며 실제 완료 검증은 학습 큐를 끝내는 흐름으로 수행한다.
 
@@ -87,3 +87,12 @@ Result/Home의 Retry unavailable photos는 완료 세션의 사진 오류 항목
 Result는 자기평가 옆에 다음 복습 날짜와 반복 이유를 표시한다. 무료는 일정 참고만 가능하고 뜻·음성·복습 실행은 잠긴다. 새 평가는 실제 평가 순간의 현지 날짜에 +1/+3/+7/+14일을 더하고 ratedAt/ratingDate를 이벤트에 저장한다. 기존 예정일을 소급 변경하지 않으며 Undo는 이전 상태로 복구한다.
 
 공항 기본 큐는 공항 → 환승 → 출구 → 공항버스 → 터미널 → 타는 곳으로, 같은 사진이 연속하지 않는다. 기존 저장 큐·표현 ID·사진 인덱스는 유지한다. recovery-schedule-qa.cjs는 일부/전체 사진 오류·구버전 skipped·실패 재시도·날짜 변경·패스 권한·자정의 복습 간격·Undo를 검증한다.
+
+
+## v0.10 읽기 실패 보호·일일 단계·무료 안내
+
+readFailure에서는 공통 save 함수가 일반 저장을 차단한다. Settings에서 재읽기·명시적 초기화·버전/출처만 제공한다. 시연 도구도 저장 차단을 우회하지 않으며 초기화는 확인창을 거친다. 읽지 못한 체험 권한은 초기화 시 Free로 복귀한다고 안내한다. 정상 초기화는 기존 패스를 유지한다.
+
+표현별 lastKnownAdvanceDate로 같은 현지 날짜의 단계 증가를 한 번으로 제한한다. 추가 Know it은 예정일을 유지한다. Learn again은 0단계·다음 날로 당기며 이미 그날 증가했다면 이후 Know it도 그 상태를 유지한다. 구버전은 마지막 know 평가 시각의 현지 날짜를 사용하고 Undo는 날짜 필드까지 복원한다.
+
+무료 묶음은 all-seen/daily-used/new-signs 상태별 문구와 CTA를 제공한다. 모두 본 묶음은 Choose another pack이 주요 행동이며 복습 패스 안내는 보조다. progress-guards-qa.cjs가 손상 기록 보존·초기화 실패/재시도·재읽기·일일 증가·무료 묶음 상태를 검증한다.
