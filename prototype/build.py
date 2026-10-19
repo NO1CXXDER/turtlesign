@@ -20,12 +20,14 @@ rows=[
 ('터미널','Terminal','A terminal building. The number before this word identifies the terminal.','Airport arrival',10,[.71,.12,.14,.16],'A terminal number and Korean lettering on an airport station sign.'),
 ('서울역','Seoul Station','The name of Seoul Station, a destination shown on this airport train sign.','Getting to your stay',10,[.48,.76,.14,.12],'The Seoul Station destination shown beside a direction arrow.'),
 ('공항버스','Airport bus','A bus serving the airport. This historical photo also includes a 2020 service notice; it is not current travel advice.','Getting to your stay',12,[.15,.18,.325,.066],'An airport bus stop sign above a historical service notice.'),
+('환승','Transfer','Follow this sign when changing to a connecting flight. This photo shows an airport transfer sign.','Airport arrival',13,[.774,.389,.029,.024],'White Korean lettering below Transfer on a green overhead sign.'),
+('타는 곳','Boarding point','The place to board a vehicle. On this sign it identifies where to board the airport bus. The dated notice below is historical.','Airport arrival',12,[.52,.178,.31,.065],'Large Korean lettering after 공항버스 on a bus stop sign.'),
 ]
 cards=[]
 for i,(ko,en,ctx,cat,photo,target,alt) in enumerate(rows):
     cards.append(dict(id=f'exp_{i+1:03}',korean=ko,english=en,context=ctx,category=cat,photoIndex=photo,imageId=photos[photo]['file'],target=target,alt=alt))
 bundles=[
- dict(id='airport',title='Airport arrival',subtitle='Find your way after landing.',goal='Recognize airport, terminal and exit signs.',cover=10,expressions=['exp_012','exp_013','exp_011'],icon='plane',color='blue'),
+ dict(id='airport',title='Airport arrival',subtitle='Find your way after landing.',goal='Recognize airport, terminal, exit, transfer and bus boarding signs.',cover=10,expressions=['exp_012','exp_013','exp_011','exp_016','exp_015','exp_017'],icon='plane',color='blue'),
  dict(id='getting-around',title='Getting to your stay',subtitle='Read the signs on your way into the city.',goal='Recognize station names and airport bus signs.',cover=7,expressions=['exp_006','exp_014','exp_015'],icon='train',color='green'),
  dict(id='first-meal',title='Your first meal',subtitle='Spot a set meal and a coffee stop.',goal='Recognize set-meal and coffee signs.',cover=2,expressions=['exp_009','exp_003'],icon='bowl',color='amber'),
 ]
@@ -34,7 +36,7 @@ html=(root/'template.html').read_text().replace('__CSS__',(root/'styles.css').re
 logo='data:image/svg+xml;base64,'+base64.b64encode((root/'assets/turtle-logo.svg').read_bytes()).decode()
 html=html.replace('__TURTLE_LOGO__',logo)
 mascot='data:image/png;base64,'+base64.b64encode((root/'assets/turtle-mascot-v1.png').read_bytes()).decode()
-html=html.replace('__TURTLE_MASCOT__',mascot)
+html=html.replace('__TURTLE_MASCOT__',mascot).replace('__PHOTO_COUNT__',str(len(photos))).replace('__CARD_COUNT__',str(len(cards)))
 (root.parent/'design.html').write_text(html)
 (root/'assets/content.json').write_text(json.dumps([{k:v for k,v in c.items() if k!='photo'} for c in cards],ensure_ascii=False,indent=2))
 print(f'design.html built: {len(html.encode())/1024/1024:.2f} MB, {len(cards)} expressions, {len(photos)} embedded photos')

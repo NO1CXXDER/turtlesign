@@ -1,0 +1,38 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+(async()=>{
+ const browser=await chromium.launch({headless:true,channel:'chrome'});
+ const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ const p=await context.newPage(),url=pathToFileURL(path.resolve('design.html')).href,key='sign-korean-design-v02',errors=[];
+ const click=(page,a)=>page.locator(`[data-action="${a}"]:not(:disabled)`).first().click();
+ const stored=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ for(const page of [p])page.on('pageerror',e=>errors.push(e.message));
+ await p.goto(url);await p.evaluate(k=>{const s=SignKorean.getState();s.pass=true;s.onboardingDone=true;s.turtle={food:3,fed:0};localStorage.setItem(k,JSON.stringify(s))},key);await p.reload();
+ const q=await context.newPage();q.on('pageerror',e=>errors.push(e.message));await q.goto(url);
+ await q.locator('#sync-notice:not([hidden])').waitFor();
+ await click(p,'turtle');await click(p,'feed');await p.locator('.reward-art').waitFor();await click(p,'cancel');
+ assert.deepEqual((await stored()).turtle,{food:2,fed:1});
+ await click(q,'settings');await click(q,'toggle-audio');
+ assert.deepEqual((await stored()).turtle,{food:2,fed:1});assert.equal((await stored()).autoAudio,false);
+ await q.locator('#overlay-root [data-action="sync-control"]').click();
+ await q.waitForFunction(()=>document.getElementById('sync-notice').hidden);
+ assert.deepEqual(await q.evaluate(()=>SignKorean.getState().turtle),{food:2,fed:1});
+ await click(q,'settings');await click(q,'toggle-audio');assert.equal((await stored()).autoAudio,true);
+ await click(p,'feed');await p.locator('#overlay-root [data-action="sync-control"]').waitFor();
+ assert.deepEqual((await stored()).turtle,{food:2,fed:1});
+ await p.locator('#overlay-root [data-action="sync-control"]').click();await p.waitForFunction(()=>document.getElementById('sync-notice').hidden);
+ await click(p,'turtle');await click(p,'feed');await p.locator('.reward-art').waitFor();assert.deepEqual((await stored()).turtle,{food:1,fed:2});await click(p,'cancel');
+ await q.close();await context.close();
+ const timerContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}),t=await timerContext.newPage();t.on('pageerror',e=>errors.push(e.message));await t.clock.install();await t.goto(url);await t.evaluate(k=>{const s=SignKorean.getState();s.pass=true;s.onboardingDone=true;localStorage.setItem(k,JSON.stringify(s))},key);await t.reload();await click(t,'packs');await t.locator('[data-bundle="airport"]').click();await click(t,'start-bundle');
+ await t.clock.runFor(31000);assert.equal(await t.locator('.study-time').getAttribute('data-timer-state'),'paused');
+ await t.screenshot({path:'prototype/qa/study-timer-paused.png'});
+ await t.locator('#swipe-card').click();await t.clock.runFor(3000);assert.equal(await t.locator('.study-time').getAttribute('data-timer-state'),'active');const day=await t.evaluate(()=>SignKorean.dateKey()),readTimer=()=>t.evaluate(k=>JSON.parse(localStorage.getItem(k)),key),ms=(await readTimer()).daily[day].activeMs;
+ assert.ok(ms>0);await t.clock.runFor(40000);assert.equal(await t.locator('.study-time').getAttribute('data-timer-state'),'paused');const idle=(await readTimer()).daily[day].activeMs;await t.clock.runFor(5000);assert.equal((await readTimer()).daily[day].activeMs,idle);
+ await click(t,'zoom');await t.clock.runFor(5000);assert.equal((await readTimer()).daily[day].activeMs,idle);await click(t,'cancel');
+ assert.deepEqual(errors,[]);await timerContext.close();
+ // Without Web Locks, an outdated snapshot must still be rejected before a write.
+ const fallback=await browser.newContext();await fallback.addInitScript(()=>Object.defineProperty(navigator,'locks',{value:undefined}));const f=await fallback.newPage();await f.goto(url);await f.evaluate(k=>{const s=SignKorean.getState();s.onboardingDone=true;s.pass=true;localStorage.setItem(k,JSON.stringify(s))},key);await f.reload();await click(f,'settings');await f.evaluate(k=>{const s=SignKorean.getState();s.turtle={food:8,fed:7};localStorage.setItem(k,JSON.stringify(s))},key);await click(f,'toggle-audio');assert.deepEqual(await f.evaluate(k=>JSON.parse(localStorage.getItem(k)).turtle,key),{food:8,fed:7});await f.locator('#overlay-root [data-action="sync-control"]').click();assert.deepEqual(await f.evaluate(()=>SignKorean.getState().turtle),{food:8,fed:7});
+ await fallback.close();await browser.close();console.log('PASS: two-tab feed/settings preservation, explicit control handoff, stale writes blocked, snapshot fallback, paused/resumed/idle/modal timer.');
+})().catch(e=>{console.error(e);process.exit(1)});

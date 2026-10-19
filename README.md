@@ -28,6 +28,8 @@ node prototype/growth-qa.cjs
 node prototype/journey-qa.cjs
 node prototype/first-flow-qa.cjs
 node prototype/readability-growth-qa.cjs
+node prototype/sync-timer-qa.cjs
+python3 -m unittest discover -s prototype -p test_fetch_assets.py
 ```
 
 테스트는 별도의 브라우저 컨텍스트를 사용합니다. 캡처 결과 `prototype/qa/`는 Git에 포함하지 않습니다. 기존 `prototype/qa.js`는 초기 학습 흐름 검증 스크립트로 현재 권한 정책과 일부 기대값이 다릅니다.
@@ -42,3 +44,16 @@ node prototype/readability-growth-qa.cjs
 ## 자산
 
 사진별 저작자·원본 링크·이용 조건은 `prototype/assets/sources.json` 및 앱의 Photo credits 화면에 기록되어 있습니다. 거북이 로고와 캐릭터는 이 프로젝트의 디자인 자산입니다. 사진의 개별 라이선스가 저장소 전체에 적용되는 것은 아닙니다.
+
+
+## 사진 추가
+
+기본 실행은 현재 목록 검증만 수행합니다. 새 사진은 Commons 파일 제목으로 명시적으로 추가합니다. 기존 사진 순서·메타데이터·파일은 유지합니다.
+
+```sh
+python3 prototype/fetch_assets.py
+python3 prototype/fetch_assets.py --add-title 'Commons photo title.jpg' --width 2000
+python3 prototype/build.py
+```
+
+새 사진은 표시 글자·목표 영역·맥락을 확인한 뒤 `prototype/build.py`에 표현을 추가합니다. 도구는 사진 추가를 한 번에 하나씩 실행하며, 기존 사진의 자동 갱신은 하지 않습니다.

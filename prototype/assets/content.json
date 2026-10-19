@@ -238,5 +238,37 @@
       0.066
     ],
     "alt": "An airport bus stop sign above a historical service notice."
+  },
+  {
+    "id": "exp_016",
+    "korean": "환승",
+    "english": "Transfer",
+    "context": "Follow this sign when changing to a connecting flight. This photo shows an airport transfer sign.",
+    "category": "Airport arrival",
+    "photoIndex": 13,
+    "imageId": "photo-13.jpg",
+    "target": [
+      0.774,
+      0.389,
+      0.029,
+      0.024
+    ],
+    "alt": "White Korean lettering below Transfer on a green overhead sign."
+  },
+  {
+    "id": "exp_017",
+    "korean": "타는 곳",
+    "english": "Boarding point",
+    "context": "The place to board a vehicle. On this sign it identifies where to board the airport bus. The dated notice below is historical.",
+    "category": "Airport arrival",
+    "photoIndex": 12,
+    "imageId": "photo-12.jpg",
+    "target": [
+      0.52,
+      0.178,
+      0.31,
+      0.065
+    ],
+    "alt": "Large Korean lettering after 공항버스 on a bus stop sign."
   }
 ]
