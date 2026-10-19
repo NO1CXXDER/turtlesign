@@ -27,6 +27,7 @@ node prototype/pass-edge-qa.cjs
 node prototype/growth-qa.cjs
 node prototype/journey-qa.cjs
 node prototype/first-flow-qa.cjs
+node prototype/readability-growth-qa.cjs
 ```
 
 테스트는 별도의 브라우저 컨텍스트를 사용합니다. 캡처 결과 `prototype/qa/`는 Git에 포함하지 않습니다. 기존 `prototype/qa.js`는 초기 학습 흐름 검증 스크립트로 현재 권한 정책과 일부 기대값이 다릅니다.
