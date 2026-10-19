@@ -27,7 +27,7 @@ cards=[]
 for i,(ko,en,ctx,cat,photo,target,alt) in enumerate(rows):
     cards.append(dict(id=f'exp_{i+1:03}',korean=ko,english=en,context=ctx,category=cat,photoIndex=photo,imageId=photos[photo]['file'],target=target,alt=alt))
 bundles=[
- dict(id='airport',title='Airport arrival',subtitle='Find your way after landing.',goal='Recognize airport, terminal, exit, transfer and bus boarding signs.',cover=10,expressions=['exp_012','exp_013','exp_011','exp_016','exp_015','exp_017'],icon='plane',color='blue'),
+ dict(id='airport',title='Airport arrival',subtitle='Find your way after landing.',goal='Recognize airport, terminal, exit, transfer and bus boarding signs.',cover=10,expressions=['exp_012','exp_016','exp_011','exp_015','exp_013','exp_017'],icon='plane',color='blue'),
  dict(id='getting-around',title='Getting to your stay',subtitle='Read the signs on your way into the city.',goal='Recognize station names and airport bus signs.',cover=7,expressions=['exp_006','exp_014','exp_015'],icon='train',color='green'),
  dict(id='first-meal',title='Your first meal',subtitle='Spot a set meal and a coffee stop.',goal='Recognize set-meal and coffee signs.',cover=2,expressions=['exp_009','exp_003'],icon='bowl',color='amber'),
 ]

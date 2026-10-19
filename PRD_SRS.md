@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | 0.8.1 / 구현 대조·화면 명세 및 추적 정리 (문서 개정) |
+| 문서 버전 | 0.9 / 사진 실패 복구·평가일 복습·일정 안내 |
 | 작성일 | 2026-10-07 |
 | 최종 수정일 | 2026-10-19 |
 | 제품명 | TurtleSign |
@@ -11,7 +11,7 @@
 | 핵심 경험 | 실제 간판 사진을 보고 의미를 익히며 좌우 스와이프로 학습 상태를 표시 |
 | 문서 목적 | 제품 의도, MVP 범위, 구현 요구사항, 검증 기준, 화면별 설계 명세를 하나의 기준 문서로 관리 |
 
-이 문서는 정식 모바일 앱의 목표 요구사항과 현재 HTML 프로토타입의 설계를 함께 관리한다. **문서 버전 0.8.1, HTML 앱 표시 버전 0.8**이다. 이번 개정은 문서 정리이며 앱 동작을 변경하지 않는다.
+이 문서는 정식 모바일 앱의 목표 요구사항과 현재 HTML 프로토타입의 설계를 함께 관리한다. **문서 버전 0.9, HTML 앱 표시 버전 0.9**이다. 사진 실패 세션 복구·복습 일정 안내·실제 평가일 기준 계산·공항 카드 배치를 반영한다.
 
 화면설계자는 **12절 공통 규칙 → 13절 화면 목록·흐름 → 14절 화면별 상세 → 15절 프레임 체크리스트** 순서로 읽는다. 성장·묶음·Home·사진 확대·저장 보호의 세부 상태는 16~20절에서 확인한다. 각 절은 현재 확정 정책을 따르며, 변경 시 앞부분의 요약·표도 함께 갱신한다.
 
@@ -152,14 +152,14 @@
 
 | 평가 | 기록 변경 | 다음 예정일 |
 |---|---|---|
-| 왼쪽 | 연속 ‘알아요’ 횟수를 0으로 변경, 어려움 상태 설정 | 평가 기준 학습일 + 1일 |
+| 왼쪽 | 연속 ‘알아요’ 횟수를 0으로 변경, 어려움 상태 설정 | 실제 평가 현지 날짜 + 1일 |
 | 오른쪽 1회 연속 | 연속 횟수 1 | + 3일 |
 | 오른쪽 2회 연속 | 연속 횟수 2 | + 7일 |
 | 오른쪽 3회 이상 연속 | 연속 횟수 증가 | + 14일 |
 
 - 예정일이 도래한 표현은 복습 후보가 된다. 오른쪽으로 넘겨도 복습 대상에서 영구 삭제하지 않는다.
-- 세션 시작 시 기기의 현지 날짜를 기준 학습일로 고정한다. 세션 도중 자정이나 시간대가 바뀌어도 그 세션의 계산 기준은 유지한다.
-- 다음 세션에서는 현재 현지 날짜로 예정일 도래 여부를 판단한다. 해외 이동으로 복습이 하루 앞당겨지거나 늦춰질 수 있으며 MVP에서 별도 보정하지 않는다.
+- 복습 예정일은 각 카드를 실제 평가한 순간의 기기 현지 날짜에 +1/+3/+7/+14일을 더한다. 자정·장기 중단 후에도 새 평가 시점의 날짜로 계산한다. session.referenceDate는 세션 생성 날짜와 기존 무료 한도 기록을 위한 값으로 유지하며 복습 계산에 사용하지 않는다. 이미 저장한 예정일을 일괄 재계산하지 않는다.
+- 복습 후보는 현재 현지 날짜로 예정일 도래 여부를 판단한다. 해외 이동으로 복습이 하루 앞당겨지거나 늦춰질 수 있으며 MVP에서 별도 보정하지 않는다.
 - 거북패스의 복습 탭 ‘어려운 표현 다시 보기’는 예정일 전에도 실행할 수 있다. 이때 평가도 위 규칙대로 다음 예정일을 갱신한다.
 
 ### 4.5 세션 구성 규칙
@@ -248,7 +248,7 @@ MVP는 앱에 포함된 콘텐츠 팩, 기기 내 데이터 저장소, 화면·�
 | ContentRights | `imageId`, `source`, `permissionRef`, `reviewStatus` | 제작용 메타데이터. 사용 권한과 검수 완료를 추적 |
 | LearningState | `expressionId`, `lastRating`, `knownStreak`, `dueDate`, `lastRatedAt` | 기기 내 현재 상태. 미학습은 레코드 없음 |
 | Session | `sessionId`, `mode`, `originTab`, `referenceDate`, `contentVersion`, `queue`, `cursor`, `status`, `undoSnapshot` | 모드는 normal/review_due/review_difficult. originTab은 Home/Review. 큐 항목은 표현·이미지 ID와 pending/rated/skipped 상태·건너뛰기 사유 포함. 세션 상태는 active/completed/ended |
-| RatingEvent | `eventId`, `sessionId`, `position`, `expressionId`, `rating`, `ratedAt`, `reverted` | 평가값은 learn/know. 되돌린 이벤트는 유효 집계에서 제외 |
+| RatingEvent | `eventId`, `sessionId`, `position`, `expressionId`, `rating`, `ratedAt`, `ratingDate`, `reverted` | 평가값은 learn/know. 되돌린 이벤트는 유효 집계에서 제외 |
 | Entitlement | `status`, `source`, `verifiedAt`, `expiresAt` | active/free. HTML은 demo, 정식은 결제 검증 결과 |
 | DailyActivity | `date`, `activeMs`, `foodGranted`, `freeSessionId` | 날짜별 무료 시작 최대 1개·먹이 지급 최대 1개 |
 | Turtle | `foodBalance`, `totalFed`, `feedEvents` | 음수 불가. level=1+floor(totalFed/30), 급여 이벤트 고유 ID |
@@ -273,6 +273,7 @@ MVP는 앱에 포함된 콘텐츠 팩, 기기 내 데이터 저장소, 화면·�
 - 사진 누락·손상 시 오류 안내와 건너뛰기를 제공하고 해당 표현의 평가를 저장하지 않는다.
 - 음성 오류는 뜻 확인과 스와이프를 막지 않는다. 재생 불가 상태와 재시도를 제공한다.
 - 학습 기록 손상 시 자동으로 전체 기록을 삭제하지 않는다. 오류를 알리고 사용자가 명시적으로 초기화할 수 있게 한다.
+- 사진 오류로 건너뛴 항목은 같은 세션에서 재시도할 수 있다. 무료 추가 세션이나 이미 평가한 표현의 복습으로 취급하지 않는다. 22.1 참조.
 - 건너뛴 큐 항목도 세션에 저장한다. 완료 평가 수는 유효 평가만 집계하고 건너뛰기 수는 별도 표시한다. 되돌리기는 직전 평가 항목만 pending으로 복원하며 이미 건너뛴 항목은 유지한다.
 
 ## 8. 비기능 요구사항
@@ -326,7 +327,7 @@ MVP는 앱에 포함된 콘텐츠 팩, 기기 내 데이터 저장소, 화면·�
 | AT-02 | 짧은 드래그·수직 드래그·연속 터치·취소에서 잘못된 평가가 저장되지 않음 | FR-05~06 |
 | AT-03 | 왼쪽·오른쪽·마지막 카드 평가 각각 되돌린 후 날짜·횟수·커서 복원 | FR-07, FR-10, NFR-03 |
 | AT-04 | 평가 저장 전후 강제 종료와 재실행, 중복 없이 재개 및 되돌리기 | FR-09, NFR-03 |
-| AT-05 | 학습일과 연속 횟수를 고정하여 +1/+3/+7/+14일과 날짜 경계 검증 | FR-10 |
+| AT-05 | 실제 평가 날짜와 연속 횟수로 +1/+3/+7/+14일 계산, 장기 중단·자정 경계·Undo 복원 검증 | FR-10 |
 | AT-06 | 후보 0·1·9·10·11개에서 큐 구성, 표현 중복 없음, 빈 상태 정상 | FR-08, FR-11 |
 | AT-07 | 비행기 모드에서 설치된 전체 팩을 사진·음성 포함 학습 | FR-14, NFR-04 |
 | AT-08 | 200% 글자 크기·화면 읽기·움직임 감소에서 버튼만으로 세션 완료 | FR-12, NFR-05~08 |
@@ -563,7 +564,8 @@ flowchart TD
 |---|---|---|
 | 진행 중 세션 있음 | `Continue session` | 묶음 이름·평가/남은 수. 보유 먹이보다 우선하며 재개는 무료 횟수 추가 없음 |
 | 패스 세션이 남은 무료 사용자 | `Continue with Turtle Pass` | 세션 보존, 패스 안내로 연결 |
-| 무료 오늘 한도 사용·active 없음 | 다음 묶음 미리보기 | 완료 세션의 한국어 요약·다음 무료 날짜·패스 안내. 복습 실행 불가 |
+| 완료 세션에 사진 오류 항목 있음 | `Retry unavailable photos` | 허용된 기존 세션의 실패 항목만 복구, 평가·한도 보존 |
+| 무료 오늘 한도 사용·실패 항목 없음 | 다음 묶음 미리보기 | 완료 세션의 한국어 요약·다음 무료 날짜·패스 안내. 복습 실행 불가 |
 | 패스·먹이 보유·active 없음 | `Visit & feed your turtle` | 보유 먹이 수, 자동 급여하지 않음 |
 | 학습 가능한 새 표현 있음 | `Choose a learning pack` / `Choose your next pack` | SCR-12. 이 단계에서는 새 세션·무료 차감 없음 |
 | 무료 새 표현 소진 | `Browse learning packs` | 추가 콘텐츠가 필요함을 안내. 내일 새 콘텐츠 생성을 약속하지 않음 |
@@ -894,7 +896,7 @@ My turtle의 전용 성장 영역을 30칸으로 나눈다. 첫 거북이의 시
 
 | bundleId | 표시 이름 | 학습 목표 | HTML 표현 |
 |---|---|---|---|
-| airport | Airport arrival | 공항·터미널·출구·환승·버스 승차 안내 알아보기 | 공항, 터미널, 출구, 환승, 공항버스, 타는 곳 |
+| airport | Airport arrival | 공항·터미널·출구·환승·버스 승차 안내 알아보기 | 공항, 환승, 출구, 공항버스, 터미널, 타는 곳 |
 | getting-around | Getting to your stay | 시내 이동 중 역 이름과 공항버스 표기 알아보기 | 역, 서울역, 공항버스 |
 | first-meal | Your first meal | 식사·음료 간판 알아보기 | 정식, 커피 |
 
@@ -971,10 +973,11 @@ SCR-10에서 혜택 문구뿐 아니라 첫날/30개 급여 후 성장 비교와
 | 순서 | 상태 | 주요 행동 | 보조 정보 |
 |---|---|---|---|
 | 1 | active 세션 있음 | Continue session | 묶음 이름·평가 수·남은 카드. 무료 이어하기 추가 차감 없음 |
-| 2 | 무료 오늘 한도 사용·active 없음 | 다음 묶음 미리보기 | 오늘 본 한국어 표현, 다음 무료 세션은 내일. 샘플 모두 소진 시 추가 콘텐츠가 필요함을 명시 |
-| 3 | 패스·먹이 보유·active 없음 | Visit & feed your turtle | 보유량. 자동 급여하지 않음. 다음 묶음 선택은 보조 |
-| 4 | 학습 가능·active 없음 | Choose a learning pack / Choose your next pack | 신규·유료 상태에 맞춘 설명 |
-| 5 | 무료 새 콘텐츠 소진 | Browse learning packs | 이미 본 표현과 패스 복습 안내. 내일 새 콘텐츠가 자동 생성된다고 약속하지 않음 |
+| 2 | 완료 세션에 사진 오류 항목 있음 | `Retry unavailable photos` | 허용된 기존 세션의 실패 항목만 복구, 평가·한도 보존 |
+| 무료 오늘 한도 사용·실패 항목 없음 | 다음 묶음 미리보기 | 오늘 본 한국어 표현, 다음 무료 세션은 내일. 샘플 모두 소진 시 추가 콘텐츠가 필요함을 명시 |
+| 4 | 패스·먹이 보유·active 없음 | Visit & feed your turtle | 보유량. 자동 급여하지 않음. 다음 묶음 선택은 보조 |
+| 5 | 학습 가능·active 없음 | Choose a learning pack / Choose your next pack | 신규·유료 상태에 맞춘 설명 |
+| 6 | 무료 새 콘텐츠 소진 | Browse learning packs | 이미 본 표현과 패스 복습 안내. 내일 새 콘텐츠가 자동 생성된다고 약속하지 않음 |
 
 중단한 세션은 보유 먹이보다 우선한다. 패스 전용 active 세션이 남은 무료 사용자에게는 Continue with Turtle Pass를 표시하고 권한 검사 후 안내한다. 주요 카드 아래에 패스의 오늘 시간 진행, 패스 복습 진입, 묶음 탐색을 배치한다. 무료에게 학습과 관계없는 복습 CTA를 주요 행동으로 노출하지 않는다. 기존 사진 모음 장식은 Home에서 제거하여 선택지를 줄인다.
 
@@ -1057,7 +1060,7 @@ Home의 ‘오늘 본 표현’은 완료 세션 referenceDate가 오늘인 경�
 
 ### 20.3 공항 묶음 확장
 
-Airport arrival은 아래 6개 표현을 순서대로 제공한다. 기존 표현 ID와 사진 인덱스를 유지하고 새 표현은 끝에 추가한다. 전체 콘텐츠는 **17표현·14사진**이다.
+Airport arrival의 새 세션 기본 순서는 공항 → 환승 → 출구 → 공항버스 → 터미널 → 타는 곳이다. 아래 표는 표현 정의이며 순서는 이 목록을 따른다. 같은 사진의 카드가 연속하지 않게 배치한다. 무료의 학습 완료 항목 제외·패스의 미학습 우선 적용 시 실제 큐는 달라질 수 있다. 기존 저장 큐의 순서는 바꾸지 않는다. 기존 표현 ID와 사진 인덱스를 유지하고 새 표현은 끝에 추가한다. 전체 콘텐츠는 **17표현·14사진**이다.
 
 | 표현 ID | 한국어 | 의미 | 사진 맥락 |
 |---|---|---|---|
@@ -1102,7 +1105,7 @@ FR-35는 16.6의 무료 하루 한도다. 기존 FR-15(콘텐츠 오류 정보)�
 | Expression.expressionId | build.py의 rows 순번으로 만든 exp_NNN | 기존 순서 유지 필요. 명시적 ID로 전환 전 중간 삽입·정렬 금지 |
 | SignImage.imageId | photo-NN.jpg 및 sources.json 순서 | 표현은 photoIndex 참조. 기존 순서/파일명 유지 |
 | Session | session.id/mode/origin/referenceDate/queue/cursor/status/undo/access/bundleId | contentVersion·이미지 스냅샷·ended 이력·건너뛰기 사유 없음 |
-| RatingEvent | events의 id/sessionId/position/expressionId/rating/reverted | 시각은 learning.lastRatedAt에만 저장. 이벤트별 ratedAt 없음 |
+| RatingEvent | events의 id/sessionId/position/expressionId/rating/ratedAt/ratingDate/reverted | v0.9 새 평가부터 시각과 현지 날짜 저장. 기존 이벤트는 유지 |
 | Entitlement | pass boolean | 실제 결제 검증·만료·구매 복원 없음 |
 | Turtle | turtle.food / turtle.fed | foodBalance / totalFed에 대응. 별도 feedEvents 없음 |
 | DailyActivity | daily[현지날짜] | activeMs / foodGranted / freeSessionId |
@@ -1111,8 +1114,44 @@ FR-35는 16.6의 무료 하루 한도다. 기존 FR-15(콘텐츠 오류 정보)�
 
 ### 21.2 우선순위와 변경 승인
 
-확인한 개선점·근거·완료 조건은 [IMPROVEMENTS.md](IMPROVEMENTS.md)에 관리한다. 확인된 구현 불일치와 제품 가설을 구분하며, 제안은 승인 전 확정 요구사항으로 간주하지 않는다. 이번 문서 정리로 학습량·무료 제한·먹이 조건·실제 결제 동작을 변경하지 않는다.
+확인한 개선점·근거·완료 조건은 [IMPROVEMENTS.md](IMPROVEMENTS.md)에 관리한다. 확인된 구현 불일치와 제품 가설을 구분하며, 제안은 승인 전 확정 요구사항으로 간주하지 않는다. v0.9에서 승인된 사진 복구·일정·배치 개선을 반영했다. 무료 하루 1세션·무료 복습 불가·먹이 조건·실제 결제 범위는 유지한다.
 
 ### 21.3 검증 기록의 해석
 
-2026-10-19의 앱 기준 커밋은 b1c0350이다. pass / pass-edge / growth / journey / first-flow / readability-growth / sync-timer 브라우저 검증과 사진 도입 Python 4개 검증이 앞선 구현 작업에서 통과했다. 해당 스크립트 목록과 실행법은 README를 따른다. 이번 개정은 문서 링크·요구사항 ID 중복·목록 수량·원본 파일 불변 여부를 확인한다. 실기기 접근성·성능 및 사용자 학습 효과를 이번 작업에서 검증했다고 표시하지 않는다.
+2026-10-19의 앱 기준 커밋은 b1c0350이다. pass / pass-edge / growth / journey / first-flow / readability-growth / sync-timer 브라우저 검증과 사진 도입 Python 4개 검증이 앞선 구현 작업에서 통과했다. v0.9는 recovery-schedule 검증을 추가하고 기존 관련 기능 검증을 다시 수행한다. 해당 스크립트 목록과 실행법은 README를 따른다. 문서 링크·요구사항 ID·콘텐츠 수량도 함께 확인한다. 실기기 접근성·성능 및 사용자 학습 효과를 이번 작업에서 검증했다고 표시하지 않는다.
+
+
+## 22. 사진 실패 복구·복습 안내 (v0.9)
+
+### 22.1 실패한 사진만 같은 세션에서 복구
+
+완료 세션에 skipped 항목이 있으면 Result와 Home에 `Retry unavailable photos`를 제공한다. v0.9부터 건너뛰기는 사진 오류 화면에서만 가능하고 skipReason=photo_error를 저장한다. 기존 skipped 항목에 사유가 없으면 이전 사진 오류 항목으로 호환 처리한다.
+
+재시도는 동일 session.id·queue 순서·referenceDate를 유지하며 실패 항목만 pending으로 되돌린다. cursor는 첫 pending, status는 active, undo는 null로 만든다. rated 항목·학습 상태·평가 이벤트·날짜별 무료 사용 기록·먹이는 그대로 유지한다. 신규 세션을 만들거나 완료한 카드에 재평가 기회를 주지 않는다. 저장 성공 후 학습으로 이동하며 실패 시 원상태에서 Retry/Cancel을 제공한다.
+
+무료는 access=free인 기존 세션만 재시도한다. 날짜가 바뀌어도 새 날짜의 한도를 쓰지 않는다. 패스 세션은 현재 패스가 활성일 때만 재시도한다. 패스 만료 후에는 복습/성장과 같은 권한 안내를 따른다. 재시도 중 사진이 다시 실패해도 같은 절차를 반복할 수 있다. 다른 새 세션으로 교체하기 전까지 현재 세션에서 접근한다.
+
+Home 우선순위는 active 재개 → 완료 세션의 실패 사진 복구 → 무료 완료 → 패스 보유 먹이 → 다음 묶음이다. 사진 오류 항목이 없는 기존 흐름은 유지한다.
+
+### 22.2 복습 일정과 의미 안내
+
+Result의 각 유효 평가 항목에 `Next review: {date}`를 표시한다. 새 평가는 큐 항목 dueDate에 그때의 예정일을 저장하고, 기존 큐는 learning.dueDate를 대체값으로 사용한다. 상대 날짜 Today/Tomorrow 또는 영어 월·일로 표시한다. skipped·pending 항목에는 일정을 표시하지 않는다.
+
+`Familiar signs return at spaced intervals to help you remember.`로 ‘알아요’도 다시 만나는 이유를 설명한다. 무료에게도 일정은 참고 정보로 표시하되 `Review requires Turtle Pass`를 명시하고 실행 버튼·뜻·음성은 제공하지 않는다. Home의 한국어 요약 칩은 유지한다. 자기평가를 정답률로 표시하지 않는다.
+
+### 22.3 평가일과 호환성
+
+새 평가는 실제 평가 날짜와 knownStreak에 따라 +1/+3/+7/+14일을 계산한다. 새 평가 이벤트에는 UTC ratedAt과 현지 ratingDate를 저장한다. Undo는 기존 학습 스냅샷을 복원하고 해당 이벤트를 reverted 처리한다. 다시 평가하면 그 순간 날짜로 계산한다. 기존 이벤트·기존 예정일·카드 ID·사진·저장 키는 그대로 둔다.
+
+공항 새 세션은 같은 사진이 연속하지 않는 기본 순서를 적용한다. 이미 진행 중인 세션은 저장 큐를 그대로 재개한다.
+
+### 22.4 인수 기준과 설계 상태
+
+| ID | 요구사항 | 인수 기준 |
+|---|---|---|
+| FR-38 | 실패 사진 재시도 | 일부/전체 오류·구버전 skipped·재실패·저장 실패/재시도·재개에서 동일 ID/한도/유효 평가 유지. 무료의 패스 세션 복구 차단 |
+| FR-39 | 복습 일정 안내 | 평가된 카드마다 예정일과 반복 이유 표시. 무료는 참고 안내만, 복습 실행 불가. 320px에서 줄바꿈 |
+| FR-40 | 실제 평가일 일정 | 오래된 세션·자정·knownStreak에 따라 +1/+3/+7/+14일 정확. Undo 후 기존 예정일 복구 |
+| FR-41 | 공항 사진 분산 | 미학습 전체 6개 새 세션에서 같은 사진이 연속하지 않음. 기존 저장 큐는 유지 |
+
+추가 설계 상태: Home_retry-photos, Result_partial-photo-error, Result_all-photo-error, Study_retry-same-session, Result_review-dates, Result_free-review-guidance, OVR-04_retry-photo-write. 검증은 recovery-schedule-qa.cjs와 기존 first-flow/journey/pass/pass-edge/readability-growth/sync-timer를 사용한다.

@@ -10,7 +10,7 @@
 
 ## 현재 상태
 
-HTML 앱 버전 0.8 · 설계 문서 0.8.1. 고유 표현 17개·사진 14장을 포함하며 공항/이동/식사 묶음은 6/3/2개입니다. 무료 하루 1세션·거북패스 체험·학습/먹이/누적 성장 흐름을 시연합니다.
+HTML 앱 버전 0.9 · 설계 문서 0.9. 고유 표현 17개·사진 14장을 포함하며 공항/이동/식사 묶음은 6/3/2개입니다. 무료 하루 1세션·거북패스 체험·학습/먹이/누적 성장 흐름을 시연합니다.
 
 정식 앱의 최소 60표현·검수 녹음·실제 결제·실기기 성능/접근성·사용자 학습 효과 검증은 아직 완료하지 않았습니다. Settings의 예전 콘텐츠 수량 표시 등 알려진 불일치는 개선 목록에서 추적합니다.
 
@@ -36,6 +36,7 @@ node prototype/journey-qa.cjs
 node prototype/first-flow-qa.cjs
 node prototype/readability-growth-qa.cjs
 node prototype/sync-timer-qa.cjs
+node prototype/recovery-schedule-qa.cjs
 python3 -m unittest discover -s prototype -p test_fetch_assets.py
 ```
 
@@ -69,3 +70,8 @@ python3 prototype/build.py
 ## 문서 유지 규칙
 
 정책·화면이 바뀌면 PRD의 관련 요약·상세·요구사항·검증 기준을 함께 수정합니다. 구현되지 않은 목표와 현재 HTML 상태를 구분하며, 새 제안은 IMPROVEMENTS.md에 근거·우선순위·완료 조건을 기록합니다. 문서만 개정하는 경우 앱 버전을 함께 올릴 필요는 없습니다.
+
+
+## v0.9 학습 개선
+
+사진 오류는 Result/Home의 Retry unavailable photos로 같은 세션의 실패 항목만 재시도합니다. 기존 평가·하루 한도는 유지합니다. 결과에 다음 복습 일정을 안내하고, 새 예정일은 세션 시작일이 아닌 실제 평가일로 계산합니다. 공항 새 세션은 같은 사진의 카드가 연속하지 않도록 배치하며 기존 저장 큐는 유지합니다.
