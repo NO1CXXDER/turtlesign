@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.2",
+  "version": "1.3",
   "cards": [
     {
       "id": "exp_001",
@@ -90,7 +90,19 @@
         0.084,
         0.075
       ],
-      "alt": "Large Korean letters near the top of a public building."
+      "alt": "Large Korean letters near the top of a public building.",
+      "variants": [
+        {
+          "imageId": "photo-10.jpg",
+          "target": [
+            0.578,
+            0.76,
+            0.043,
+            0.12
+          ],
+          "alt": "The final Korean station character in a destination label on an airport railway sign."
+        }
+      ]
     },
     {
       "id": "exp_007",
@@ -210,7 +222,20 @@
         0.14,
         0.12
       ],
-      "alt": "The Seoul Station destination shown beside a direction arrow."
+      "alt": "The Seoul Station destination shown beside a direction arrow.",
+      "variants": [
+        {
+          "imageId": "photo-07.jpg",
+          "target": [
+            0.249,
+            0.197,
+            0.333,
+            0.202
+          ],
+          "alt": "Large blue Korean station-name lettering mounted on a glass-fronted building.",
+          "context": "The name of Seoul Station, shown in large letters on the outside of the station building."
+        }
+      ]
     },
     {
       "id": "exp_015",
@@ -511,6 +536,453 @@
         0.015
       ],
       "alt": "Black smoking-area lettering in a smaller line below the warning."
+    },
+    {
+      "id": "exp_035",
+      "korean": "승차권",
+      "english": "Travel ticket",
+      "context": "A ticket for a train or another vehicle. Here it labels the railway ticket counter and machines.",
+      "category": "At the station",
+      "imageId": "photo-21.jpg",
+      "target": [
+        0.774,
+        0.418,
+        0.032,
+        0.021
+      ],
+      "alt": "White ticket lettering at the beginning of a railway counter sign.",
+      "variants": [
+        {
+          "imageId": "photo-24.jpg",
+          "target": [
+            0.491,
+            0.406,
+            0.027,
+            0.031
+          ],
+          "alt": "The first word on a blue ticket-machine sign inside a railway station."
+        }
+      ]
+    },
+    {
+      "id": "exp_036",
+      "korean": "사는 곳",
+      "english": "Where to buy",
+      "context": "A place to buy something. Combined with 승차권, this sign points to where tickets are sold.",
+      "category": "At the station",
+      "imageId": "photo-21.jpg",
+      "target": [
+        0.348,
+        0.449,
+        0.021,
+        0.019
+      ],
+      "alt": "The last two words on a sign above railway ticket machines."
+    },
+    {
+      "id": "exp_037",
+      "korean": "변경",
+      "english": "Change",
+      "context": "Changing something, such as a ticket. This word labels a service at the ticket window; conditions depend on the ticket.",
+      "category": "At the station",
+      "imageId": "photo-21.jpg",
+      "target": [
+        0.809,
+        0.413,
+        0.023,
+        0.022
+      ],
+      "alt": "The middle service word on a dark-blue ticket-window sign."
+    },
+    {
+      "id": "exp_038",
+      "korean": "반환",
+      "english": "Ticket return",
+      "context": "Returning a ticket. On this window it names a ticket-return service; refund eligibility must be checked separately.",
+      "category": "At the station",
+      "imageId": "photo-21.jpg",
+      "target": [
+        0.842,
+        0.41,
+        0.025,
+        0.022
+      ],
+      "alt": "The final service word beside a dot on a railway counter sign."
+    },
+    {
+      "id": "exp_039",
+      "korean": "교통약자",
+      "english": "Passengers needing travel assistance",
+      "context": "A term covering people who may need help using transport, including some disabled, older or pregnant passengers. Here it labels a priority counter.",
+      "category": "At the station",
+      "imageId": "photo-21.jpg",
+      "target": [
+        0.588,
+        0.43,
+        0.03,
+        0.021
+      ],
+      "alt": "Small black lettering after an accessibility symbol above a counter."
+    },
+    {
+      "id": "exp_040",
+      "korean": "우선창구",
+      "english": "Priority counter",
+      "context": "A service counter giving priority to eligible passengers. Check the nearby notice for who can use it.",
+      "category": "At the station",
+      "imageId": "photo-21.jpg",
+      "target": [
+        0.621,
+        0.426,
+        0.03,
+        0.021
+      ],
+      "alt": "The priority-counter wording on a white sign above a window."
+    },
+    {
+      "id": "exp_041",
+      "korean": "기다려 주세요",
+      "english": "Please wait",
+      "context": "A polite request to wait. Here the small sign asks people to wait at the queue barrier.",
+      "category": "At the station",
+      "imageId": "photo-21.jpg",
+      "target": [
+        0.806,
+        0.635,
+        0.028,
+        0.032
+      ],
+      "alt": "Two lines in the middle and bottom of a small white queue notice."
+    },
+    {
+      "id": "exp_042",
+      "korean": "열차",
+      "english": "Train",
+      "context": "The word for a train. Here it appears in the train-type heading on a departure information board. The photographed services are historical examples.",
+      "category": "At the station",
+      "imageId": "photo-21.jpg",
+      "target": [
+        0.454,
+        0.278,
+        0.02,
+        0.019
+      ],
+      "alt": "The first word of a green train-type column heading."
+    },
+    {
+      "id": "exp_043",
+      "korean": "출발시간",
+      "english": "Departure time",
+      "context": "The time a service leaves. Read the word on this board without treating the pictured times as current departures.",
+      "category": "At the station",
+      "imageId": "photo-21.jpg",
+      "target": [
+        0.423,
+        0.286,
+        0.025,
+        0.013
+      ],
+      "alt": "A small green departure-time heading on a railway board."
+    },
+    {
+      "id": "exp_044",
+      "korean": "좌석",
+      "english": "Seat",
+      "context": "A seat. This word repeats in the ticket-availability display. The pictured availability is not live information.",
+      "category": "At the station",
+      "imageId": "photo-21.jpg",
+      "target": [
+        0.606,
+        0.254,
+        0.023,
+        0.02
+      ],
+      "alt": "A pale seat label in the upper row of an electronic railway board."
+    },
+    {
+      "id": "exp_045",
+      "korean": "정차역",
+      "english": "Stopping stations",
+      "context": "Stations where a train stops. This label is on a historical information board, not a current journey planner.",
+      "category": "At the station",
+      "imageId": "photo-21.jpg",
+      "target": [
+        0.702,
+        0.21,
+        0.032,
+        0.022
+      ],
+      "alt": "A pale column heading near the right edge of the ticket-availability board."
+    },
+    {
+      "id": "exp_046",
+      "korean": "승강장",
+      "english": "Platform",
+      "context": "The area where you board or leave a train. Here the word appears in a scrolling station notice, not as a direction to a particular platform.",
+      "category": "At the station",
+      "imageId": "photo-21.jpg",
+      "target": [
+        0.844,
+        0.17,
+        0.082,
+        0.048
+      ],
+      "alt": "Yellow platform wording near the top of the right-hand electronic notice."
+    },
+    {
+      "id": "exp_047",
+      "korean": "발매현황",
+      "english": "Ticket availability",
+      "context": "The current sales or availability status. Here the heading introduces a railway ticket display; this photo is not live booking information.",
+      "category": "At the station",
+      "imageId": "photo-21.jpg",
+      "target": [
+        0.568,
+        0.208,
+        0.049,
+        0.033
+      ],
+      "alt": "The final word in the heading of a ticket-availability board."
+    },
+    {
+      "id": "exp_048",
+      "korean": "공원",
+      "english": "Park",
+      "context": "A public outdoor recreation area. Here it is the final part of 하늘공원, Haneul Park, written vertically.",
+      "category": "A day out",
+      "imageId": "photo-22.jpg",
+      "target": [
+        0.413,
+        0.505,
+        0.177,
+        0.305
+      ],
+      "alt": "The bottom two large characters carved vertically on a stone marker."
+    },
+    {
+      "id": "exp_049",
+      "korean": "자몽 에이드",
+      "english": "Grapefruit ade",
+      "context": "A grapefruit-flavored drink. These menu entries are photographed reading examples; recipes, prices and availability may change.",
+      "category": "Cafe choices",
+      "imageId": "photo-18.jpg",
+      "target": [
+        0.043,
+        0.132,
+        0.132,
+        0.055
+      ],
+      "alt": "The grapefruit-ade entry at the upper left of a cafe menu."
+    },
+    {
+      "id": "exp_050",
+      "korean": "디카페인",
+      "english": "Decaffeinated",
+      "context": "A drink described as decaffeinated. This label is beside a tea entry; it does not promise that every drink is caffeine-free. These menu entries are photographed reading examples; recipes, prices and availability may change.",
+      "category": "Cafe choices",
+      "imageId": "photo-18.jpg",
+      "target": [
+        0.641,
+        0.137,
+        0.077,
+        0.047
+      ],
+      "alt": "A decaffeinated label after the first tea name in the right column."
+    },
+    {
+      "id": "exp_051",
+      "korean": "카페인",
+      "english": "Caffeine",
+      "context": "Caffeine, a stimulant found in some drinks. This menu marks certain teas as containing it. These menu entries are photographed reading examples; recipes, prices and availability may change.",
+      "category": "Cafe choices",
+      "imageId": "photo-18.jpg",
+      "target": [
+        0.643,
+        0.229,
+        0.058,
+        0.047
+      ],
+      "alt": "A caffeine label after the second tea name in the right column."
+    },
+    {
+      "id": "exp_052",
+      "korean": "캐모마일",
+      "english": "Chamomile",
+      "context": "A flower commonly used for herbal tea. These menu entries are photographed reading examples; recipes, prices and availability may change.",
+      "category": "Cafe choices",
+      "imageId": "photo-18.jpg",
+      "target": [
+        0.523,
+        0.132,
+        0.105,
+        0.053
+      ],
+      "alt": "The first tea name in the right-hand menu column."
+    },
+    {
+      "id": "exp_053",
+      "korean": "피치스무디",
+      "english": "Peach smoothie",
+      "context": "A peach-flavored blended drink. Here it is marked as a summer seasonal item. These menu entries are photographed reading examples; recipes, prices and availability may change.",
+      "category": "Cafe choices",
+      "imageId": "photo-18.jpg",
+      "target": [
+        0.043,
+        0.595,
+        0.125,
+        0.055
+      ],
+      "alt": "A peach-smoothie entry in the left menu column."
+    },
+    {
+      "id": "exp_054",
+      "korean": "시즌 메뉴",
+      "english": "Seasonal menu item",
+      "context": "An item offered for a particular season. The pictured note follows a smoothie name and is an example, not a current offer.",
+      "category": "Cafe choices",
+      "imageId": "photo-18.jpg",
+      "target": [
+        0.223,
+        0.603,
+        0.086,
+        0.046
+      ],
+      "alt": "The seasonal-menu wording inside parentheses after the smoothie name."
+    },
+    {
+      "id": "exp_055",
+      "korean": "새우",
+      "english": "Shrimp",
+      "context": "Shrimp or prawn. This word appears as an ingredient in the first pasta item. These menu entries are photographed reading examples; recipes, prices and availability may change.",
+      "category": "Menu ingredients",
+      "imageId": "photo-19.jpg",
+      "target": [
+        0.043,
+        0.135,
+        0.053,
+        0.052
+      ],
+      "alt": "The first ingredient word in the first pasta line."
+    },
+    {
+      "id": "exp_056",
+      "korean": "해물",
+      "english": "Seafood",
+      "context": "A mixture or selection of seafood. Here it describes a tomato pasta. These menu entries are photographed reading examples; recipes, prices and availability may change.",
+      "category": "Menu ingredients",
+      "imageId": "photo-19.jpg",
+      "target": [
+        0.042,
+        0.319,
+        0.052,
+        0.052
+      ],
+      "alt": "The first ingredient word in the third pasta line."
+    },
+    {
+      "id": "exp_057",
+      "korean": "토마토",
+      "english": "Tomato",
+      "context": "Tomato. Look for this ingredient in pasta or sauce names. These menu entries are photographed reading examples; recipes, prices and availability may change.",
+      "category": "Menu ingredients",
+      "imageId": "photo-19.jpg",
+      "target": [
+        0.097,
+        0.319,
+        0.082,
+        0.052
+      ],
+      "alt": "The middle ingredient word in the third pasta line."
+    },
+    {
+      "id": "exp_058",
+      "korean": "버섯",
+      "english": "Mushroom",
+      "context": "Mushroom. On this menu it follows 모둠, meaning an assortment. These menu entries are photographed reading examples; recipes, prices and availability may change.",
+      "category": "Menu ingredients",
+      "imageId": "photo-19.jpg",
+      "target": [
+        0.571,
+        0.135,
+        0.05,
+        0.052
+      ],
+      "alt": "The mushroom part of the first pizza description."
+    },
+    {
+      "id": "exp_059",
+      "korean": "치즈",
+      "english": "Cheese",
+      "context": "Cheese. Here the word appears before salad in a menu item. Read the full description when checking ingredients. These menu entries are photographed reading examples; recipes, prices and availability may change.",
+      "category": "Menu ingredients",
+      "imageId": "photo-19.jpg",
+      "target": [
+        0.691,
+        0.754,
+        0.05,
+        0.052
+      ],
+      "alt": "The cheese word before salad in a lower-right menu entry."
+    },
+    {
+      "id": "exp_060",
+      "korean": "스테이크",
+      "english": "Steak",
+      "context": "A common menu word for steak. Here it follows a beef cut and breed description. These menu entries are photographed reading examples; recipes, prices and availability may change.",
+      "category": "Menu ingredients",
+      "imageId": "photo-19.jpg",
+      "target": [
+        0.77,
+        0.66,
+        0.095,
+        0.05
+      ],
+      "alt": "The final food word in the first steak-and-salad line."
+    },
+    {
+      "id": "exp_061",
+      "korean": "입구",
+      "english": "Entrance",
+      "context": "An entrance. In this photo it is part of 서울대입구, a station name meaning Seoul National University Entrance; it is not an exit-direction sign.",
+      "category": "At the station",
+      "imageId": "photo-23.jpg",
+      "target": [
+        0.458,
+        0.422,
+        0.066,
+        0.077
+      ],
+      "alt": "The last two characters of the large central station name."
+    },
+    {
+      "id": "exp_062",
+      "korean": "유실물",
+      "english": "Lost property",
+      "context": "Items lost or left behind. On this photographed label the word is part of 유실물함, a lost-property box.",
+      "category": "At the station",
+      "imageId": "photo-24.jpg",
+      "target": [
+        0.28,
+        0.432,
+        0.026,
+        0.021
+      ],
+      "alt": "The first three characters on a white label above a glass cabinet."
+    },
+    {
+      "id": "exp_063",
+      "korean": "자동발매기",
+      "english": "Ticket vending machine",
+      "context": "A machine that issues tickets. This word follows 승차권 on the blue overhead sign.",
+      "category": "At the station",
+      "imageId": "photo-24.jpg",
+      "target": [
+        0.519,
+        0.416,
+        0.04,
+        0.033
+      ],
+      "alt": "The final word on a blue sign above a railway ticket machine."
     }
   ],
   "bundles": [
@@ -627,6 +1099,95 @@
       "icon": "ticket",
       "color": "green",
       "coverImageId": "photo-17.jpg"
+    },
+    {
+      "id": "buying-tickets",
+      "title": "Buying a train ticket",
+      "subtitle": "Find the counter, change a ticket and wait your turn.",
+      "goal": "Read ticket sales, changes, returns, priority service and ticket machines.",
+      "expressions": [
+        "exp_035",
+        "exp_036",
+        "exp_037",
+        "exp_038",
+        "exp_039",
+        "exp_040",
+        "exp_041",
+        "exp_062",
+        "exp_063"
+      ],
+      "icon": "train",
+      "color": "blue",
+      "coverImageId": "photo-21.jpg"
+    },
+    {
+      "id": "train-information",
+      "title": "Read a station board",
+      "subtitle": "Recognize train, departure time, seat and platform labels.",
+      "goal": "Read common railway information headings and an entrance word within a station name.",
+      "expressions": [
+        "exp_042",
+        "exp_043",
+        "exp_044",
+        "exp_045",
+        "exp_046",
+        "exp_047",
+        "exp_061"
+      ],
+      "icon": "train",
+      "color": "green",
+      "coverImageId": "photo-23.jpg"
+    },
+    {
+      "id": "park-visit",
+      "title": "A park visit",
+      "subtitle": "Recognize a park name and familiar visitor signs.",
+      "goal": "Read a vertical park name alongside ticket and attraction vocabulary.",
+      "expressions": [
+        "exp_048",
+        "exp_022",
+        "exp_010",
+        "exp_023",
+        "exp_024",
+        "exp_007"
+      ],
+      "icon": "ticket",
+      "color": "green",
+      "coverImageId": "photo-22.jpg"
+    },
+    {
+      "id": "cafe-choices",
+      "title": "Choose a cafe drink",
+      "subtitle": "Read seasonal drinks and caffeine labels.",
+      "goal": "Recognize grapefruit ade, chamomile, smoothie and caffeine-related menu labels.",
+      "expressions": [
+        "exp_049",
+        "exp_050",
+        "exp_051",
+        "exp_052",
+        "exp_053",
+        "exp_054"
+      ],
+      "icon": "cup",
+      "color": "blue",
+      "coverImageId": "photo-18.jpg"
+    },
+    {
+      "id": "menu-ingredients",
+      "title": "Read menu ingredients",
+      "subtitle": "Spot shrimp, seafood, mushrooms and cheese.",
+      "goal": "Recognize seafood, tomato, mushroom, cheese and steak words on a real menu.",
+      "expressions": [
+        "exp_055",
+        "exp_056",
+        "exp_057",
+        "exp_058",
+        "exp_059",
+        "exp_060"
+      ],
+      "icon": "bowl",
+      "color": "amber",
+      "coverImageId": "photo-19.jpg"
     }
   ]
 }

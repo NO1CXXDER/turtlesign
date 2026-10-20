@@ -215,5 +215,45 @@
     "file": "photo-20.jpg",
     "description": "Real Korean sign; lettering visually checked for TurtleSign.",
     "changes": "Resized only; sign text unchanged."
+  },
+  {
+    "title": "File:202403 Long-distance ticket counters at Pyeongtaek Station.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:202403_Long-distance_ticket_counters_at_Pyeongtaek_Station.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/97/202403_Long-distance_ticket_counters_at_Pyeongtaek_Station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "MNXANL",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "For Korail long-distance trains",
+    "file": "photo-21.jpg"
+  },
+  {
+    "title": "File:Haneul-Park(sign).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Haneul-Park(sign).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/39/Haneul-Park%28sign%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Vanessaliam",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Haneul Park entrance post",
+    "file": "photo-22.jpg"
+  },
+  {
+    "title": "File:Seoul-metro-228-Seoul-national-university-station-sign-20181121-124330.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoul-metro-228-Seoul-national-university-station-sign-20181121-124330.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Seoul-metro-228-Seoul-national-university-station-sign-20181121-124330.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "LERK",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "A sign of Seoul National University Station on Seoul Subway Line 2",
+    "file": "photo-23.jpg"
+  },
+  {
+    "title": "File:소래포구역사 승차권 자동발매기.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%86%8C%EB%9E%98%ED%8F%AC%EA%B5%AC%EC%97%AD%EC%82%AC_%EC%8A%B9%EC%B0%A8%EA%B6%8C_%EC%9E%90%EB%8F%99%EB%B0%9C%EB%A7%A4%EA%B8%B0.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b8/%EC%86%8C%EB%9E%98%ED%8F%AC%EA%B5%AC%EC%97%AD%EC%82%AC_%EC%8A%B9%EC%B0%A8%EA%B6%8C_%EC%9E%90%EB%8F%99%EB%B0%9C%EB%A7%A4%EA%B8%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Narubaru7",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Ticket Machine, Soraepogu Station, 51 Soraeyeok-ro, Namdong-gu, Incheon",
+    "file": "photo-24.jpg"
   }
 ]

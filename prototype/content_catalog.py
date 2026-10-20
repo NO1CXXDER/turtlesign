@@ -12,6 +12,18 @@ def required_text(row, fields, label):
             raise ValueError(f'{label}: missing {key}')
 
 
+def validate_image(row, indices, label):
+    required_text(row, ['imageId', 'alt'], label)
+    if row['imageId'] not in indices:
+        raise ValueError(f'Unknown image for {label}')
+    target = row.get('target')
+    if not isinstance(target, list) or len(target) != 4 or any(type(n) not in (int, float) or not math.isfinite(n) for n in target):
+        raise ValueError(f'Invalid target for {label}')
+    x, y, width, height = target
+    if x < 0 or y < 0 or width <= 0 or height <= 0 or x + width > 1 or y + height > 1:
+        raise ValueError(f'Target out of bounds for {label}')
+
+
 def validate_catalog(catalog, photos, assets):
     if catalog.get('schemaVersion') != 1:
         raise ValueError('Unsupported content schemaVersion')
@@ -49,14 +61,20 @@ def validate_catalog(catalog, photos, assets):
         if not re.fullmatch(r'exp_\d{3,}', cid) or cid in ids:
             raise ValueError(f'Duplicate or invalid expression ID: {cid}')
         ids.add(cid)
-        if card['imageId'] not in photo_indices:
-            raise ValueError(f'Unknown image for {cid}')
-        target = card.get('target')
-        if not isinstance(target, list) or len(target) != 4 or any(type(n) not in (int, float) or not math.isfinite(n) for n in target):
-            raise ValueError(f'Invalid target for {cid}')
-        x, y, width, height = target
-        if x < 0 or y < 0 or width <= 0 or height <= 0 or x + width > 1 or y + height > 1:
-            raise ValueError(f'Target out of bounds for {cid}')
+        validate_image(card, photo_indices, cid)
+        variants = card.get('variants', [])
+        if not isinstance(variants, list):
+            raise ValueError(f'Invalid variants for {cid}')
+        image_ids = {card['imageId']}
+        for variant in variants:
+            if not isinstance(variant, dict):
+                raise ValueError(f'Invalid variant for {cid}')
+            validate_image(variant, photo_indices, cid)
+            if variant['imageId'] in image_ids:
+                raise ValueError(f'Duplicate image variant for {cid}')
+            image_ids.add(variant['imageId'])
+            if 'context' in variant:
+                required_text(variant, ['context'], cid)
     if not isinstance(catalog.get('bundles'), list) or not catalog['bundles']:
         raise ValueError('Missing learning packs')
     bundle_ids, covered = set(), set()
@@ -95,6 +113,9 @@ def load_pack(root):
     cards = [dict(id=c['id'], korean=c['korean'], english=c['english'], context=c['context'],
                   category=c['category'], photoIndex=indices[c['imageId']], imageId=c['imageId'],
                   target=c['target'], alt=c['alt']) for c in catalog['cards']]
+    for source, card in zip(catalog['cards'], cards):
+        if source.get('variants'):
+            card['variants'] = [dict(v, photoIndex=indices[v['imageId']]) for v in source['variants']]
     bundles = [dict({k: v for k, v in b.items() if k != 'coverImageId'}, cover=indices[b['coverImageId']]) for b in catalog['bundles']]
     return dict(schemaVersion=catalog['schemaVersion'], version=catalog['version'], appVersion=app_version,
                 photos=photos, cards=cards, bundles=bundles)

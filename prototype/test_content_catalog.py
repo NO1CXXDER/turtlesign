@@ -31,13 +31,17 @@ class ContentCatalogTests(unittest.TestCase):
             after = load_pack(proto)
         self.assertEqual({c['id']: c for c in before['cards']}, {c['id']: c for c in after['cards']})
         self.assertEqual({b['id']: b for b in before['bundles']}, {b['id']: b for b in after['bundles']})
-        self.assertEqual(len(after['cards']), 34)
+        self.assertEqual(len(after['cards']), 63)
         self.assertEqual(after['appVersion'], json.loads((ROOT.parent / 'package.json').read_text())['version'])
 
     def test_invalid_content_is_rejected(self):
         mutations = {
             'duplicate card ID': lambda c: c['cards'].append(copy.deepcopy(c['cards'][0])),
             'missing meaning': lambda c: c['cards'][0].update(english=''),
+            'unknown variant photo': lambda c: c['cards'][5]['variants'][0].update(imageId='photo-999.jpg'),
+            'overflow variant target': lambda c: c['cards'][5]['variants'][0].update(target=[0,0,2,1]),
+            'duplicate variant photo': lambda c: c['cards'][5]['variants'].append(copy.deepcopy(c['cards'][5]['variants'][0])),
+            'empty variant context': lambda c: c['cards'][13]['variants'][0].update(context=''),
             'unknown photo': lambda c: c['cards'][0].update(imageId='photo-999.jpg'),
             'negative target': lambda c: c['cards'][0].update(target=[-.1, 0, .2, .2]),
             'overflow target': lambda c: c['cards'][0].update(target=[.9, 0, .2, .2]),

@@ -1,6 +1,6 @@
 'use strict';
 // Validate saved records before rendering or writing. Never discard fields or repair raw storage here.
-function validateSavedState(d,knownIds){
+function validateSavedState(d,knownIds,expressionImages){
  const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
  const text=v=>typeof v==='string'&&v.trim().length>0;
  const integer=v=>Number.isSafeInteger(v)&&v>=0;
@@ -9,7 +9,7 @@ function validateSavedState(d,knownIds){
  const date=v=>{if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const [y,m,day]=v.split('-').map(Number),x=new Date(Date.UTC(y,m-1,day));return y>=1000&&x.getUTCFullYear()===y&&x.getUTCMonth()===m-1&&x.getUTCDate()===day;};
  const timestamp=v=>text(v)&&Number.isFinite(new Date(v).getTime());
  const check=(ok,label)=>{if(!ok)throw Error(`Invalid saved ${label}`);};
- const learning=(value,label)=>{check(record(value),label);check(rating(value.lastRating),`${label} rating`);check(integer(value.knownStreak),`${label} streak`);check(date(value.dueDate),`${label} due date`);check(timestamp(value.lastRatedAt),`${label} timestamp`);if(value.lastKnownAdvanceDate!==undefined&&value.lastKnownAdvanceDate!==null)check(date(value.lastKnownAdvanceDate),`${label} advance date`);};
+ const learning=(value,label)=>{check(record(value),label);check(rating(value.lastRating),`${label} rating`);check(integer(value.knownStreak),`${label} streak`);check(date(value.dueDate),`${label} due date`);check(timestamp(value.lastRatedAt),`${label} timestamp`);if(value.lastImageId!==undefined)check(typeof value.lastImageId==='string'&&/^photo-\d+\.jpg$/.test(value.lastImageId),`${label} image`);if(value.lastKnownAdvanceDate!==undefined&&value.lastKnownAdvanceDate!==null)check(date(value.lastKnownAdvanceDate),`${label} advance date`);};
  check(record(d)&&d.schema===1,'schema');
  check(typeof d.onboardingDone==='boolean','onboarding');
  for(const key of ['pass','autoAudio'])if(d[key]!==undefined)check(typeof d[key]==='boolean',key);
@@ -27,7 +27,7 @@ function validateSavedState(d,knownIds){
  if(s.bundleId!==undefined&&s.bundleId!==null)check(text(s.bundleId),'session bundle');
  if(s.contentVersion!==undefined)check(text(s.contentVersion),'session content version');
  check(Array.isArray(s.queue)&&s.queue.length<=10,'session queue');const queued=new Set();
- for(const q of s.queue){check(record(q)&&expression(q.id)&&knownIds.has(q.id)&&!queued.has(q.id),'queued ID');queued.add(q.id);check(['pending','rated','skipped'].includes(q.status),'queued status');if(q.status==='rated'||q.rating!==undefined)check(rating(q.rating),'queued rating');if(q.dueDate!==undefined)check(date(q.dueDate),'queued review date');if(q.skipReason!==undefined)check(text(q.skipReason),'skip reason');}
+ for(const q of s.queue){check(record(q)&&expression(q.id)&&knownIds.has(q.id)&&!queued.has(q.id),'queued ID');queued.add(q.id);if(q.imageId!==undefined)check(text(q.imageId)&&expressionImages?.get(q.id)?.has(q.imageId),'queued image');check(['pending','rated','skipped'].includes(q.status),'queued status');if(q.status==='rated'||q.rating!==undefined)check(rating(q.rating),'queued rating');if(q.dueDate!==undefined)check(date(q.dueDate),'queued review date');if(q.skipReason!==undefined)check(text(q.skipReason),'skip reason');}
  check(integer(s.cursor)&&s.cursor<=s.queue.length,'session cursor');const pending=s.queue.findIndex(q=>q.status==='pending');
  check(pending<0?s.status==='completed'&&s.cursor===s.queue.length:s.status==='active'&&s.cursor===pending,'session position');
  if(s.undo===undefined||s.undo===null)return;
