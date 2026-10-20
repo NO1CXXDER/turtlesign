@@ -11,9 +11,9 @@
 
 ## 현재 상태
 
-HTML 앱 버전 0.10 · 설계 문서 0.10. 고유 표현 34개·간판 사진과 원본 메뉴 이미지 21장을 포함하며 학습 묶음은 7개입니다. 기존 공항/이동/첫 식사 묶음에 생활 필수·음식 메뉴·카페·나들이 묶음을 추가했습니다. 무료 하루 1세션·거북패스 체험·학습/먹이/누적 성장 흐름을 시연합니다.
+앱 버전 0.10.0 · 콘텐츠 버전 1.2 · 설계 문서 0.10. 고유 표현 34개·간판 사진과 원본 메뉴 이미지 21장을 포함하며 학습 묶음은 7개입니다. 기존 공항/이동/첫 식사 묶음에 생활 필수·음식 메뉴·카페·나들이 묶음을 추가했습니다. 무료 하루 1세션·거북패스 체험·학습/먹이/누적 성장 흐름을 시연합니다.
 
-정식 앱의 최소 60표현·검수 녹음·실제 결제·실기기 성능/접근성·사용자 학습 효과 검증은 아직 완료하지 않았습니다. Settings의 예전 콘텐츠 수량 표시 등 알려진 불일치는 개선 목록에서 추적합니다.
+정식 앱의 최소 60표현·검수 녹음·실제 결제·실기기 성능/접근성·사용자 학습 효과 검증은 아직 완료하지 않았습니다. 설정의 수량·버전은 실제 빌드 데이터에서 표시합니다. 후속 저장 검증·접근성·콘텐츠 확대는 개선 목록에서 추적합니다.
 
 ## 빌드
 
@@ -23,7 +23,7 @@ Python 3 환경에서 다음을 실행합니다. 이미지와 캐릭터는 HTML�
 python3 prototype/build.py
 ```
 
-수정 원본은 `prototype/template.html`, `prototype/styles.css`, `prototype/app.js`, `prototype/build.py` 및 `prototype/assets/`입니다. 원본 변경 후 `design.html`도 다시 빌드해 함께 커밋합니다. 실제 결제는 없으며 거북패스는 체험 전환으로 시연합니다.
+수정 원본은 `prototype/template.html`, `prototype/styles.css`, `prototype/app.js`, `prototype/build.py`, `prototype/content/catalog.json` 및 `prototype/assets/`입니다. 원본 변경 후 `design.html`도 다시 빌드해 함께 커밋합니다. 실제 결제는 없으며 거북패스는 체험 전환으로 시연합니다.
 
 ## 검증
 
@@ -93,3 +93,15 @@ python3 prototype/build.py
 표현·묶음·이미지 출처는 [콘텐츠 목록](CONTENT_CATALOG.md)을 따릅니다. 새 개발 브랜치는 `codex/next-improvements`입니다. 기존 표현 ID와 진행 중 세션을 유지하며 새 표현은 미학습 상태로 추가됩니다. 메뉴 가격·영업시간·흡연 안내의 현행 정보는 제공하지 않으며 사진 속 글씨 읽기에 사용합니다.
 
 `npm run android:sync` 후 `node prototype/content-expansion-qa.cjs`로 새 카드와 묶음을 검증합니다.
+
+## 콘텐츠 ID와 버전 검증
+
+표현·묶음 원본은 `prototype/content/catalog.json`이며 명시적 ID는 재정렬해도 유지합니다. imageId/coverImageId로 사진을 연결하고 빌드 시 photoIndex로 변환합니다. 생성된 `assets/content.json`은 직접 편집하지 않습니다. 새 표현은 사용하지 않은 ID를 지정하고 콘텐츠 수정 시 catalog.version을 올립니다. ID를 다른 표현에 재사용하지 않습니다.
+
+```sh
+python3 -m unittest discover -s prototype -p 'test_content_catalog.py'
+npm run android:sync
+node prototype/content-metadata-qa.cjs
+```
+
+잘못된 콘텐츠는 HTML 생성 전에 실패합니다. 앱 버전은 package.json, 콘텐츠 버전·스키마는 catalog.json이 기준이며 설정·오류 정보·Android 앱에 반영합니다. 새 세션에는 콘텐츠 버전을 기록하고, 구버전 세션은 재작성하지 않습니다.

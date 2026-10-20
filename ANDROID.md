@@ -73,3 +73,7 @@ AndroidX 콜백을 포함한 디버그 APK 빌드, 별도 Chrome의 android-back
 ## 콘텐츠 확장 확인 (2026-10-20)
 
 34표현·21이미지·7묶음으로 확장했다. `npm run android:sync` 후 Java 21의 `:app:assembleDebug` 빌드를 통과했으며 Galaxy S22에 `adb install -r`로 기존 데이터 삭제 없이 업데이트했다. 별도 Chrome에서 content-expansion / first-flow / journey / progress-guards 검증을 통과했다. 새 17개 카드의 이미지 로딩·뜻·평가와 작은 화면 배치를 확인하고 새 타깃 영역을 화면 캡처로 수동 검수했다. 이번 콘텐츠 확장의 전체 실기기 학습 검증은 별도 수행하지 않았다. 상세 자료는 CONTENT_CATALOG.md를 따른다.
+
+## 콘텐츠 ID·버전 통합 점검 (2026-10-20)
+
+콘텐츠 1.2는 content/catalog.json에서 관리하고 앱 버전은 package.json에서 읽는다. Android versionName도 package.json을 사용한다. Python 콘텐츠/사진 검증 8개와 Chrome의 content-metadata, content-expansion, first-flow, progress-guards, android-back 검증을 통과했다. Java 21 APK 빌드도 성공했다. 이번 작업은 휴대폰 재연결/설치 없이 수행했으며 기존 실기기 검증 기록을 새 버전 검증으로 간주하지 않는다.
