@@ -85,3 +85,8 @@ AndroidX 콜백을 포함한 디버그 APK 빌드, 별도 Chrome의 android-back
 ## 저장 기록 보호 보강 (2026-10-20)
 
 알려진 저장 필드·cursor·Undo 연결을 읽기/쓰기 전에 검사하도록 변경했다. 정상 구버전 기본값과 무료 세션 한도는 유지하고 손상 원문을 자동 초기화하지 않는다. state-validation의 손상 32사례·원문 보존·구버전 재개·안전 정수 초과 검사와 progress-guards, first-flow, recovery-schedule, sync-timer, turtle-neck Chrome 검증을 통과했다. Python 콘텐츠/사진 검증 8개와 Java 21 APK 빌드도 통과했으며 휴대폰에는 설치하지 않았다.
+
+
+## UI/UX 개선 검증 (2026-10-20)
+
+뜻 본문 내부 스크롤, 묶음 목록 위치/포커스 복귀, 결과의 사진 재시도·거북이·다음 묶음 연결, 날짜 변경/전경 복귀 안내를 보완했다. usability-qa, android-back, sync-timer Chrome 검증과 Java 21 디버그 APK 빌드를 통과했다. 이번 변경은 휴대폰에 업데이트 설치하지 않았으며 실제 기기의 글꼴 확대·TalkBack 검증은 별도로 수행해야 한다.

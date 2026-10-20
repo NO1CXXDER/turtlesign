@@ -53,3 +53,17 @@ img.turtle-mascot{object-fit:contain;pointer-events:none;user-select:none}
 
 /* Result dates are guidance; retry restores only unavailable photos in the same session. */
 .recap-status{display:flex;flex-direction:column;align-items:flex-end;gap:7px;max-width:58%;text-align:right}.review-date{font-size:11px;line-height:1.5;color:#586b4a;overflow-wrap:anywhere}.review-explainer{font-size:12px;line-height:1.65;color:#586b4a;text-align:left}.retry-photos{padding:16px;margin:20px 0;border:2px solid #d5e7ef;border-radius:16px;background:#f2faff;text-align:left}.retry-photos strong{font-size:15px;color:#426478}.retry-photos p{font-size:12px;line-height:1.6;margin:10px 0 14px;color:#526c7a}.retry-photos .btn{font-size:13px;min-height:48px}
+
+/* Read long meanings without losing the handle; photo/handle keep swipe gestures. */
+.learning-deck{touch-action:auto}
+.meaning-sheet{display:flex;flex-direction:column;max-height:100%;touch-action:auto}
+.meaning-handle{flex-shrink:0;touch-action:none}
+#meaning-content{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#meaning-content:focus-visible{outline:2px solid #64952f;outline-offset:-3px}
+.meaning-sheet .meaning p{font-size:13px;color:#56634e;line-height:1.65}
+.result-next-step{margin:18px 0;padding:15px;border:2px solid #dceacb;border-radius:16px;background:#f5fbed;text-align:left}
+.result-next-step strong{font-size:13px;color:#4d722c}
+.result-next-step p{font-size:12px;color:#647452;line-height:1.65;margin:8px 0 0}
+.session-result .bottom-cta .text-button{min-height:48px}
+
+@media(prefers-reduced-motion:reduce){.meaning-sheet{transition:none}}
