@@ -69,3 +69,7 @@ AndroidX 콜백을 포함한 디버그 APK 빌드, 별도 Chrome의 android-back
 ### Home에서 나가기 재검증 (2026-10-20)
 
 사용자 요청에 따라 Home에서는 시스템 Back으로 앱을 나가도록 수정했다. Java 21 디버그 빌드와 android-back-qa.cjs 검증을 통과했다. Galaxy S22에 기존 데이터를 유지한 채 업데이트 설치하고, 초기화 팝업 닫기 → Settings 복귀 → Home 복귀를 확인했다. Home에서 시스템 Back으로 앱이 전면에서 벗어나는 동작을 2회 확인했으며, 매번 다시 열었을 때 Home과 로컬 저장 원문이 유지됨을 비교했다. 앱 태스크는 배경으로 이동하며 프로세스를 강제 종료하지 않는다.
+
+## 콘텐츠 확장 확인 (2026-10-20)
+
+34표현·21이미지·7묶음으로 확장했다. `npm run android:sync` 후 Java 21의 `:app:assembleDebug` 빌드를 통과했으며 Galaxy S22에 `adb install -r`로 기존 데이터 삭제 없이 업데이트했다. 별도 Chrome에서 content-expansion / first-flow / journey / progress-guards 검증을 통과했다. 새 17개 카드의 이미지 로딩·뜻·평가와 작은 화면 배치를 확인하고 새 타깃 영역을 화면 캡처로 수동 검수했다. 이번 콘텐츠 확장의 전체 실기기 학습 검증은 별도 수행하지 않았다. 상세 자료는 CONTENT_CATALOG.md를 따른다.

@@ -138,5 +138,82 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "description": "Incheon Airport",
     "file": "photo-13.jpg"
+  },
+  {
+    "title": "File:화장실.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%ED%99%94%EC%9E%A5%EC%8B%A4.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7f/%ED%99%94%EC%9E%A5%EC%8B%A4.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "author": "sarang 사탕",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "file": "photo-14.jpg",
+    "description": "Real Korean sign; lettering visually checked for TurtleSign.",
+    "changes": "Resized only; sign text unchanged."
+  },
+  {
+    "title": "File:편의점 sign.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%ED%8E%B8%EC%9D%98%EC%A0%90_sign.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d3/%ED%8E%B8%EC%9D%98%EC%A0%90_sign.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "author": "Hippietrail",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "photo-15.jpg",
+    "description": "Real Korean sign; lettering visually checked for TurtleSign.",
+    "changes": "Resized only; sign text unchanged."
+  },
+  {
+    "title": "File:Gimbap sign logo.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gimbap_sign_logo.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/62/Gimbap_sign_logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "author": "Hippietrail",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "file": "photo-16.jpg",
+    "description": "Real Korean sign; lettering visually checked for TurtleSign.",
+    "changes": "Resized only; sign text unchanged."
+  },
+  {
+    "title": "File:Ticket booth sign of Animation Museum of South Korea.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ticket_booth_sign_of_Animation_Museum_of_South_Korea.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Ticket_booth_sign_of_Animation_Museum_of_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "author": "Twotwo2019",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "file": "photo-17.jpg",
+    "description": "Real Korean sign; lettering visually checked for TurtleSign.",
+    "changes": "Resized only; sign text unchanged."
+  },
+  {
+    "title": "File:메뉴2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%EB%A9%94%EB%89%B42.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/04/%EB%A9%94%EB%89%B42.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "author": "동예은",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "photo-18.jpg",
+    "description": "Original Korean menu sheet.",
+    "changes": "Resized only; sign text unchanged."
+  },
+  {
+    "title": "File:메뉴3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%EB%A9%94%EB%89%B43.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/3b/%EB%A9%94%EB%89%B43.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "author": "동예은",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "photo-19.jpg",
+    "description": "Original Korean menu sheet.",
+    "changes": "Resized only; sign text unchanged."
+  },
+  {
+    "title": "File:No smoking signs (9636101300).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:No_smoking_signs_%289636101300%29.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7a/No_smoking_signs_%289636101300%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "author": "socialwalker",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "file": "photo-20.jpg",
+    "description": "Real Korean sign; lettering visually checked for TurtleSign.",
+    "changes": "Resized only; sign text unchanged."
   }
 ]
