@@ -95,3 +95,8 @@ AndroidX 콜백을 포함한 디버그 APK 빌드, 별도 Chrome의 android-back
 ## 학습 재개·복습 빈 상태 개선 (2026-10-20)
 
 묶음 상세의 이어하기 우선, 저장 묶음 이름/남은 수 안내, 패스 안내 후 원래 화면 복귀, 복습 빈 상태의 다음 예정일·학습 탐색을 추가했다. flow-clarity/first-flow/progress-guards/android-back/usability/state-validation Chrome 검증을 통과했다. Android 디버그 APK를 다시 빌드했으며 휴대폰에는 설치하지 않았다. 실제 기기의 글꼴 확대·TalkBack 확인은 별도다.
+
+
+## 발음 준비·실패 흐름 개선 (2026-10-20)
+
+한국어 음성 목록 준비를 최대 1.8초 기다리고 취소/오류 상태를 뜻 본문 안에서 갱신한다. 화면 이동·연습 평가·사진 오류 뒤의 늦은 재생/콜백을 차단한다. audio-ux/usability/first-flow/android-back/sync-timer Chrome 검증 및 디버그 APK 빌드를 통과했다. 음성 엔진은 모의 객체로 오류/지연을 재현했으며 실제 기기 발음 품질·설치 상태는 확인하지 않았다. 이번 작업에서 휴대폰 재설치는 하지 않았다.

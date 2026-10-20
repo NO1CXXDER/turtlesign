@@ -90,3 +90,9 @@ img.turtle-mascot{object-fit:contain;pointer-events:none;user-select:none}
 .review-empty>small{display:block;margin-top:14px}
 
 .review-empty .saved-session-strip{margin-bottom:16px}
+
+/* Audio status updates in place so long meanings keep their scroll and focus. */
+.meaning-sheet .meaning .audio-status{font-size:12px;line-height:1.6;margin:8px 0 12px;padding:10px 12px;border-radius:12px;background:#f0f7e8;color:#526747}
+.meaning-sheet .meaning .audio-status.error-inline{background:#fff4df;color:#805b1e}
+.meaning-sheet .meaning .audio-status[hidden]{display:none}
+.audio[aria-busy="true"]{background:#edf6e3;color:#588d2e}
