@@ -681,7 +681,7 @@ flowchart TD
 
 | 요소 | 문구·초기값 | 동작 |
 |---|---|---|
-| 음성 스위치 | `Play audio when meaning opens`, 초기 off | 변경 즉시 저장. `Plays once per card after you reveal the meaning.` 설명 |
+| 음성 스위치 | `Play audio when meaning opens`, 초기 off | 저장 성공 후 스위치만 갱신하며 스크롤·포커스 유지. `Plays once per card after you reveal the meaning.` 설명 |
 | 데이터 안내 | `Your progress is stored on this device. It may be lost if you uninstall the app or change devices.` | 보조 정보 |
 | 초기화 | `Reset learning progress` | OVR-03 |
 | 정보 | `App version {version}`, `Content pack {version}` | 표시 전용 |
@@ -695,7 +695,7 @@ flowchart TD
 상단 뒤로가기와 `Content issue` → 안내 → 선택 유형 → 자동 포함 정보 → 복사 버튼.
 
 - 안내: `Copy these details if you want to report a content issue. Nothing is sent automatically.`
-- 단일 선택 라디오: `Photo`, `Korean text`, `English meaning`, `Audio`, `Other`. 초기값 미선택. 선택 전 `Copy issue details` 비활성.
+- 단일 선택 라디오 그룹 `Content issue type`: `Photo`, `Korean text`, `English meaning`, `Audio`, `Other`. 초기값 미선택. 선택 전 `Copy issue details` 비활성. 선택은 화면 전체를 재생성하지 않으며 방향키·Home/End 조작을 지원한다(32절).
 - 자동 포함 정보: 한국어 표현, expressionId, imageId, 앱 버전, 콘텐츠 버전. 날짜·기기 식별자·위치·학습 기록·사진 파일은 포함하지 않는다.
 - 복사 텍스트 예시: `Issue: English meaning / Korean: 약국 / Expression: exp_001 / Image: img_001 / App: 0.1.0 / Content: 1.0`.
 - 성공 피드백: `Copied. Nothing has been sent.` 실패: `Couldn't copy. Try again.`. 별도 전송 버튼·신고 접수 완료 문구는 없다.
@@ -1373,3 +1373,30 @@ flow-clarity-qa.cjs로 무료 재개·다른 묶음에서 재개·완료 후 안
 | FR-55 | 발음 준비와 읽기 흐름 보호 | 지연된 한국어 음성 대기·취소·재시도. 오류 후 설명 DOM·스크롤·포커스·저장 기록 유지. 이전 콜백의 화면 변경/뒤늦은 재생 차단 |
 
 검증: audio-ux-qa.cjs의 모의 음성 엔진으로 지연 목록·언어 선택·준비 취소/만료·엔진 실패·API 없음·연습 평가·사진 오류·리스너 해제·오프라인·320px·원문 보존을 확인한다. usability/first-flow/android-back/sync-timer 회귀와 Android APK 빌드도 수행한다. 실제 기기에서의 음성 품질·한국어 음성 설치 상태·오프라인 TTS 지원은 별도 확인 항목이다.
+
+
+## 32. 탭·설정·신고 선택의 화면 맥락 유지 (2026-10-20)
+
+### 32.1 하단 탭 이동
+
+Home·Review·My turtle의 스크롤 위치를 현재 실행 메모리에 각각 보관한다. 하단 탭으로 다시 진입하면 해당 화면의 위치를 복원하고 선택한 탭에 포커스를 유지한다. 이미 활성인 탭을 다시 누르면 재렌더링·스크롤 초기화·추가 history 항목 생성을 하지 않는다. 탭의 위치 기억은 localStorage 학습 기록에 저장하지 않는다.
+
+결과의 Back to home·학습 닫기·시스템 Back 등 기존 상위 화면 이동은 유지한다. 하단 탭 복원 때문에 결과 요약 후 홈 주요 안내가 가려지지 않도록 결과→홈 이동에는 탭 스크롤 복원을 적용하지 않는다. Home의 시스템 Back 종료 요청 규칙과 무료 Review/My turtle 잠금은 유지한다.
+
+### 32.2 설정 변경
+
+자동 발음 설정 저장 성공 시 스위치의 on 클래스와 aria-checked만 갱신한다. 현재 화면 DOM·스크롤·스위치 포커스를 보존한다. 저장 실패 시에는 설정 상태를 반영하지 않고 기존 쓰기 오류 팝업을 제공한다. Cancel은 기존 스위치로 복귀하고 Retry는 저장 성공 후 동일 요소의 상태를 갱신한다. 다른 탭/창 기록 보호·읽기 실패 차단도 기존 공통 저장 흐름을 사용한다.
+
+### 32.3 신고 항목 선택
+
+하나의 라디오 그룹으로 제공하며 초기에는 첫 항목만 키보드 탭 순서에 포함한다. 선택 후에는 선택 항목만 tabindex=0, 나머지는 -1로 설정한다. 마우스/터치 선택은 클래스·aria-checked·복사 버튼 활성 상태만 갱신하며 화면을 재생성하지 않는다. 방향키는 순환 선택하고 Home/End는 첫/끝 항목을 선택한다. 키보드 이동 시 선택 항목을 화면 안으로 스크롤해 포커스가 가려지지 않게 한다.
+
+선택·복사는 학습·평가·세션·일일 기록을 변경하지 않고 외부로 전송하지 않는다. 학습 화면으로 돌아가면 기존 카드와 뜻 펼침 상태를 유지한다. 앱을 재실행하면 신고 선택은 남기지 않는다.
+
+| ID | 요구사항 | 인수 기준 |
+|---|---|---|
+| FR-56 | 탭 탐색 위치 유지 | 탭별 위치/선택 포커스 복원, 활성 탭 재선택 시 DOM·history 유지. 결과 홈/시스템 Back 규칙 보존 |
+| FR-57 | 설정 조작의 맥락 보존 | 저장 성공/실패/취소/재시도에서 동일 스위치·스크롤·포커스 유지, 저장 전 상태 변경 없음 |
+| FR-58 | 신고 선택의 조작 일관성 | 재렌더링 없는 단일 선택·복사 활성화, 라디오 키보드 순환·가시 포커스, 기록 불변·전송 없음 |
+
+context-ux-qa.cjs로 탭별 스크롤/포커스·활성 탭 history·설정 저장 오류/재시도·신고 키보드/복사/복귀·320px와 높이 420px의 포커스 가시성·오프라인 기록 보존을 검증한다. 무료/패스·학습·성장·뒤로가기·설명 스크롤·시간 집계 회귀 및 Android 빌드를 함께 수행한다. 실제 TalkBack/VoiceOver 사용성 검증은 별도다.
