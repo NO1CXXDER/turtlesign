@@ -2,10 +2,18 @@
 
 한국을 방문했거나 방문할 외국인을 위한 실제 간판 사진 기반 한국어 학습 앱의 설계 및 인터랙티브 프로토타입입니다.
 
+- [Android Studio에서 열기·실기기 실행](ANDROID.md)
 - [통합 PRD·SRS](PRD_SRS.md)
+- [추가 개선점과 우선순위](IMPROVEMENTS.md)
 - [인터랙티브 HTML](design.html): 브라우저에서 직접 열 수 있습니다.
 - [프로토타입 개발·검증 안내](prototype/README.md)
 - [사진 출처와 라이선스](prototype/assets/sources.json)
+
+## 현재 상태
+
+HTML 앱 버전 0.10 · 설계 문서 0.10. 고유 표현 17개·사진 14장을 포함하며 공항/이동/식사 묶음은 6/3/2개입니다. 무료 하루 1세션·거북패스 체험·학습/먹이/누적 성장 흐름을 시연합니다.
+
+정식 앱의 최소 60표현·검수 녹음·실제 결제·실기기 성능/접근성·사용자 학습 효과 검증은 아직 완료하지 않았습니다. Settings의 예전 콘텐츠 수량 표시 등 알려진 불일치는 개선 목록에서 추적합니다.
 
 ## 빌드
 
@@ -26,9 +34,15 @@ node prototype/pass-qa.cjs
 node prototype/pass-edge-qa.cjs
 node prototype/growth-qa.cjs
 node prototype/journey-qa.cjs
+node prototype/first-flow-qa.cjs
+node prototype/readability-growth-qa.cjs
+node prototype/sync-timer-qa.cjs
+node prototype/recovery-schedule-qa.cjs
+node prototype/progress-guards-qa.cjs
+python3 -m unittest discover -s prototype -p test_fetch_assets.py
 ```
 
-테스트는 별도의 브라우저 컨텍스트를 사용합니다. 캡처 결과 `prototype/qa/`는 Git에 포함하지 않습니다. 기존 `prototype/qa.js`는 초기 학습 흐름 검증 스크립트로 현재 권한 정책과 일부 기대값이 다릅니다.
+현재 검증은 Google Chrome 기능 흐름 기준입니다. 테스트는 별도의 브라우저 컨텍스트를 사용합니다. 캡처 결과 `prototype/qa/`는 Git에 포함하지 않습니다. 기존 `prototype/qa.js`는 초기 학습 흐름 검증 스크립트로 현재 권한 정책과 일부 기대값이 다릅니다.
 
 ## 브랜치와 커밋
 
@@ -40,3 +54,36 @@ node prototype/journey-qa.cjs
 ## 자산
 
 사진별 저작자·원본 링크·이용 조건은 `prototype/assets/sources.json` 및 앱의 Photo credits 화면에 기록되어 있습니다. 거북이 로고와 캐릭터는 이 프로젝트의 디자인 자산입니다. 사진의 개별 라이선스가 저장소 전체에 적용되는 것은 아닙니다.
+
+
+## 사진 추가
+
+기본 실행은 현재 목록 검증만 수행합니다. 새 사진은 Commons 파일 제목으로 명시적으로 추가합니다. 기존 사진 순서·메타데이터·파일은 유지합니다.
+
+```sh
+python3 prototype/fetch_assets.py
+python3 prototype/fetch_assets.py --add-title 'Commons photo title.jpg' --width 2000
+python3 prototype/build.py
+```
+
+새 사진은 표시 글자·목표 영역·맥락을 확인한 뒤 `prototype/build.py`에 표현을 추가합니다. 도구는 사진 추가를 한 번에 하나씩 실행하며, 기존 사진의 자동 갱신은 하지 않습니다.
+
+
+## 문서 유지 규칙
+
+정책·화면이 바뀌면 PRD의 관련 요약·상세·요구사항·검증 기준을 함께 수정합니다. 구현되지 않은 목표와 현재 HTML 상태를 구분하며, 새 제안은 IMPROVEMENTS.md에 근거·우선순위·완료 조건을 기록합니다. 문서만 개정하는 경우 앱 버전을 함께 올릴 필요는 없습니다.
+
+
+## v0.9 학습 개선
+
+사진 오류는 Result/Home의 Retry unavailable photos로 같은 세션의 실패 항목만 재시도합니다. 기존 평가·하루 한도는 유지합니다. 결과에 다음 복습 일정을 안내하고, 새 예정일은 세션 시작일이 아닌 실제 평가일로 계산합니다. 공항 새 세션은 같은 사진의 카드가 연속하지 않도록 배치하며 기존 저장 큐는 유지합니다.
+
+
+## v0.10 기록 보호·복습 단계
+
+읽기 실패 중 일반 저장을 차단하고 명시적 초기화만 예외로 허용합니다. 같은 표현의 복습 단계는 현지 날짜당 한 번만 늘어나며, 같은 날 추가 연습은 예정일을 미루지 않습니다. 무료로 이미 본 묶음에서는 새 학습 가능 문구 대신 다른 묶음 선택을 제공합니다.
+
+
+## Android 뒤로가기 검증
+
+`npm run android:sync` 후 `node prototype/android-back-qa.cjs`로 모달·뜻 패널·화면 복귀와 Home의 네이티브 종료 요청 규칙을 확인합니다. 실제 기기의 시스템 Back은 재빌드·업데이트 설치 후 별도로 확인합니다. 네이티브 연결 설명은 ANDROID.md를 따릅니다.
