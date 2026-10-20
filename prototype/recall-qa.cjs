@@ -1,0 +1,143 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const { pathToFileURL } = require('node:url');
+const path = require('node:path');
+const fs = require('node:fs');
+(async () => {
+  fs.mkdirSync('prototype/qa', { recursive: true });
+  const browser = await chromium.launch({ headless: true, channel: 'chrome' });
+  try {
+    const p = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', timezoneId: 'Asia/Seoul' });
+    p.setDefaultTimeout(8000);
+    await p.clock.install({ time: new Date('2026-10-21T12:00:00+09:00') });
+    const key = 'sign-korean-design-v02', errors = [], network = [];
+    p.on('pageerror', e => errors.push(e.message));
+    p.on('request', r => { if (/^https?:/.test(r.url())) network.push(r.url()); });
+    const click = action => p.locator(`[data-action="${action}"]:not(:disabled)`).first().click();
+    const state = () => p.evaluate(() => SignKorean.getState());
+    const screen = () => p.evaluate(() => SignKorean.getScreen());
+    const rated = s => ({ learning: s.learning, events: s.events, session: s.session });
+    const seed = async (pass = true, statuses = ['rated', 'rated'], ms = 0) => {
+      await p.evaluate(({ key, pass, statuses, ms }) => {
+        const today = SignKorean.dateKey(), s = SignKorean.getState(), ids = ['exp_009', 'exp_003'];
+        Object.assign(s, { onboardingDone: true, pass, autoAudio: false, learning: {}, events: [], daily: { [today]: { activeMs: ms } }, turtle: { food: 0, fed: 0 } });
+        const queue = statuses.map((status, i) => {
+          if (status === 'skipped') return { id: ids[i], status, skipReason: 'photo_error' };
+          const rating = i === 1 ? 'learn' : 'know', dueDate = SignKorean.plusDays(today, 1);
+          s.learning[ids[i]] = { lastRating: rating, knownStreak: rating === 'learn' ? 0 : 1, dueDate, lastRatedAt: new Date().toISOString() };
+          return { id: ids[i], status, rating, dueDate };
+        });
+        s.session = { id: 'recall-source', mode: 'normal', origin: 'home', bundleId: 'first-meal', referenceDate: today, access: pass ? 'pass' : 'free', queue, cursor: queue.length, status: 'completed', undo: null };
+        if (!pass) s.daily[today].freeSessionId = s.session.id;
+        localStorage.setItem(key, JSON.stringify(s));
+      }, { key, pass, statuses, ms });
+      await p.reload();
+      await p.selectOption('#screen-picker', 'result', { force: true });
+    };
+    await p.goto(pathToFileURL(path.resolve('www/index.html')).href);
+    await seed(false);
+    assert.equal(await p.locator('[data-action="begin-recall"]').count(), 0);
+    const free = await state();
+    await p.evaluate(() => { const b = document.createElement('button'); b.dataset.action = 'begin-recall'; b.id = 'forced-recall'; document.body.append(b); b.click(); b.remove(); });
+    assert.equal(await screen(), 'pass');
+    assert.deepEqual(await state(), free);
+    await p.evaluate(() => SignKorean.handleBack());
+    assert.equal(await screen(), 'result');
+
+    await seed();
+    const before = await state();
+    await click('begin-recall');
+    assert.equal(await screen(), 'recall');
+    assert.equal(await p.locator('[data-action="next-recall"]').isDisabled(), true);
+    assert.equal(await p.locator('[data-action="know"]').count(), 0);
+    assert.equal(await p.locator('.swipe-tag').count(), 0);
+    const box = await p.locator('#swipe-card').boundingBox();
+    await p.mouse.move(box.x + 20, box.y + 20); await p.mouse.down();
+    await p.mouse.move(box.x + box.width - 20, box.y + 20, { steps: 8 }); await p.mouse.up();
+    assert.deepEqual(rated(await state()), rated(before));
+    assert.equal(await p.locator('[data-action="next-recall"]').isDisabled(), true);
+    await p.locator('.device').screenshot({ path: 'prototype/qa/recall-front.png' });
+    await p.locator('.meaning-handle').press('ArrowUp');
+    assert.equal(await p.locator('.korean').innerText(), '커피');
+    assert.equal(await p.locator('[data-action="next-recall"]').isDisabled(), false);
+    await click('zoom'); await p.evaluate(() => SignKorean.handleBack());
+    assert.equal(await screen(), 'recall');
+    assert.equal(await p.locator('.meaning-sheet.open').count(), 1);
+    await p.evaluate(() => SignKorean.handleBack());
+    assert.equal(await screen(), 'recall');
+    assert.equal(await p.locator('.meaning-sheet.open').count(), 0);
+    await click('next-recall');
+    assert.equal(await p.locator('[data-action="next-recall"]').isDisabled(), true);
+    await p.locator('.meaning-handle').press('ArrowUp');
+    assert.equal(await p.locator('.korean').innerText(), '정식');
+    await p.setViewportSize({ width: 320, height: 700 });
+    await p.locator('.device').screenshot({ path: 'prototype/qa/recall-meaning-small.png' });
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await click('next-recall');
+    assert.equal(await screen(), 'result');
+    assert.match(await p.locator('.recall-offer').innerText(), /2 of 2 meanings checked/);
+    assert.deepEqual(rated(await state()), rated(before));
+    assert.deepEqual((await state()).turtle, before.turtle);
+    await click('begin-recall');
+    await p.evaluate(() => SignKorean.handleBack());
+    assert.equal(await screen(), 'result');
+    await click('begin-recall'); await p.reload();
+    assert.equal(await screen(), 'home');
+    assert.deepEqual(rated(await state()), rated(before));
+
+    // Leaving Result closes Undo only after persistence succeeds; failed entry is retryable.
+    await seed();
+    await p.evaluate(key => {
+      const s=SignKorean.getState();
+      s.events=[{id:'source-event',sessionId:s.session.id,position:1,expressionId:'exp_003',rating:'learn',reverted:false}];
+      s.session.undo={id:'exp_003',previous:null,index:1,eventId:'source-event'};
+      localStorage.setItem(key,JSON.stringify(s));
+    }, key);
+    await p.reload(); await p.selectOption('#screen-picker','result',{force:true});
+    const withUndo=await state();
+    await p.evaluate(()=>{window.oldWrite=Storage.prototype.setItem;Storage.prototype.setItem=()=>{throw Error('full');};});
+    await click('begin-recall');
+    assert.equal(await screen(),'result');
+    assert.deepEqual(await state(),withUndo);
+    await p.evaluate(()=>Storage.prototype.setItem=oldWrite);
+    await click('retry-write');
+    assert.equal(await screen(),'recall');
+    assert.equal((await state()).session.undo,null);
+    assert.deepEqual((await state()).learning,withUndo.learning);
+    assert.deepEqual((await state()).events,withUndo.events);
+
+    await seed(true, ['rated', 'skipped']);
+    assert.match(await p.locator('.recall-offer button').innerText(), /1 sign/);
+    await click('begin-recall');
+    await p.locator('.image-frame img').evaluate(n => n.dispatchEvent(new Event('error')));
+    assert.match(await p.locator('[data-action="next-recall"]').innerText(), /Skip unavailable/);
+    await click('next-recall');
+    assert.match(await p.locator('.recall-offer').innerText(), /0 of 1 meanings checked · 1 photo unavailable/);
+    await seed(true, ['skipped', 'skipped']);
+    assert.equal(await p.locator('.recall-offer').count(), 0);
+
+    // Active recall follows the same >5 minute, idle, modal, and daily reward rules.
+    await seed(true, ['rated', 'rated'], 299000);
+    await click('begin-recall');
+    const today = await p.evaluate(() => SignKorean.dateKey());
+    await p.clock.runFor(3000);
+    assert.equal((await state()).daily[today].activeMs, 299000);
+    await p.locator('.meaning-handle').press('ArrowUp');
+    await p.clock.runFor(3000);
+    assert.ok((await state()).daily[today].activeMs > 300000);
+    assert.equal((await state()).turtle.food, 1);
+    assert.equal((await state()).daily[today].foodGranted, true);
+    await click('zoom'); const atModal = (await state()).daily[today].activeMs;
+    await p.clock.runFor(5000);
+    assert.equal((await state()).daily[today].activeMs, atModal);
+    await click('cancel');
+    await p.locator('.meaning-handle').press('ArrowDown');
+    await p.clock.runFor(35000);
+    const idle = (await state()).daily[today].activeMs;
+    await p.clock.runFor(5000);
+    assert.equal((await state()).daily[today].activeMs, idle);
+    assert.equal((await state()).turtle.food, 1);
+    assert.deepEqual(errors, []); assert.deepEqual(network, []);
+    console.log('PASS: paid-only optional two-sign recall, Learn again priority, reveal gate, no horizontal ratings, unchanged source session/learning/events, Back/zoom/reload, 320px, photo skip/all-unavailable exclusion, active time >5min/one leaf/idle/modal rules, offline. Learning efficacy is not measured.');
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exit(1); });
