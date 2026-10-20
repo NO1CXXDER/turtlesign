@@ -20,7 +20,7 @@
 | 콘텐츠 | 34개 고유 표현·간판 사진/메뉴 21이미지, 7개 묶음(6/3/2/9/6/5/6개). 공유 표현은 동일 ID 사용 | 최소 60개 고유 표현·전 항목 검수·추가 사진 확보 |
 | 학습·성장 | 무료 하루 1세션·패스 체험·누적 성장·탭 저장 보호 | 실결제 권한·구매 복원·지원 기기 검증 |
 | 음성 | 기기 한국어 TTS. 오프라인 가능 여부는 기기 음성 엔진에 의존 | 검수된 오프라인 발음 파일 |
-| 저장 | schema=1 단일 localStorage 레코드, 사진/표현 ID 유지, 같은 저장소의 탭 제어 | 엄격한 필드 검증·콘텐츠 버전별 이전·삭제 콘텐츠 복구 |
+| 저장 | schema=1 단일 localStorage 레코드, 사진/표현 ID 유지, 같은 저장소의 탭 제어 | 콘텐츠 버전별 이전·삭제 콘텐츠 항목별 복구 |
 | 검증 | 별도 Chrome 환경의 기능 회귀 검증 | 실기기 성능·200% 글자·VoiceOver/TalkBack·학습 효과 파일럿 |
 | 계측 | 평가 이벤트 저장. 파일럿용 전체 행동 이벤트는 미구현 | 9.2의 로컬 검증 이벤트와 동의 기반 관찰 |
 
@@ -1109,7 +1109,7 @@ FR-35는 16.6의 무료 하루 한도다. 기존 FR-15(콘텐츠 오류 정보)�
 | Entitlement | pass boolean | 실제 결제 검증·만료·구매 복원 없음 |
 | Turtle | turtle.food / turtle.fed | foodBalance / totalFed에 대응. 별도 feedEvents 없음 |
 | DailyActivity | daily[현지날짜] | activeMs / foodGranted / freeSessionId |
-| Settings | onboardingDone / autoAudio / schema | schema=1. 전체 필드의 엄격한 검증은 아직 없음 |
+| Settings | onboardingDone / autoAudio / schema | schema=1. 알려진 필드와 세션·Undo 참조 검증은 28절을 따름 |
 | 파일럿 검증 이벤트 | 평가 이벤트만 존재 | session_started·meaning_opened 등 행동 계측 미구현 |
 
 ### 21.2 우선순위와 변경 승인
@@ -1259,7 +1259,7 @@ MainActivity에 AndroidX OnBackPressedCallback을 등록하고 앱 화면의 han
 | FR-46 | 고정 콘텐츠 ID와 메타데이터 | 순서를 바꿔도 ID별 표현과 이미지 연결 동일. 설정·오류 복사의 수량/버전 일치. 새 세션 버전 저장, 구버전 상태 유지 |
 | FR-47 | 빌드 전 콘텐츠 검증 | 중복/누락/잘못된 영역·참조를 빌드 실패 처리. 실패 시 기존 HTML 보존 |
 
-검증은 test_content_catalog.py와 content-metadata-qa.cjs 및 기존 학습·콘텐츠 회귀를 사용한다. 미완료 후속 항목은 IMP-02(저장 전체 검증·삭제 콘텐츠 복구), IMP-03(60표현·다른 사진), IMP-05(실기기 접근성)다.
+검증은 test_content_catalog.py와 content-metadata-qa.cjs 및 기존 학습·콘텐츠 회귀를 사용한다. 미완료 후속 항목은 IMP-02(버전별 이전·삭제 콘텐츠 항목별 복구), IMP-03(60표현·다른 사진), IMP-05(실기기 접근성)다.
 
 ## 27. 자연스러운 거북이 목 연결과 성장 연출 (2026-10-20)
 
@@ -1276,3 +1276,28 @@ MainActivity에 AndroidX OnBackPressedCallback을 등록하고 앱 화면의 han
 | FR-48 | 자연스러운 목 성장 | 0~365 단계에서 머리·몸 원본 비율과 팔/등딱지 연결 유지. 단일/일괄 급여는 연속 보간, 모션 감소는 즉시 최종 표시. 저장된 먹이·성장 수치 보존 |
 
 검증은 turtle-neck-qa.cjs의 단계별 그림 및 중간 프레임 확인, growth/readability-growth/journey 회귀와 Android 빌드를 사용한다. 화면 캡처의 수동 검수와 구조 검증을 함께 수행하며 실기기 설치·렌더링 검증과 구분한다.
+
+## 28. 저장 필드·진행 위치·Undo 검사 (2026-10-20)
+
+렌더링·계산에 기록을 사용하기 전과 localStorage에 새 값을 쓰기 전에 state-validation.js로 알려진 필드를 검사한다. 저장 키와 schema=1은 유지한다. 정상 기존 기록의 큐·평가·먹이·성장 수치를 재작성하거나 한도를 초기화하지 않는다.
+
+| 검사 대상 | 검사 기준 |
+|---|---|
+| 상위 상태 | 객체, schema=1, onboardingDone boolean. pass/autoAudio가 있으면 boolean |
+| 학습 이력 | 표현 ID 형식, learn/know, 음수 없는 안전 정수 knownStreak, 실제 달력 예정일·유효 시각. lastKnownAdvanceDate는 null/누락 호환 |
+| 일일 기록 | 실제 날짜 키·객체, 유한한 음수 없는 숫자 activeMs(소수 허용), boolean foodGranted, 비어 있지 않은 무료 세션 ID |
+| 거북이 | food/fed는 음수 없는 안전 정수. 저장 연산 결과가 안전 정수 범위를 넘으면 저장 거절 |
+| 이벤트 | 고유 ID, 세션/표현/위치/평가. 시각·현지 날짜·reverted가 있으면 올바른 타입/값 |
+| 세션 큐 | 최대 10개, 중복 없는 제공 중 표현, pending/rated/skipped, rated의 올바른 평가·선택적 예정일 |
+| 세션 위치 | cursor는 큐 범위 내 정수. active는 첫 pending, completed는 pending 없음·cursor=길이 |
+| Undo | 큐의 rated 항목·동일 세션/표현/위치/평가의 미취소 이벤트와 연결. 이전 학습 스냅샷 검사 |
+
+구버전 선택 필드 pass/autoAudio/daily/turtle/origin/undo/access 누락은 기존 기본값과 호환한다. 구버전 무료 세션 access를 복원할 때 referenceDate의 한도를 유지한다. 불러오기만으로 localStorage 원문을 덮어쓰지 않는다. 현재 콘텐츠에 없는 과거 learning 항목은 보존하며 현재 복습 건수·다음 예정일 계산에서 제외한다.
+
+읽기 검사 실패는 기존 읽기 오류 흐름으로 연결한다. 설정의 재읽기·출처 확인·명시적 초기화 확인을 제공하며 그 외 저장은 차단한다. 정상값을 만들지 못한 저장은 기존 쓰기 오류 흐름으로 연결하고 state를 확정하지 않는다. 학습 시간을 숫자로 강제 변환하거나 손상된 Undo를 임의의 다른 이벤트에 연결하지 않는다.
+
+| ID | 요구사항 | 인수 기준 |
+|---|---|---|
+| FR-49 | 저장 필드와 진행 참조 보호 | 손상 값·잘못된 cursor·끊긴 Undo를 사용 전 검출. 읽기 실패 원문 유지, 저장 전 안전 정수 초과 차단. 정상 구버전 재개·Undo·한도 보존 |
+
+삭제 콘텐츠가 큐에 있으면 기존 읽기 오류 보호를 유지한다. 항목별 큐 복구·버전별 저장 이전·모든 과거 이벤트 간 전체 감사는 후속 작업이다. state-validation-qa.cjs와 기존 기록 보호·학습·타이머·급여 회귀로 검증한다.

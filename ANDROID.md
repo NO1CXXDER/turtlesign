@@ -81,3 +81,7 @@ AndroidX 콜백을 포함한 디버그 APK 빌드, 별도 Chrome의 android-back
 ## 거북이 목 성장 개선 (2026-10-20)
 
 목 연결을 곡선 기반으로 바꾸고 급여 시 부드러운 보간과 장기 성장의 시각적 길이 조정을 적용했다. 승인된 PNG 원본과 먹이·성장 기록은 유지한다. Chrome에서 turtle-neck(0~365 단계·급여 중간 프레임·모션 감소), readability-growth, journey 검증 및 Java 21 APK 빌드를 통과했다. 이번 버전은 휴대폰에 설치하지 않았다.
+
+## 저장 기록 보호 보강 (2026-10-20)
+
+알려진 저장 필드·cursor·Undo 연결을 읽기/쓰기 전에 검사하도록 변경했다. 정상 구버전 기본값과 무료 세션 한도는 유지하고 손상 원문을 자동 초기화하지 않는다. state-validation의 손상 32사례·원문 보존·구버전 재개·안전 정수 초과 검사와 progress-guards, first-flow, recovery-schedule, sync-timer, turtle-neck Chrome 검증을 통과했다. Python 콘텐츠/사진 검증 8개와 Java 21 APK 빌드도 통과했으며 휴대폰에는 설치하지 않았다.

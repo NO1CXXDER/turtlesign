@@ -69,6 +69,7 @@ python3 prototype/build.py
 - `template.html`: 미리보기와 앱 컨테이너.
 - `styles.css`: 반응형 스타일.
 - `app.js`: 화면·학습·저장·제스처.
+- `state-validation.js`: 렌더링·저장 전 알려진 필드와 세션/Undo 연결 검사. build.py가 app.js 앞에 포함한다.
 - `content/catalog.json`: 명시적 표현 ID·이미지 ID·묶음·콘텐츠 버전 원본.
 - `content_catalog.py`: 빌드 전 콘텐츠 검증·사진 연결.
 - `build.py`: 검증된 데이터로 독립 HTML 빌드.
@@ -100,3 +101,9 @@ readFailure에서는 공통 save 함수가 일반 저장을 차단한다. Settin
 무료 묶음은 all-seen/daily-used/new-signs 상태별 문구와 CTA를 제공한다. 모두 본 묶음은 Choose another pack이 주요 행동이며 복습 패스 안내는 보조다. progress-guards-qa.cjs가 손상 기록 보존·초기화 실패/재시도·재읽기·일일 증가·무료 묶음 상태를 검증한다.
 
 목 연결 검증은 `node prototype/turtle-neck-qa.cjs`로 실행한다. 0/1/5/10/29/30/31/60/90/365 단계와 단일·일괄 급여 중간 프레임, 확대·비교·작은 화면·reduced-motion을 확인한다. 캐릭터 PNG 자체는 편집하지 않는다.
+
+## 저장 필드 검증
+
+state-validation.js는 localStorage에서 읽은 값과 새로 저장할 값을 검사한다. 날짜·평가·단계·시간·지급 플래그·거북이 정수·이벤트·큐·cursor·Undo 참조가 잘못되면 기존 오류 안내를 사용하고 원문을 유지한다. 구버전 선택 필드 누락은 호환하지만 잘못된 타입을 권한/시간으로 강제 변환하지 않는다. 과거 learning 항목은 현재 콘텐츠에 없어도 보존하고 다음 복습일 계산에서 제외한다. 알 수 없는 큐 ID는 자동 삭제하지 않는다.
+
+`node prototype/state-validation-qa.cjs`는 손상 32사례, 읽기 오류 중 조작·초기화 취소의 원문 보존, 정상 Undo/재실행, 구버전 기본값/무료 세션 한도, 저장 전 정수 초과를 확인한다. 이 검증은 삭제 콘텐츠 항목별 큐 복구나 모든 역사 이벤트 상호 일관성 감사를 구현했다는 의미는 아니다.

@@ -5,7 +5,7 @@ from content_catalog import load_pack
 
 pack=load_pack(root)
 photos,cards,bundles=pack['photos'],pack['cards'],pack['bundles']
-html=(root/'template.html').read_text().replace('__CSS__',(root/'styles.css').read_text()).replace('__CONTENT__',json.dumps(pack,ensure_ascii=False).replace('</','<\\/')).replace('__JS__',(root/'app.js').read_text())
+html=(root/'template.html').read_text().replace('__CSS__',(root/'styles.css').read_text()).replace('__CONTENT__',json.dumps(pack,ensure_ascii=False).replace('</','<\\/')).replace('__JS__',(root/'state-validation.js').read_text()+'\n'+(root/'app.js').read_text())
 logo='data:image/svg+xml;base64,'+base64.b64encode((root/'assets/turtle-logo.svg').read_bytes()).decode()
 html=html.replace('__TURTLE_LOGO__',logo)
 mascot='data:image/png;base64,'+base64.b64encode((root/'assets/turtle-mascot-v1.png').read_bytes()).decode()
