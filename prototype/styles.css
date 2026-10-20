@@ -106,3 +106,21 @@ img.turtle-mascot{object-fit:contain;pointer-events:none;user-select:none}
 .recall-prompt p{font-size:12px;line-height:1.6;color:#526747;margin:0 0 12px}
 .recall-page .study-actions>.btn{width:100%}
 .recall-page .topbar strong{font-size:14px}
+
+/* A self-paced goal view connects short packs without estimating reading speed. */
+.practice-goal{margin:8px 0 22px}
+.practice-goal-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:20px;background:#e5f3d5;color:#588d2e;margin-bottom:18px}
+.practice-goal-icon svg{width:30px;height:30px}
+.practice-goal h2{font-size:28px;line-height:1.2;margin:12px 0}
+.practice-goal>p:last-child,.practice-recommendation>p:not(.eyebrow),.practice-recall p,.practice-rhythm p,.practice-rhythm li{font-size:13px;line-height:1.7;color:#526747}
+.practice-recommendation{padding:20px;border:2px solid #d4e8bc;border-radius:22px;background:#f5fbed;margin:20px 0}
+.practice-recommendation h3{font-size:22px;line-height:1.3;margin:12px 0}
+.practice-recommendation .btn,.practice-recall .btn{width:100%;font-size:14px}
+.practice-recall{padding:18px;border:2px solid #d8e9f2;border-radius:20px;background:#f3faff;margin:20px 0}
+.practice-recall strong{font-size:16px}
+.practice-rhythm{padding:4px 0 12px}
+.practice-rhythm h3{font-size:18px}
+.practice-rhythm ol{padding-left:23px}
+.practice-rhythm li{padding-left:3px;margin-bottom:10px}
+.practice-browse{min-height:48px;width:100%;justify-content:center}
+@media(max-height:750px){.daily-practice-page .practice-goal-icon{width:44px;height:44px;border-radius:16px;margin-bottom:12px}.daily-practice-page .practice-goal h2{font-size:24px}.daily-practice-page .practice-goal{margin-bottom:14px}}

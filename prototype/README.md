@@ -149,3 +149,12 @@ state-validation.js는 localStorage에서 읽은 값과 새로 저장할 값을 
 content/catalog.json의 선택적 variants는 같은 표현의 imageId·target·alt 및 필요한 사진별 context를 정의한다. 빌드가 사진 참조·좌표·중복·맥락을 검증한다. 새 패스 세션은 마지막 평가 사진의 다음 사진을 고르고 큐의 imageId에 고정한다. 예전 큐는 기본 사진을 유지하며 Undo·실패 사진 재시도·회상에서도 사진을 유지한다. learning.lastImageId는 선택 필드이며 평가 전에는 갱신하지 않는다.
 
 `node prototype/content-variants-qa.cjs`는 사진 교대·기존 큐 호환·맥락·재개/Undo/회상/재시도·잘못 연결된 사진의 원문 보호를 검증한다. 전체 목록과 출처는 ../CONTENT_CATALOG.md를 따른다.
+
+
+## 오늘의 학습으로 짧은 묶음 이어가기
+
+패스 사용자는 Home·My turtle·Result의 `Your daily practice`에서 실제 누적 시간과 남은 시간을 보고 다음 학습을 선택합니다. 진행 중 세션·실패 사진·획득 먹이·예정 복습을 우선 안내하고, 그 외에는 미학습 표현이 많은 다른 묶음을 추천합니다. 최근 회상과 전체 묶음 선택도 가능합니다.
+
+계획/미리보기 시간은 집계하지 않고 실제 학습·회상 활동만 기존 하루 기록에 합산합니다. 정확한 예상 소요 시간을 약속하거나 오늘 먹이를 받은 뒤 추가 먹이를 제공하지 않습니다. 실사용자의 소요 시간·동기 검증은 별도입니다.
+
+`npm run android:sync` 후 `node prototype/daily-practice-qa.cjs`로 권한·탐색 중 기록 보존·추천·복귀·보상·날짜 변경·320px를 검증합니다.

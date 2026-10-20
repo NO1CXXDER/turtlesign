@@ -475,6 +475,7 @@ MVP는 앱에 포함된 콘텐츠 팩, 기기 내 데이터 저장소, 화면·�
 | OVR-08 | Progress control | 모달·상단 배너 | 다른 탭 제어·최신 저장 충돌 |
 | SCR-13 | Photo credits | 보조 전체 화면 | Settings의 사진 출처 링크 |
 | SCR-14 | Optional recall | 전체 화면 | 패스 사용자의 Result 회상 버튼 |
+| SCR-15 | Your daily practice | 보조 전체 화면 | 패스 Home·My turtle·Result의 오늘 학습 시간 영역 |
 
 뜻 보기는 별도 화면이 아닌 SCR-05의 상태다. 복습할 개별 표현의 상세 화면, 계정 화면, 카메라 화면은 만들지 않는다.
 
@@ -775,6 +776,7 @@ flowchart TD
 | SCR-12 Choose your pack | before-first-start, resume-available, free-used |
 | SCR-13 Photo credits | all-photos-with-rights |
 | SCR-14 Optional recall | front, meaning, next-disabled, photo-error, one-sign, two-signs |
+| SCR-15 Your daily practice | cumulative-time, resume, retry-photos, due-review, suggested-pack, leaf-earned, leaf-spent, next-day |
 | OVR-05~07 Growth | first-feed, story-5, story-10, evolution-30, multiple-milestones, then-now, turtle-closeup |
 | OVR-08 Progress control | other-tab-owner, external-update, take-control, save-not-replayed |
 
@@ -926,6 +928,7 @@ Bundle 데이터: id, title, subtitle, goal, coverPhotoIndex, expressionIds. Ses
 - 지급 후: `Today’s long leaf is saved`, 하루 1개 지급 완료 및 먹이 보관 안내, `Visit your turtle` CTA.
 - 지급 시 학습을 가로막는 모달을 열거나 자동으로 먹이지 않는다. 사용자는 학습을 계속하거나 거북이로 이동한다. 세션은 보존한다.
 - 시간 경과마다 스크린리더에 반복 알림을 보내지 않는다. 색뿐 아니라 상태 문구로 지급 여부를 알린다.
+- 패스 Home·My turtle·Result의 시간 영역에서 `Your daily practice`로 진입해 누적/남은 시간과 다음 행동을 함께 확인한다(35절).
 
 ### 17.4 첫 먹이와 이야기·진화 보상
 
@@ -1467,3 +1470,43 @@ recall-qa.cjs로 권한·선택 순서·뜻 확인 잠금·수평 평가 없음�
 | FR-61 | 같은 ID의 사진 변형 | 새 유료 세션에서 사진 교대, 기존 큐 사진 유지, 재개/Undo/회상/사진 재시도 동일 사진. 잘못된 사진 연결 원문 보호 |
 
 Python 콘텐츠/자산 검증과 content-expansion/content-metadata/content-variants 회귀를 수행한다. 모든 새 표현의 실제 사진·뜻 펼침·평가·확대 영역을 확인하고 새 묶음의 무료 한도를 검사한다. 주요 학습·복습·회상·저장/시간·뒤로가기 회귀와 Android APK 빌드도 수행한다. 실기기 업데이트 설치와 학습자 검증은 별도로 진행한다.
+
+
+## 35. 짧은 묶음과 5분 목표를 연결하는 오늘의 학습 (2026-10-21)
+
+### 35.1 범위와 진입
+
+세 번째 개선 단계로 패스 사용자를 위한 선택형 `Your daily practice` 화면을 추가한다. 기존 Home의 자유로운 묶음 선택 구조와 결과의 주요 CTA는 유지한다. Home·My turtle·Result의 학습 시간 영역에서 진입하며, 무료에게는 링크를 제공하지 않는다. 직접 진입 동작을 요청해도 패스 안내를 통해 권한을 확인한다.
+
+학습 시간을 새로 시작하는 모드가 아니다. 기존 daily.activeMs를 읽고 인정된 m:ss와 300001ms까지의 남은 시간을 표시한다. 묶음·복습·회상의 시간은 같은 날짜 기록에 합산하며 묶음별 예상 소요 시간이나 완료까지의 남은 카드 수를 시간으로 환산해 약속하지 않는다.
+
+### 35.2 SCR-15 표시와 추천
+
+상단 원래 화면 복귀 → 작은 먹이 아이콘/목표 제목 → 누적·남은 시간 → 주요 추천 한 가지 → 조건부 최근 회상 → 자율 학습 방법 → 전체 묶음 탐색 순서로 표시한다. 오늘 먹이를 받았다면 목표 완료와 추가 학습이 선택 사항이며 두 번째 먹이는 생기지 않는다는 문구를 표시한다. 먹이를 모두 사용한 경우에는 현재 급여할 먹이가 없다고 안내한다.
+
+| 우선순위 | 조건 | 추천 행동 |
+|---|---|---|
+| 1 | 진행 중 세션 | 해당 묶음 이름·남은 수와 Continue saved session |
+| 2 | 완료 세션에 실패 사진 | 같은 세션의 Retry unavailable photos |
+| 3 | 오늘 먹이 획득 및 보유 먹이 > 0 | Visit your turtle. 자동 급여 없음 |
+| 4 | 현재 예정된 복습 후보 존재 | 최대 10표현의 기존 due 복습 |
+| 5 | 나머지 | 미학습 표현이 가장 많은 묶음 미리보기. 동률은 기존 목록 순서 |
+
+묶음 추천은 가능한 경우 직전 묶음을 제외해 같은 묶음을 곧바로 반복 추천하지 않는다. 표기한 표현 수는 실제 후보 수이며 정답률/예상 분량 시간으로 표현하지 않는다. 추천 묶음을 누르면 상세에서 내용을 확인한 뒤 별도로 학습을 시작한다. 최근 완료 세션에 유효 평가가 있으면 선택형 최대 두 장의 회상도 제공한다. 사용자는 전체 묶음 탐색·중단·휴식을 자유롭게 선택한다.
+
+학습 방법은 사진을 먼저 읽기 → 필요할 때 뜻 확인과 자기평가 → 선택형 회상 또는 다른 묶음으로 연결한다. 모든 단계의 필수 통과나 연속 묶음 강제 실행을 만들지 않는다.
+
+### 35.3 저장·시간·뒤로가기
+
+계획 화면과 묶음 미리보기는 학습 시간을 올리거나 세션/무료 한도를 생성하지 않는다. 실제 학습과 회상만 기존 활동 시간 규칙을 사용한다. 5분 초과·하루 먹이 한 개·30초 무조작·백그라운드/팝업 제외 정책은 유지한다. 날짜 변경과 앱 전경 복귀 시 계획 안내를 갱신하고 기존 기록을 바꾸지 않는다.
+
+진행 중 세션 재개와 사진 재시도는 기존 ID/진행 위치를 유지한다. due 복습은 기존 세션 생성·교체 확인·저장 실패 처리와 Review 복귀 규칙을 따른다. 결과에서 계획으로 떠날 때 Undo 권한은 기존 결과 이탈 규칙에 따라 종료한다. 이 외의 학습 기록은 탐색만으로 수정하지 않는다.
+
+계획에서 진입한 묶음 상세의 상단/시스템 Back은 계획으로 돌아간다. 계획의 Back은 진입한 Home/My turtle/Result/Review로 돌아가며, 더 이상 완료 세션이 없는 오래된 결과 경로는 Home으로 복귀한다. Home의 시스템 Back 종료 요청은 유지한다. 계획 진입 경로와 추천은 실행 메모리/현재 기록에서 계산하며 별도 저장 스키마를 추가하지 않는다.
+
+| ID | 요구사항 | 인수 기준 |
+|---|---|---|
+| FR-62 | 누적 목표와 다음 학습 연결 | 실제 누적/남은 시간, 재개/재시도/급여/복습/묶음의 상태별 추천, 무료 권한·기록·보상 정책 유지 |
+| FR-63 | 계획 탐색의 비학습 처리 | 화면 대기·미리보기에서 시간/한도 증가 없음. 원래 화면 복귀·날짜 갱신·먹이 소진 안내·320px 지원 |
+
+daily-practice-qa.cjs로 권한, 탐색 중 기록/시간 불변, 추천 우선순위·미리보기 Back·재개·사진 재시도·due 복습·회상·획득/소진·날짜 변경·320px·오프라인을 확인한다. 기존 first-flow/usability/recall/android-back/sync-timer/journey/pass-edge 회귀 및 Android 빌드도 수행한다. 실제 외국인 이용자의 묶음별 소요 시간·보상 조건 이해·학습 효과 관찰은 아직 진행하지 않았으며 별도 파일럿이 필요하다.

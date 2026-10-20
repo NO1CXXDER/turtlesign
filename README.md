@@ -164,3 +164,12 @@ node prototype/state-validation-qa.cjs
 기존 34개 표현에 29개를 추가해 63표현을 제공합니다. 실제 사진 4장을 추가하고 역·서울역·승차권에는 대체 사진을 연결했습니다. 패스의 다음 세션에서 사진을 교대로 선택하되 같은 표현의 복습 이력을 공유합니다. 기존 진행 큐·무료 한도·복습 간격은 유지합니다.
 
 `npm run android:sync` 후 `node prototype/content-variants-qa.cjs`와 content-expansion/content-metadata 검증을 실행합니다. 전체 표현·묶음·사진별 출처는 CONTENT_CATALOG.md를 따릅니다.
+
+
+## 오늘의 학습으로 짧은 묶음 이어가기
+
+패스 사용자는 Home·My turtle·Result의 `Your daily practice`에서 실제 누적 시간과 남은 시간을 보고 다음 학습을 선택합니다. 진행 중 세션·실패 사진·획득 먹이·예정 복습을 우선 안내하고, 그 외에는 미학습 표현이 많은 다른 묶음을 추천합니다. 최근 회상과 전체 묶음 선택도 가능합니다.
+
+계획/미리보기 시간은 집계하지 않고 실제 학습·회상 활동만 기존 하루 기록에 합산합니다. 정확한 예상 소요 시간을 약속하거나 오늘 먹이를 받은 뒤 추가 먹이를 제공하지 않습니다. 실사용자의 소요 시간·동기 검증은 별도입니다.
+
+`npm run android:sync` 후 `node prototype/daily-practice-qa.cjs`로 권한·탐색 중 기록 보존·추천·복귀·보상·날짜 변경·320px를 검증합니다.
