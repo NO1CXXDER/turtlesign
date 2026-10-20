@@ -90,3 +90,8 @@ AndroidX 콜백을 포함한 디버그 APK 빌드, 별도 Chrome의 android-back
 ## UI/UX 개선 검증 (2026-10-20)
 
 뜻 본문 내부 스크롤, 묶음 목록 위치/포커스 복귀, 결과의 사진 재시도·거북이·다음 묶음 연결, 날짜 변경/전경 복귀 안내를 보완했다. usability-qa, android-back, sync-timer Chrome 검증과 Java 21 디버그 APK 빌드를 통과했다. 이번 변경은 휴대폰에 업데이트 설치하지 않았으며 실제 기기의 글꼴 확대·TalkBack 검증은 별도로 수행해야 한다.
+
+
+## 학습 재개·복습 빈 상태 개선 (2026-10-20)
+
+묶음 상세의 이어하기 우선, 저장 묶음 이름/남은 수 안내, 패스 안내 후 원래 화면 복귀, 복습 빈 상태의 다음 예정일·학습 탐색을 추가했다. flow-clarity/first-flow/progress-guards/android-back/usability/state-validation Chrome 검증을 통과했다. Android 디버그 APK를 다시 빌드했으며 휴대폰에는 설치하지 않았다. 실제 기기의 글꼴 확대·TalkBack 확인은 별도다.
