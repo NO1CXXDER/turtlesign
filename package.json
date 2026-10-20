@@ -1,0 +1,19 @@
+{
+  "name": "turtlesign",
+  "version": "0.10.0",
+  "private": true,
+  "description": "TurtleSign Korean sign learning prototype and Android shell",
+  "scripts": {
+    "build": "python3 prototype/build.py && python3 scripts/build_android_web.py",
+    "android:sync": "npm run build && cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.5.3",
+    "@capacitor/core": "8.5.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.3"
+  },
+  "engines": { "node": ">=22" }
+}

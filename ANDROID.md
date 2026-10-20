@@ -1,0 +1,71 @@
+# TurtleSign Android 실행
+
+기존 HTML을 Capacitor 8.5.3으로 연결한 안드로이드 프로젝트다. 앱 ID는 `com.turtlesign.app`, 표시 이름은 TurtleSign이다. Android Studio에서는 저장소 루트가 아닌 **android 폴더**를 Open한다.
+
+## 준비
+
+- Node.js 22 이상, Python 3.
+- Android Studio **2025.2.1 이상**. 이 맥은 2026.2로 업데이트되어 있다.
+- Android SDK Platform 36, Platform-Tools, 프로젝트가 요청하는 Build-Tools.
+- Java 21. Android Studio의 Gradle JDK도 Java 21로 지정한다. 이 맥에는 Microsoft OpenJDK 21이 설치되어 있다. 기존 Java 25 기본값 대신 프로젝트와 호환되는 JDK를 선택한다.
+
+공식 환경 기준: https://capacitorjs.com/docs/getting-started/environment-setup
+
+## 실행 순서
+
+저장소 루트에서:
+
+```sh
+npm ci
+npm run android:sync
+npm run android:open
+```
+
+직접 여는 경우 Android Studio → Open → `/Users/hoseo/Documents/ChatGPT/중간 프로젝트/android` 선택. Gradle 프로젝트 가져오기가 제안되면 진행하고 동기화가 끝날 때까지 기다린다.
+
+Settings → Build, Execution, Deployment → Build Tools → Gradle의 Gradle JDK를 Java 21로 지정한다. 구버전 Android Studio에서 AGP 버전 미지원 오류가 나면 IDE를 업데이트한다. 이 프로젝트의 Gradle 파일을 임의로 낮추지 않는다.
+
+안드로이드 스마트폰의 개발자 옵션에서 USB 디버깅을 켜고 데이터 케이블로 연결한다. 휴대폰에서 디버깅 허용을 승인한 뒤 Android Studio의 실행 대상에 휴대폰을 선택하고 app을 Run한다. 최소 Android API는 24다. 휴대폰 실기기 실행은 별도 확인이 필요하다.
+
+## 파일과 변경 반영
+
+- `prototype/`: 기존 화면·로직 원본.
+- `design.html`: 브라우저용 독립 프로토타입.
+- `scripts/build_android_web.py`: 앱용 HTML 생성. 가짜 상태바·미리보기 도구·장식 프레임만 숨긴다.
+- `www/index.html`: 생성물. Git 제외.
+- `capacitor.config.json`: 앱 이름·ID·웹 자산 경로.
+- `android/`: 네이티브 프로젝트. Gradle 파일·MainActivity 등 소스는 Git 관리 대상.
+- `android/app/src/main/assets/public/`: Capacitor가 복사한 생성물. Git 제외.
+- `.idea`, `.gradle`, `local.properties`, build 폴더: 로컬 설정·빌드 결과. Git 제외.
+
+원본을 고친 뒤 `npm run android:sync`를 실행하고 다시 빌드한다. www 또는 복사된 Android 자산을 직접 수정하지 않는다. 기존 브라우저 기록과 새로 설치한 앱의 WebView 기록은 별도 저장소이며 자동 이전하지 않는다.
+
+## 현재 범위
+
+학습 UI·거북패스 체험·로컬 저장을 앱 안에서 실행하는 구조다. 실제 결제·앱스토어 배포·기기 간 동기화는 포함하지 않는다. Android WebView의 한국어 음성 지원, 안전 영역, 키보드 접근성 및 나머지 실제 휴대폰 동작은 실기기 검증이 필요하다. 시스템 뒤로가기 구현·검증은 아래 절을 따른다. SDK 설치와 프로젝트 생성만으로 수업의 전체 구현 완료 조건을 충족했다고 간주하지 않는다.
+
+## 준비 확인 기록 (2026-10-20)
+
+Java 21 환경에서 `:app:assembleDebug` 빌드 성공 및 앱 ID/버전(0.10.0)을 확인했다. 앱용 웹 화면의 온보딩·묶음·학습 평가와 390/320px 배치를 별도 Chrome에서 확인했다. 연결된 Galaxy S22(SM-S901N)의 Android WebView 실행과 시스템 뒤로가기를 확인했다. 상세 검증 범위는 아래 기록을 따른다. APK는 android/app/build/outputs/apk/debug/app-debug.apk에 생성된다.
+
+
+## Android 시스템 뒤로가기
+
+MainActivity가 AndroidX OnBackPressedDispatcher로 시스템 뒤로가기를 받아 WebView의 SignKorean.handleBack을 호출한다. 앱 내부에서는 브라우저의 페이지 이력 대신 화면 상태로 이동한다. 가려진 팝업이 없는 Home에서 handleBack이 false를 반환하면 네이티브가 moveTaskToBack(true)로 앱을 배경으로 이동해 사용자가 나갈 수 있게 한다. 웹 화면이 아직 준비되지 않았거나 저장 처리 중이어도 뒤로가기를 소비하고 앱을 종료하지 않는다.
+
+우선순위는 팝업 닫기 → 뜻 패널 접기 → 현재 화면의 상위 화면 복귀다. 학습은 저장된 세션을 유지하고 진입 탭으로, 사진 출처는 설정으로, 묶음 상세는 묶음 목록으로, 패스는 진입 화면으로 돌아간다. Home에서는 앱을 나가고, Welcome에서는 그대로 머문다. 추가 웹 이력은 만들지 않는다. 읽기 실패 안내는 뒤로가기로 해제하지 않는다. 휴대폰의 홈 버튼·최근 앱 전환은 별도의 OS 동작이다.
+
+```sh
+npm run build
+node prototype/android-back-qa.cjs
+```
+
+이 스크립트는 앱 내 상태별 뒤로가기와 기록 보존을 별도 Chrome에서 검증한다. 실제 네이티브 연결 검증은 APK 재설치 후 시스템 Back 입력으로 확인한다. 앱 업데이트는 adb install -r로 진행하고 데이터 초기화 명령은 사용하지 않는다.
+
+### 뒤로가기 수정 검증 기록
+
+AndroidX 콜백을 포함한 디버그 APK 빌드, 별도 Chrome의 android-back / first-flow / recovery-schedule 검증을 수행했다. 연결된 갤럭시에 `adb install -r`로 업데이트 설치했다. 잠금 해제된 Galaxy S22(SM-S901N)에서 실제 KEYCODE_BACK 입력으로 출처→설정→Home, 초기화 팝업 취소, 묶음 상세→묶음 목록→Home, 연습 뜻 패널 접기→Welcome 복귀를 확인했다. 초기 검증에서는 Home에 머무르도록 확인했으나, 이후 사용자 요청에 따라 Home에서는 앱을 나가도록 변경했다. 변경 후 검증은 아래 기록을 따른다. 검증 전후 로컬 저장 원문을 비교해 기존 학습·먹이·패스 기록이 변경되지 않았음을 확인했다. 학습 세션·사진 확대·읽기 오류 등 나머지 상태별 분기는 별도 Chrome 검증 범위다.
+
+### Home에서 나가기 재검증 (2026-10-20)
+
+사용자 요청에 따라 Home에서는 시스템 Back으로 앱을 나가도록 수정했다. Java 21 디버그 빌드와 android-back-qa.cjs 검증을 통과했다. Galaxy S22에 기존 데이터를 유지한 채 업데이트 설치하고, 초기화 팝업 닫기 → Settings 복귀 → Home 복귀를 확인했다. Home에서 시스템 Back으로 앱이 전면에서 벗어나는 동작을 2회 확인했으며, 매번 다시 열었을 때 Home과 로컬 저장 원문이 유지됨을 비교했다. 앱 태스크는 배경으로 이동하며 프로세스를 강제 종료하지 않는다.

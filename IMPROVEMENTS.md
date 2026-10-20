@@ -108,3 +108,8 @@ PRD FR-38~41과 연결하며 recovery-schedule-qa.cjs 및 기존 관련 회귀 �
 | IMP-14 | 이미 본 무료 묶음 안내 | 모두 본 경우 다른 묶음 선택, 한도 사용/미학습 가능 상태별 문구·CTA. 탐색으로 한도 미차감 |
 
 PRD FR-42~44 및 progress-guards-qa.cjs와 연결한다. IMP-12는 IMP-02의 원문 보호 부분을 보완하며, 전체 필드 검증·삭제 콘텐츠 항목별 복구까지 구현했다는 의미는 아니다.
+
+
+## IMP-15 · 안드로이드 뒤로가기 연결
+
+시스템 Back이 Activity를 종료하던 문제를 AndroidX 콜백과 앱의 공유 handleBack 연결로 수정했다. 팝업·뜻·상위 화면 순서로 처리하고 Home에서는 앱을 나가고 Welcome에서는 머문다. Home 위 팝업이나 저장 처리 중에는 먼저 해당 상태를 처리한다. 프리뷰의 Escape도 같은 화면 규칙을 사용한다. FR-45, android-back-qa.cjs와 연결하며 웹 기록·세션 저장·무료 한도는 보존한다.
