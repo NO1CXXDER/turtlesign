@@ -124,3 +124,7 @@ img.turtle-mascot{object-fit:contain;pointer-events:none;user-select:none}
 .practice-rhythm li{padding-left:3px;margin-bottom:10px}
 .practice-browse{min-height:48px;width:100%;justify-content:center}
 @media(max-height:750px){.daily-practice-page .practice-goal-icon{width:44px;height:44px;border-radius:16px;margin-bottom:12px}.daily-practice-page .practice-goal h2{font-size:24px}.daily-practice-page .practice-goal{margin-bottom:14px}}
+
+/* Keep light zoom symbols visible for both mouse hover and touch. */
+.zoom-overlay .icon-button:hover{background:#40513e;color:#edf5e8}
+.audio-setup[hidden]{display:none}

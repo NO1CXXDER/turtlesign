@@ -16,7 +16,7 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
   await p.goto(pathToFileURL(path.resolve('www/index.html')).href);
   const pack=await p.evaluate(()=>JSON.parse(document.getElementById('content-data').textContent));
   assert.equal(pack.cards.find(c=>c.id==='exp_043').korean,'출발시간');
-  assert.equal(pack.version,'1.3');assert.equal(pack.cards.length,63);assert.equal(pack.photos.length,25);
+  assert.equal(pack.version,require('./content/catalog.json').version);assert.equal(pack.cards.length,63);assert.equal(pack.photos.length,25);
   assert.equal(pack.cards.filter(c=>c.variants?.length).length,3);
   // A previously learned expression rotates to a different photo in a new session.
   await seed({learning:{exp_014:learning}});await click('review');await click('due');

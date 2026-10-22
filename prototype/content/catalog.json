@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.3",
+  "version": "1.3.1",
   "cards": [
     {
       "id": "exp_001",
@@ -762,8 +762,8 @@
     {
       "id": "exp_049",
       "korean": "자몽 에이드",
-      "english": "Grapefruit ade",
-      "context": "A grapefruit-flavored drink. These menu entries are photographed reading examples; recipes, prices and availability may change.",
+      "english": "Grapefruit drink",
+      "context": "A grapefruit-flavored drink, often called “ade” on Korean cafe menus. These menu entries are photographed reading examples; recipes, prices and availability may change.",
       "category": "Cafe choices",
       "imageId": "photo-18.jpg",
       "target": [
@@ -1159,7 +1159,7 @@
       "id": "cafe-choices",
       "title": "Choose a cafe drink",
       "subtitle": "Read seasonal drinks and caffeine labels.",
-      "goal": "Recognize grapefruit ade, chamomile, smoothie and caffeine-related menu labels.",
+      "goal": "Recognize grapefruit drinks, chamomile, smoothie and caffeine-related menu labels.",
       "expressions": [
         "exp_049",
         "exp_050",

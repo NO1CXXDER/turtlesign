@@ -14,7 +14,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   assert.equal(await screen(),'pass');assert.deepEqual(await get(),free);
 
   await seed({daily:{[today]:{activeMs:120000}}});const before=await get();await click('daily-practice');
-  assert.equal(await screen(),'daily-practice');assert.match(await p.locator('[data-time-elapsed]').innerText(),/2:00/);assert.match(await p.locator('[data-time-detail]').innerText(),/3:01/);
+  assert.equal(await screen(),'daily-practice');assert.match(await p.locator('[data-time-elapsed]').innerText(),/2:00/);assert.match(await p.locator('[data-time-detail]').innerText(),/3 min 1 sec more/);
   await p.clock.runFor(10000);assert.deepEqual(await get(),before,'Reading the plan does not count study time or start a session');
   assert.equal(await p.locator('.practice-recommendation [data-action="practice-bundle"]').getAttribute('data-bundle'),'everyday-essentials');
   await p.locator('.device').screenshot({path:'prototype/qa/daily-practice-start.png'});

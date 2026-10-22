@@ -7,6 +7,7 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(KoreanAudioPlugin.class);
         super.onCreate(savedInstanceState);
         // The web UI consumes internal navigation; an unobstructed Home lets users leave.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {

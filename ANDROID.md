@@ -120,3 +120,12 @@ AndroidX 콜백을 포함한 디버그 APK 빌드, 별도 Chrome의 android-back
 ## 오늘의 학습 화면 (2026-10-21)
 
 패스 시간 영역에서 누적 목표와 이어하기·복습·다음 묶음·회상을 연결하는 화면을 추가했다. 계획/미리보기 시간은 제외하고 기존 실제 활동 시간과 5분 초과·하루 먹이 한 개 정책을 유지한다. daily-practice 및 주요 학습/타이머/Back 회귀와 Android 디버그 APK 빌드로 확인했다. 휴대폰 재설치·실제 사용자 소요 시간/학습 효과 관찰은 수행하지 않았다.
+
+
+## 0.10.1: Android 발음 경로
+
+`MainActivity`에서 로컬 Capacitor 플러그인 `KoreanAudioPlugin`을 등록한다. 추가 외부 라이브러리 없이 Android TextToSpeech와 UtteranceProgressListener를 사용하며, Android 11 이상에서 엔진·설정 탐색이 가능하도록 Manifest의 queries에 TTS_SERVICE와 TTS_SETTINGS를 선언한다.
+
+발음은 미디어/음성 AudioAttributes와 한국어 Locale, 속도 0.8을 사용한다. 요청별 ID로 시작·완료·취소 콜백을 구분하고, 화면 이탈·Activity pause 시 중지, destroy 시 shutdown한다. 한국어 데이터가 없으면 `Set up Korean audio`로 시스템 음성 설정에 진입한다. 음성 데이터의 다운로드와 오프라인 사용 가능 여부는 설치된 엔진에 따른다.
+
+Galaxy S22(Android 16/WebView 155)에서 연습·학습·회상·자동 재생의 시작/완료와 중지·화면 이동·백그라운드 취소, 설정 진입/복귀를 확인했다. 사용자는 현재 청취 확인이 어려워 **실제 음질·볼륨은 미확인**이다. 이전 QA 앱과 기존 앱을 분리하여 시험하며 기존 학습 기록은 삭제하지 않는다.
