@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "f1185cffbebdd0de013c9132034345b5068f4258",
+  "appVersion": "0.10.5",
+  "installedVersion": "0.10.5",
+  "buildVersion": "0.10.5",
+  "installedApkSha256": "a46c290247a0fd2f3fe3b4aa8f0a2a7224c80a861c1b14eb9ff108c9ed3bcb78",
+  "builtApkSha256": "a46c290247a0fd2f3fe3b4aa8f0a2a7224c80a861c1b14eb9ff108c9ed3bcb78",
+  "apkBytesIdentical": true,
+  "apkEntriesIdentical": true,
+  "webPayloadSha256": "d0a1ff0ca921f30d9a4604c3d309adc2e7ae91cf10316b39de4730177b6552f4",
+  "webPayloadMatchesSource": true,
+  "entryCount": 444
+}

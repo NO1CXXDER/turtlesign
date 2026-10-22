@@ -1,0 +1,46 @@
+{
+  "checks": [
+    "System Back closes the real IME first; a second Back returns Home.",
+    "On-screen Done closes the real IME without clearing the query.",
+    "Clear and empty-state recovery keep the actual IME open and restore all packs.",
+    "Phone search/Enter action closes the IME and preserves matching text.",
+    "Real system Back restores filtered list, scroll and selected pack without reopening the IME.",
+    "Background/foreground keeps the input DOM and query."
+  ],
+  "device": {
+    "model": "SM-S901N",
+    "android": "16",
+    "webview": "155.0.8059.43",
+    "app": "0.10.5"
+  },
+  "open": {
+    "screen": "packs",
+    "width": 360,
+    "height": 466,
+    "visualHeight": 466,
+    "query": "coffee",
+    "focus": "pack-search",
+    "search": {
+      "x": 26,
+      "y": 147,
+      "width": 257,
+      "height": 52,
+      "top": 147,
+      "right": 283,
+      "bottom": 199,
+      "left": 26
+    },
+    "first": {
+      "x": 24,
+      "y": 251,
+      "width": 312,
+      "height": 109,
+      "top": 251,
+      "right": 336,
+      "bottom": 360,
+      "left": 24
+    },
+    "scroll": 0
+  },
+  "storagePreserved": true
+}

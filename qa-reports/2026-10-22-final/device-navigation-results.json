@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "Three Home recommendations; native Back restores the selected pack and Home scroll.",
+    "View all opens all 12 packs with an empty query; native Back returns Home.",
+    "Settings version and 25 photo credits; native Back returns through Settings to Home.",
+    "Review and My turtle open and return Home with native Back; no study or feeding is performed.",
+    "Daily practice planning opens and returns Home without starting a session."
+  ],
+  "passed": true,
+  "device": {
+    "model": "SM-S901N",
+    "android": "16",
+    "webview": "155.0.8059.43"
+  },
+  "content": {
+    "appVersion": "0.10.5",
+    "contentVersion": "1.3.1",
+    "expressions": 63,
+    "photos": 25,
+    "packs": 12
+  },
+  "runtimeErrors": [],
+  "finalScreen": "home",
+  "storagePreserved": true
+}

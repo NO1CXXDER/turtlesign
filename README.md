@@ -230,3 +230,10 @@ Home은 추천 묶음 3개와 `View all 12`를 표시합니다. 처음에는 공
 Galaxy S22(SM-S901N)·Android 16·Samsung 화면 키보드에서 실제 입력, 한글 조합, 시스템 Back 우선순위, 상세 복귀, 앱 전환을 확인했습니다. 휴대폰에 0.10.5를 업데이트 설치했으며 설치 전 0.10.1의 저장 원문과 동일함을 확인했습니다. 다른 기기·키보드와 TalkBack 검증 범위는 구분합니다.
 
 [실기기 화면과 검증 결과](qa-reports/2026-10-22-mobile-search/README.md)를 기록했습니다. `node prototype/mobile-search-qa.cjs`는 축소된 뷰포트·조합 입력·날짜 변경의 웹 회귀이며, 실기기 검증은 별도 `scripts/mobile_search_device_qa.cjs`를 사용합니다.
+
+
+## 계획 5번 · 0.10.5 통합 검증
+
+1~4번 변경에 대해 Chrome 회귀 27개·Python 검사 8개와 Android 빌드를 통과했습니다. Galaxy S22의 설치 APK는 현재 빌드 APK와 전체 바이트가 동일합니다. 실제 Samsung 화면 키보드·시스템 Back·핵심 화면 이동을 재검사했으며 학습 기록은 그대로 유지됐습니다.
+
+[통합 검증 결과와 남은 개선 범위](qa-reports/2026-10-22-final/README.md)를 기록했습니다. `scripts/navigation_device_qa.cjs`는 허용된 Android debug 앱의 Home에서 추천/전체 목록·설정/출처·복습·거북이·오늘의 학습 계획 이동과 원문 보존을 확인합니다. 실기기 환경 변수는 기존 검색 스크립트와 같습니다. 검증 스크립트·문서만 추가하므로 앱 버전은 0.10.5를 유지합니다.
