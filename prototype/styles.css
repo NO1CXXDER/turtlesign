@@ -128,3 +128,27 @@ img.turtle-mascot{object-fit:contain;pointer-events:none;user-select:none}
 /* Keep light zoom symbols visible for both mouse hover and touch. */
 .zoom-overlay .icon-button:hover{background:#40513e;color:#edf5e8}
 .audio-setup[hidden]{display:none}
+
+/* Keep the meaning action visible without adding another gesture to learn. */
+.learning-tools{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.learning-tools:empty{display:none}
+.learning-tools .meaning-toggle{flex:1;min-height:48px;padding:10px 14px;font-size:13px}
+.meaning-toggle .icon{transform:rotate(-90deg);width:18px;height:18px}
+.meaning-toggle[aria-expanded="true"] .icon{transform:rotate(90deg)}
+.learning-tools>.icon-button{border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+.practice .learning-tools{margin-top:12px;margin-bottom:-6px}
+.study-actions .learning-tools:has(>.icon-button:only-child){justify-content:flex-end}
+.pack-search{margin:22px 0 4px}
+.pack-search label{display:block;margin-bottom:8px;font-size:13px;font-weight:800}
+.pack-search-input{display:flex;align-items:center;border:2px solid #dce8cf;border-radius:16px;background:#fff;overflow:hidden}
+.pack-search-input:focus-within{border-color:#639a35;box-shadow:0 0 0 3px #e6f3d7}
+.pack-search input{flex:1;min-width:0;width:100%;height:52px;border:0;padding:12px;font-size:16px;background:transparent;color:var(--ink);border-radius:14px;outline-offset:-4px}
+.pack-search input::placeholder{color:#68755f;font-size:13px}
+.pack-search input:focus-visible{outline:none}
+.pack-search input::-webkit-search-cancel-button{display:none}
+.pack-search .icon-button{margin-right:3px}
+.pack-search [hidden],.all-signs-option[hidden]{display:none}
+.pack-search-status{font-size:12px;color:#61744e;margin:10px 0 0;min-height:20px}
+.pack-search-empty h3{font-size:18px}
+.pack-search-empty .btn{margin-top:16px;min-height:48px}
+.packs-page .pack-page-title{font-size:27px;margin:8px 0 10px}

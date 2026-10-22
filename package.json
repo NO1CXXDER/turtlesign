@@ -1,6 +1,6 @@
 {
   "name": "turtlesign",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "private": true,
   "description": "TurtleSign Korean sign learning prototype and Android shell",
   "scripts": {
