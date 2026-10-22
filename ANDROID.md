@@ -129,3 +129,16 @@ AndroidX 콜백을 포함한 디버그 APK 빌드, 별도 Chrome의 android-back
 발음은 미디어/음성 AudioAttributes와 한국어 Locale, 속도 0.8을 사용한다. 요청별 ID로 시작·완료·취소 콜백을 구분하고, 화면 이탈·Activity pause 시 중지, destroy 시 shutdown한다. 한국어 데이터가 없으면 `Set up Korean audio`로 시스템 음성 설정에 진입한다. 음성 데이터의 다운로드와 오프라인 사용 가능 여부는 설치된 엔진에 따른다.
 
 Galaxy S22(Android 16/WebView 155)에서 연습·학습·회상·자동 재생의 시작/완료와 중지·화면 이동·백그라운드 취소, 설정 진입/복귀를 확인했다. 사용자는 현재 청취 확인이 어려워 **실제 음질·볼륨은 미확인**이다. 이전 QA 앱과 기존 앱을 분리하여 시험하며 기존 학습 기록은 삭제하지 않는다.
+
+
+## 0.10.5 · 휴대폰 검색과 실제 화면 키보드 (2026-10-22)
+
+실기기 확인 당시 설치 버전은 0.10.1이었다. 저장 원문을 로컬 임시 파일에 보관하고 `adb install -r`로 0.10.4 기준 확인 후 0.10.5로 업데이트했다. 데이터 삭제/학습 초기화는 하지 않았고 최종 localStorage 원문이 설치 전과 동일함을 비교했다. 기기에는 0.10.5가 설치된 상태다.
+
+Galaxy S22(SM-S901N), Android 16, WebView 155.0.8059.43, Samsung 키보드에서 확인했다. 실제 IME 표시로 WebView 높이가 780에서 466 CSS px로 줄어든 상태에서 영어 검색, 한글 키 직접 탭의 `ㅋ→커→컾→커피` 조합, Done/키보드 검색 버튼, 검색 지우기·빈 결과 복구, 시스템 Back(먼저 키보드 닫기/다음 Home), 상세 복귀의 검색어/목록 위치, 앱 배경·전경 전환을 검사했다. 관찰된 IME 상태는 Android dumpsys input_method로 확인했다.
+
+Manifest에 `windowSoftInputMode="adjustResize"`를 명시하고 기존 Capacitor SystemBars의 인셋 처리를 사용한다. 별도의 키보드 크기 추정이나 중복 인셋 처리를 추가하지 않았다. 이 설정은 [Android 공식 키보드 레이아웃 문서](https://developer.android.com/develop/ui/views/layout/sw-keyboard)의 호환성 안내를 따르며 실제 Back 처리는 기존 AndroidX 콜백과 OS 동작을 실기기에서 확인했다.
+
+[실기기 보고서](qa-reports/2026-10-22-mobile-search/README.md)에 변경 전후 전체 화면과 결과를 기록했다. 재현 스크립트는 scripts/mobile_search_device_qa.cjs이며 TS_ADB(ADB 절대 경로), TS_ANDROID_SERIAL(허용된 연결 기기), TS_CDP_URL(그 앱의 디버그 WebView 포트)을 명시해야 한다. 이미 온보딩을 마친 Home에서 실행하며 기록을 시드/초기화/복원하지 않는다. 기본 캡처는 prototype/qa/mobile-device로 출력한다. 기기 입력을 수행하므로 명시적으로 선택한 시험 기기에서만 실행한다.
+
+이 결과를 다른 제조사·Android 버전·키보드·TalkBack 전체 검증으로 확대하지 않는다. 일반 저장·학습·성장 회귀는 별도 Chrome 검사와 Android 빌드로 확인한다.

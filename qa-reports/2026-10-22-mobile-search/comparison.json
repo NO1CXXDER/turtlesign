@@ -1,0 +1,71 @@
+{
+  "device": {
+    "model": "SM-S901N",
+    "android": "16",
+    "webview": "155.0.8059.43",
+    "app": "0.10.5"
+  },
+  "beforeVersion": "0.10.4",
+  "afterVersion": "0.10.5",
+  "unit": "CSS px; actual device WebView with Samsung keyboard open",
+  "before": {
+    "screen": "packs",
+    "height": 466,
+    "width": 360,
+    "visualHeight": 466,
+    "focus": "pack-search",
+    "search": {
+      "x": 26,
+      "y": 277.625,
+      "width": 257,
+      "height": 52,
+      "top": 277.625,
+      "right": 283,
+      "bottom": 329.625,
+      "left": 26
+    },
+    "first": {
+      "x": 24,
+      "y": 377.625,
+      "width": 312,
+      "height": 109,
+      "top": 377.625,
+      "right": 336,
+      "bottom": 486.625,
+      "left": 24
+    }
+  },
+  "after": {
+    "screen": "packs",
+    "width": 360,
+    "height": 466,
+    "visualHeight": 466,
+    "query": "coffee",
+    "focus": "pack-search",
+    "search": {
+      "x": 26,
+      "y": 147,
+      "width": 257,
+      "height": 52,
+      "top": 147,
+      "right": 283,
+      "bottom": 199,
+      "left": 26
+    },
+    "first": {
+      "x": 24,
+      "y": 251,
+      "width": 312,
+      "height": 109,
+      "top": 251,
+      "right": 336,
+      "bottom": 360,
+      "left": 24
+    },
+    "scroll": 0
+  },
+  "beforeFirstResultClippedBy": 20.625,
+  "afterFirstResultFullyVisible": true,
+  "updateFromInstalledVersion": "0.10.1",
+  "storageComparedAsExactString": true
+}

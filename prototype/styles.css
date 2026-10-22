@@ -176,3 +176,12 @@ img.turtle-mascot{object-fit:contain;pointer-events:none;user-select:none}
 .practice-complete strong{font-size:15px;line-height:1.4}
 .practice-complete p{font-size:12px;line-height:1.5;margin:4px 0 0}
 .practice .photo-error .btn{min-height:48px}
+
+/* Search must leave room for results above the phone's on-screen keyboard. */
+.pack-search-label{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+.pack-search-label label{margin:0}
+.pack-search-done{display:none;min-height:48px;min-width:48px;padding:8px;color:#426c28}
+.packs-page.search-editing .pack-search-done{display:flex}
+.packs-page.searching .pack-browse-intro{display:none}
+.packs-page.searching .pack-search{position:sticky;top:0;z-index:5;background:var(--paper);margin-top:0;padding-bottom:8px}
+.packs-page.searching .learning-packs{margin-top:4px}
