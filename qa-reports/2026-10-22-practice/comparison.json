@@ -1,0 +1,243 @@
+{
+  "beforeVersion": "0.10.2",
+  "beforeSourceCommit": "b8e18749e6dfe4f0ec5082d5010e9362e568e24d",
+  "afterVersion": "0.10.4",
+  "browser": "155.0.8059.85",
+  "unit": "CSS px. Initial practice view at default text size; internal meaning scroll remains supported.",
+  "rows": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "beforeBody": {
+        "className": "scroll",
+        "clientHeight": 384,
+        "scrollHeight": 610,
+        "scrollTop": 0,
+        "remainingScroll": 226
+      },
+      "afterBody": {
+        "className": "scroll practice-body",
+        "clientHeight": 300,
+        "scrollHeight": 300,
+        "scrollTop": 0,
+        "remainingScroll": 0
+      },
+      "afterControls": [
+        {
+          "action": "toggle-meaning",
+          "bundle": null,
+          "label": "Show meaning",
+          "disabled": false,
+          "box": {
+            "x": 24,
+            "y": 388,
+            "width": 272,
+            "height": 48
+          },
+          "visible": true,
+          "fullyVisible": true
+        },
+        {
+          "action": "learn",
+          "bundle": null,
+          "label": "Learn again",
+          "disabled": false,
+          "box": {
+            "x": 24,
+            "y": 448,
+            "width": 130,
+            "height": 56
+          },
+          "visible": true,
+          "fullyVisible": true
+        },
+        {
+          "action": "know",
+          "bundle": null,
+          "label": "Know it",
+          "disabled": false,
+          "box": {
+            "x": 166,
+            "y": 448,
+            "width": 130,
+            "height": 56
+          },
+          "visible": true,
+          "fullyVisible": true
+        },
+        {
+          "action": "choose-packs",
+          "bundle": null,
+          "label": "Skip practice & choose a pack",
+          "disabled": false,
+          "box": {
+            "x": 24,
+            "y": 512,
+            "width": 272,
+            "height": 48
+          },
+          "visible": true,
+          "fullyVisible": true
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "beforeBody": {
+        "className": "scroll",
+        "clientHeight": 456,
+        "scrollHeight": 580,
+        "scrollTop": 0,
+        "remainingScroll": 124
+      },
+      "afterBody": {
+        "className": "scroll practice-body",
+        "clientHeight": 372,
+        "scrollHeight": 372,
+        "scrollTop": 0,
+        "remainingScroll": 0
+      },
+      "afterControls": [
+        {
+          "action": "toggle-meaning",
+          "bundle": null,
+          "label": "Show meaning",
+          "disabled": false,
+          "box": {
+            "x": 24,
+            "y": 460,
+            "width": 312,
+            "height": 48
+          },
+          "visible": true,
+          "fullyVisible": true
+        },
+        {
+          "action": "learn",
+          "bundle": null,
+          "label": "Learn again",
+          "disabled": false,
+          "box": {
+            "x": 24,
+            "y": 520,
+            "width": 150,
+            "height": 56
+          },
+          "visible": true,
+          "fullyVisible": true
+        },
+        {
+          "action": "know",
+          "bundle": null,
+          "label": "Know it",
+          "disabled": false,
+          "box": {
+            "x": 186,
+            "y": 520,
+            "width": 150,
+            "height": 56
+          },
+          "visible": true,
+          "fullyVisible": true
+        },
+        {
+          "action": "choose-packs",
+          "bundle": null,
+          "label": "Skip practice & choose a pack",
+          "disabled": false,
+          "box": {
+            "x": 24,
+            "y": 584,
+            "width": 312,
+            "height": 48
+          },
+          "visible": true,
+          "fullyVisible": true
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "beforeBody": {
+        "className": "scroll",
+        "clientHeight": 660,
+        "scrollHeight": 660,
+        "scrollTop": 0,
+        "remainingScroll": 0
+      },
+      "afterBody": {
+        "className": "scroll practice-body",
+        "clientHeight": 576,
+        "scrollHeight": 576,
+        "scrollTop": 0,
+        "remainingScroll": 0
+      },
+      "afterControls": [
+        {
+          "action": "toggle-meaning",
+          "bundle": null,
+          "label": "Show meaning",
+          "disabled": false,
+          "box": {
+            "x": 24,
+            "y": 664,
+            "width": 342,
+            "height": 48
+          },
+          "visible": true,
+          "fullyVisible": true
+        },
+        {
+          "action": "learn",
+          "bundle": null,
+          "label": "Learn again",
+          "disabled": false,
+          "box": {
+            "x": 24,
+            "y": 724,
+            "width": 165,
+            "height": 56
+          },
+          "visible": true,
+          "fullyVisible": true
+        },
+        {
+          "action": "know",
+          "bundle": null,
+          "label": "Know it",
+          "disabled": false,
+          "box": {
+            "x": 201,
+            "y": 724,
+            "width": 165,
+            "height": 56
+          },
+          "visible": true,
+          "fullyVisible": true
+        },
+        {
+          "action": "choose-packs",
+          "bundle": null,
+          "label": "Skip practice & choose a pack",
+          "disabled": false,
+          "box": {
+            "x": 24,
+            "y": 788,
+            "width": 342,
+            "height": 48
+          },
+          "visible": true,
+          "fullyVisible": true
+        }
+      ]
+    }
+  ]
+}

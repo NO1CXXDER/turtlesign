@@ -32,7 +32,7 @@ img.turtle-mascot{object-fit:contain;pointer-events:none;user-select:none}
 .feature-decoration img.turtle-mascot{width:100%;height:100%;object-fit:contain}
 @media(max-height:750px){.welcome-visual>img.turtle-mascot{width:115px;height:130px;right:-8px;bottom:-18px}}
 /* Turtle Pass and the daily growing companion. */
-.tabbar{gap:6px;justify-content:space-around}.tab{min-width:76px}.access-line{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:6px}.access-line .text-button{font-size:11px;padding:4px}.access-line .pill{font-size:9px}.free-limit,.daily-food{border:2px solid #e0e8d7;border-bottom-width:5px;border-radius:20px;background:#f8fcf1;padding:18px;margin:16px 0}.free-limit h3{margin-top:14px}.free-limit p,.daily-food p{font-size:12px;color:var(--muted)}.pass-lock{text-align:center;padding:28px 0}.pass-lock>.turtle-mascot{width:150px;height:180px;display:block;margin:0 auto 16px}.pass-lock>.pill{display:inline-block;margin-bottom:16px}.pass-lock h2{font-size:26px}.pass-lock p{font-size:13px;color:var(--muted)}.pass-lock .btn{margin-top:24px}.pass-page>.turtle-mascot{width:130px;height:155px;display:block;margin:0 auto 16px}.pass-page{text-align:center}.pass-page h2{font-size:28px}.pass-benefits{text-align:left;background:#f0fadd;border:2px solid #d8eabc;border-radius:18px;padding:16px;margin:24px 0}.pass-benefits p{font-size:13px;font-weight:750;margin:0;padding:9px 0;border-bottom:1px solid #d8eabc}.pass-benefits p:last-child{border:0}.turtle-story{font-size:12px;color:var(--muted);margin-bottom:12px}.growth-stage{position:relative;height:320px;border:2px solid #dce9cf;border-radius:22px;background:linear-gradient(#f8fcf4,#eaf7dd);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px}.growth-ruler{position:absolute;right:14px;top:12px;bottom:22px;display:flex;flex-direction:column;width:25px}.growth-ruler span{flex:1;border-top:1px solid #bbd4a3;font-size:8px;color:#719054;padding-left:12px;line-height:8px}.stage-caption{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:9px;color:#719054}.growing-turtle{position:relative;height:var(--size);transition:height .5s ease;flex:none}.turtle-stats{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.turtle-stats strong{font-size:22px;color:#518b25}.turtle-stats span{font-size:11px;color:var(--muted)}.turtle-page .progress-track{margin:12px 0}.daily-food{display:grid;grid-template-columns:1fr auto;margin:16px 0;padding:14px}.daily-food strong{font-size:12px}.daily-food span{color:#5c8e32;font-weight:850}.daily-food p{grid-column:1/-1;margin:6px 0 0;font-size:11px}.food-stash{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}.food-stash>span{display:flex;align-items:center;gap:8px;color:#658d3b;font-size:13px;font-weight:800}.food-stash strong{font-size:26px}.turtle-page .scroll>.text-button{font-size:11px;display:block;margin:0 auto}.turtle-closeup .growth-stage{height:280px}.turtle-closeup .growing-turtle{height:max(180px,var(--size))}.fed{animation:feed-bounce .5s ease}@keyframes feed-bounce{50%{transform:translateY(-7px)}}@media(prefers-reduced-motion:reduce){.fed{animation:none}.growing-turtle{transition:none}}
+.tabbar{gap:6px;justify-content:space-around}.tab{min-width:76px}.access-line{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:6px}.access-line .text-button{font-size:11px;padding:4px}.access-line .pill{font-size:9px}.free-limit,.daily-food{border:2px solid #e0e8d7;border-bottom-width:5px;border-radius:20px;background:#f8fcf1;padding:18px;margin:16px 0}.free-limit h3{margin-top:14px}.free-limit p,.daily-food p{font-size:12px;color:var(--muted)}.pass-lock{text-align:center;padding:28px 0}.pass-lock>.turtle-mascot{width:150px;height:180px;display:block;margin:0 auto 16px}.pass-lock>.pill{display:inline-block;margin-bottom:16px}.pass-lock h2{font-size:26px}.pass-lock p{font-size:13px;color:var(--muted)}.pass-lock .btn{margin-top:24px}.pass-page>.turtle-mascot{width:130px;height:155px;display:block;margin:0 auto 16px}.pass-page{text-align:center}.pass-page h2{font-size:28px}.pass-benefits{text-align:left;background:#f0fadd;border:2px solid #d8eabc;border-radius:18px;padding:16px;margin:24px 0}.pass-benefits p{font-size:13px;font-weight:750;margin:0;padding:9px 0;border-bottom:1px solid #d8eabc}.pass-benefits p:last-child{border:0}.turtle-story{font-size:12px;color:var(--muted);margin-bottom:12px}.growth-stage{position:relative;height:320px;border:2px solid #dce9cf;border-radius:22px;background:linear-gradient(#f8fcf4,#eaf7dd);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px}.growth-ruler{position:absolute;right:14px;top:12px;bottom:22px;display:flex;flex-direction:column;width:25px}.growth-ruler span{flex:1;border-top:1px solid #bbd4a3;font-size:8px;color:#719054;padding-left:12px;line-height:8px}.stage-caption{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:9px;color:#719054}.growing-turtle{position:relative;height:var(--size);transition:height .5s ease;flex:none}.turtle-stats{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.turtle-stats strong{font-size:22px;color:#518b25}.turtle-stats span{font-size:11px;color:var(--muted)}.turtle-page .progress-track{margin:12px 0}.daily-food{display:grid;grid-template-columns:1fr auto;margin:16px 0;padding:14px}.daily-food strong{font-size:12px}.daily-food span{color:#5c8e32;font-weight:850}.daily-food p{grid-column:1/-1;margin:6px 0 0;font-size:11px}.food-stash{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}.food-stash>span{display:flex;align-items:center;gap:8px;color:#658d3b;font-size:13px;font-weight:800}.food-stash strong{font-size:26px}.turtle-page .scroll>.text-button{font-size:11px;display:block;margin:0 auto}.turtle-closeup .growth-stage{height:280px}.turtle-closeup .growing-turtle{height:max(180px,var(--size))}.growing-turtle[data-growing="true"]{transition:none}@media(prefers-reduced-motion:reduce){.fed{animation:none}.growing-turtle{transition:none}}
 
 .turtle-page .scroll{padding-bottom:32px}.pass-page .turtle-mascot{filter:none}
 
@@ -53,3 +53,135 @@ img.turtle-mascot{object-fit:contain;pointer-events:none;user-select:none}
 
 /* Result dates are guidance; retry restores only unavailable photos in the same session. */
 .recap-status{display:flex;flex-direction:column;align-items:flex-end;gap:7px;max-width:58%;text-align:right}.review-date{font-size:11px;line-height:1.5;color:#586b4a;overflow-wrap:anywhere}.review-explainer{font-size:12px;line-height:1.65;color:#586b4a;text-align:left}.retry-photos{padding:16px;margin:20px 0;border:2px solid #d5e7ef;border-radius:16px;background:#f2faff;text-align:left}.retry-photos strong{font-size:15px;color:#426478}.retry-photos p{font-size:12px;line-height:1.6;margin:10px 0 14px;color:#526c7a}.retry-photos .btn{font-size:13px;min-height:48px}
+
+/* Read long meanings without losing the handle; photo/handle keep swipe gestures. */
+.learning-deck{touch-action:auto}
+.meaning-sheet{display:flex;flex-direction:column;max-height:100%;touch-action:auto}
+.meaning-handle{flex-shrink:0;touch-action:none}
+#meaning-content{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#meaning-content:focus-visible{outline:2px solid #64952f;outline-offset:-3px}
+.meaning-sheet .meaning p{font-size:13px;color:#56634e;line-height:1.65}
+.result-next-step{margin:18px 0;padding:15px;border:2px solid #dceacb;border-radius:16px;background:#f5fbed;text-align:left}
+.result-next-step strong{font-size:13px;color:#4d722c}
+.result-next-step p{font-size:12px;color:#647452;line-height:1.65;margin:8px 0 0}
+.session-result .bottom-cta .text-button{min-height:48px}
+
+@media(prefers-reduced-motion:reduce){.meaning-sheet{transition:none}}
+
+/* Give unfinished learning and empty reviews one clear next action. */
+.saved-session-strip{width:100%;gap:12px;text-align:left;align-items:center;min-height:64px}
+.saved-session-strip>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.saved-session-strip strong{font-size:14px;overflow-wrap:anywhere}
+.saved-session-strip small{font-size:12px;line-height:1.5;font-weight:600;color:#526747}
+.saved-session-strip>svg{flex-shrink:0}
+.pack-saved-note{display:flex;gap:12px;align-items:flex-start;border:2px solid #dceacb;border-radius:16px;background:#f5fbed;padding:16px;margin:18px 0}
+.pack-saved-note>svg{flex-shrink:0;color:#64952f;margin-top:2px}
+.pack-saved-note strong{font-size:14px}
+.pack-saved-note p{font-size:13px;line-height:1.6;color:#526747;margin:7px 0 0}
+.review-empty{border:2px solid #dfe9d3;border-radius:24px;background:#f7fbf1;padding:24px 18px;margin:22px 0;text-align:center}
+.review-empty-icon{display:grid;place-items:center;width:64px;height:64px;background:#e5f3d5;color:#588d2e;border-radius:22px;margin:0 auto 18px}
+.review-empty-icon svg{width:30px;height:30px}
+.review-empty h3{font-size:23px;line-height:1.25;margin:0 0 12px}
+.review-empty p{font-size:14px;line-height:1.65;color:#526747;margin:0 0 18px}
+.next-review-date{display:flex;flex-direction:column;gap:8px;border:2px solid #dfe9d3;background:#fff;border-radius:16px;padding:16px;margin-bottom:20px}
+.next-review-date span,.review-empty>small{font-size:12px;line-height:1.6;color:#526747}
+.next-review-date strong{font-size:20px;color:#4f7d2c}
+.review-empty>.btn{width:100%}
+.review-empty>small{display:block;margin-top:14px}
+
+.review-empty .saved-session-strip{margin-bottom:16px}
+
+/* Audio status updates in place so long meanings keep their scroll and focus. */
+.meaning-sheet .meaning .audio-status{font-size:12px;line-height:1.6;margin:8px 0 12px;padding:10px 12px;border-radius:12px;background:#f0f7e8;color:#526747}
+.meaning-sheet .meaning .audio-status.error-inline{background:#fff4df;color:#805b1e}
+.meaning-sheet .meaning .audio-status[hidden]{display:none}
+.audio[aria-busy="true"]{background:#edf6e3;color:#588d2e}
+
+/* Optional recall uses the familiar photo/handle without adding another rating. */
+.recall-offer{margin:20px 0;padding:18px;border:2px solid #dceacb;border-radius:20px;background:#f5fbed;text-align:left}
+.recall-offer h3{font-size:20px;margin:13px 0 10px}
+.recall-offer p{font-size:13px;line-height:1.65;color:#526747;margin:0 0 16px}
+.recall-offer .btn{width:100%;font-size:14px}
+.recall-prompt h3{font-size:18px;margin:0 0 7px}
+.recall-prompt p{font-size:12px;line-height:1.6;color:#526747;margin:0 0 12px}
+.recall-page .study-actions>.btn{width:100%}
+.recall-page .topbar strong{font-size:14px}
+
+/* A self-paced goal view connects short packs without estimating reading speed. */
+.practice-goal{margin:8px 0 22px}
+.practice-goal-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:20px;background:#e5f3d5;color:#588d2e;margin-bottom:18px}
+.practice-goal-icon svg{width:30px;height:30px}
+.practice-goal h2{font-size:28px;line-height:1.2;margin:12px 0}
+.practice-goal>p:last-child,.practice-recommendation>p:not(.eyebrow),.practice-recall p,.practice-rhythm p,.practice-rhythm li{font-size:13px;line-height:1.7;color:#526747}
+.practice-recommendation{padding:20px;border:2px solid #d4e8bc;border-radius:22px;background:#f5fbed;margin:20px 0}
+.practice-recommendation h3{font-size:22px;line-height:1.3;margin:12px 0}
+.practice-recommendation .btn,.practice-recall .btn{width:100%;font-size:14px}
+.practice-recall{padding:18px;border:2px solid #d8e9f2;border-radius:20px;background:#f3faff;margin:20px 0}
+.practice-recall strong{font-size:16px}
+.practice-rhythm{padding:4px 0 12px}
+.practice-rhythm h3{font-size:18px}
+.practice-rhythm ol{padding-left:23px}
+.practice-rhythm li{padding-left:3px;margin-bottom:10px}
+.practice-browse{min-height:48px;width:100%;justify-content:center}
+@media(max-height:750px){.daily-practice-page .practice-goal-icon{width:44px;height:44px;border-radius:16px;margin-bottom:12px}.daily-practice-page .practice-goal h2{font-size:24px}.daily-practice-page .practice-goal{margin-bottom:14px}}
+
+/* Keep light zoom symbols visible for both mouse hover and touch. */
+.zoom-overlay .icon-button:hover{background:#40513e;color:#edf5e8}
+.audio-setup[hidden]{display:none}
+
+/* Keep the meaning action visible without adding another gesture to learn. */
+.learning-tools{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.learning-tools:empty{display:none}
+.learning-tools .meaning-toggle{flex:1;min-height:48px;padding:10px 14px;font-size:13px}
+.meaning-toggle .icon{transform:rotate(-90deg);width:18px;height:18px}
+.meaning-toggle[aria-expanded="true"] .icon{transform:rotate(90deg)}
+.learning-tools>.icon-button{border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+.practice .learning-tools{margin-top:12px;margin-bottom:-6px}
+.study-actions .learning-tools:has(>.icon-button:only-child){justify-content:flex-end}
+.pack-search{margin:22px 0 4px}
+.pack-search label{display:block;margin-bottom:8px;font-size:13px;font-weight:800}
+.pack-search-input{display:flex;align-items:center;border:2px solid #dce8cf;border-radius:16px;background:#fff;overflow:hidden}
+.pack-search-input:focus-within{border-color:#639a35;box-shadow:0 0 0 3px #e6f3d7}
+.pack-search input{flex:1;min-width:0;width:100%;height:52px;border:0;padding:12px;font-size:16px;background:transparent;color:var(--ink);border-radius:14px;outline-offset:-4px}
+.pack-search input::placeholder{color:#68755f;font-size:13px}
+.pack-search input:focus-visible{outline:none}
+.pack-search input::-webkit-search-cancel-button{display:none}
+.pack-search .icon-button{margin-right:3px}
+.pack-search [hidden],.all-signs-option[hidden]{display:none}
+.pack-search-status{font-size:12px;color:#61744e;margin:10px 0 0;min-height:20px}
+.pack-search-empty h3{font-size:18px}
+.pack-search-empty .btn{margin-top:16px;min-height:48px}
+.packs-page .pack-page-title{font-size:27px;margin:8px 0 10px}
+
+/* Home offers a short selection; the searchable collection holds every pack. */
+.home-suggestions .pack-list-heading{gap:8px;align-items:center}
+.home-suggestions .section-title{font-size:15px;margin:0;line-height:1.3}
+.home-suggestions .pack-list-heading .text-button{min-width:48px;min-height:48px;padding:10px 6px;gap:4px;white-space:nowrap;color:#4a7729}
+.home-suggestions .pack-list-heading .text-button .icon{width:16px;height:16px}
+.home-suggestions .packs-intro{margin-top:4px;line-height:1.6}
+@media(max-width:360px){.home-focus .feature-decoration{display:none}}
+
+/* The first practice keeps its controls outside the photo's scroll region. */
+.practice .practice-body{display:flex;flex-direction:column;padding:0 24px 8px;overflow-y:auto}
+.practice-intro{flex-shrink:0}
+.practice .practice-intro h2{font-size:22px;line-height:1.2;margin:4px 0 8px}
+.practice-intro p{font-size:12px;line-height:1.5;color:#56664c;margin:0}
+.practice .learning-deck,.practice .practice-body>.sign-card{flex:1 0 150px;min-height:150px;height:auto;max-height:420px;margin:12px 0 0}
+.practice-actions{flex-shrink:0;padding:8px 24px;background:var(--paper);border-top:1px solid var(--line)}
+.practice-actions .learning-tools{margin:0 0 8px}
+.practice .practice-actions .rating-buttons{margin:0}
+.practice-note{margin:0 0 6px;font-size:11px;line-height:1.4;text-align:center;color:#647558}
+.practice-actions>.text-button{display:flex;width:100%;min-height:48px;margin:4px 0 0;color:#526747}
+.practice-complete{text-align:center;padding:0 0 12px;color:#42672b}
+.practice-complete strong{font-size:15px;line-height:1.4}
+.practice-complete p{font-size:12px;line-height:1.5;margin:4px 0 0}
+.practice .photo-error .btn{min-height:48px}
+
+/* Search must leave room for results above the phone's on-screen keyboard. */
+.pack-search-label{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+.pack-search-label label{margin:0}
+.pack-search-done{display:none;min-height:48px;min-width:48px;padding:8px;color:#426c28}
+.packs-page.search-editing .pack-search-done{display:flex}
+.packs-page.searching .pack-browse-intro{display:none}
+.packs-page.searching .pack-search{position:sticky;top:0;z-index:5;background:var(--paper);margin-top:0;padding-bottom:8px}
+.packs-page.searching .learning-packs{margin-top:4px}

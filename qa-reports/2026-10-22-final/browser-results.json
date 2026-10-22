@@ -1,0 +1,142 @@
+{
+  "total": 27,
+  "passed": 27,
+  "seconds": 151.42,
+  "results": [
+    {
+      "script": "prototype/android-back-qa.cjs",
+      "passed": true,
+      "seconds": 2.9
+    },
+    {
+      "script": "prototype/audio-ux-qa.cjs",
+      "passed": true,
+      "seconds": 2.68
+    },
+    {
+      "script": "prototype/content-expansion-qa.cjs",
+      "passed": true,
+      "seconds": 24.47
+    },
+    {
+      "script": "prototype/content-metadata-qa.cjs",
+      "passed": true,
+      "seconds": 2.53
+    },
+    {
+      "script": "prototype/content-variants-qa.cjs",
+      "passed": true,
+      "seconds": 3.35
+    },
+    {
+      "script": "prototype/context-ux-qa.cjs",
+      "passed": true,
+      "seconds": 2.3
+    },
+    {
+      "script": "prototype/daily-practice-qa.cjs",
+      "passed": true,
+      "seconds": 3.38
+    },
+    {
+      "script": "prototype/discovery-ux-qa.cjs",
+      "passed": true,
+      "seconds": 4.45
+    },
+    {
+      "script": "prototype/first-flow-qa.cjs",
+      "passed": true,
+      "seconds": 3.85
+    },
+    {
+      "script": "prototype/flow-clarity-qa.cjs",
+      "passed": true,
+      "seconds": 4.56
+    },
+    {
+      "script": "prototype/focus-qa.cjs",
+      "passed": true,
+      "seconds": 2.65
+    },
+    {
+      "script": "prototype/growth-qa.cjs",
+      "passed": true,
+      "seconds": 4.91
+    },
+    {
+      "script": "prototype/home-suggestions-qa.cjs",
+      "passed": true,
+      "seconds": 7.27
+    },
+    {
+      "script": "prototype/journey-qa.cjs",
+      "passed": true,
+      "seconds": 11.13
+    },
+    {
+      "script": "prototype/mobile-search-qa.cjs",
+      "passed": true,
+      "seconds": 1.8
+    },
+    {
+      "script": "prototype/native-audio-qa.cjs",
+      "passed": true,
+      "seconds": 1.82
+    },
+    {
+      "script": "prototype/pass-edge-qa.cjs",
+      "passed": true,
+      "seconds": 3.22
+    },
+    {
+      "script": "prototype/pass-qa.cjs",
+      "passed": true,
+      "seconds": 6.28
+    },
+    {
+      "script": "prototype/practice-ux-qa.cjs",
+      "passed": true,
+      "seconds": 6.42
+    },
+    {
+      "script": "prototype/progress-guards-qa.cjs",
+      "passed": true,
+      "seconds": 7.05
+    },
+    {
+      "script": "prototype/readability-growth-qa.cjs",
+      "passed": true,
+      "seconds": 6.58
+    },
+    {
+      "script": "prototype/recall-qa.cjs",
+      "passed": true,
+      "seconds": 3.7
+    },
+    {
+      "script": "prototype/recovery-schedule-qa.cjs",
+      "passed": true,
+      "seconds": 8.37
+    },
+    {
+      "script": "prototype/state-validation-qa.cjs",
+      "passed": true,
+      "seconds": 3.04
+    },
+    {
+      "script": "prototype/sync-timer-qa.cjs",
+      "passed": true,
+      "seconds": 5.96
+    },
+    {
+      "script": "prototype/turtle-neck-qa.cjs",
+      "passed": true,
+      "seconds": 10.54
+    },
+    {
+      "script": "prototype/usability-qa.cjs",
+      "passed": true,
+      "seconds": 6.21
+    }
+  ]
+}

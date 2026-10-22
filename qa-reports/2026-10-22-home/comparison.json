@@ -1,0 +1,333 @@
+{
+  "beforeVersion": "0.10.2",
+  "beforeSourceCommit": "b8e18749e6dfe4f0ec5082d5010e9362e568e24d",
+  "afterVersion": "0.10.3",
+  "unit": "CSS px; remaining scroll from the top of the Home content area, not total page height",
+  "browser": "155.0.8059.85",
+  "rows": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "state": "home-new",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1658,
+        "homeFocus": "choose-pack"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 487,
+        "homeFocus": "choose-pack"
+      },
+      "remainingScrollReductionPercent": 70.6
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "state": "home-active",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1629,
+        "homeFocus": "resume"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 453,
+        "homeFocus": "resume"
+      },
+      "remainingScrollReductionPercent": 72.2
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "state": "home-free-completed",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1796,
+        "homeFocus": "free-done"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 621,
+        "homeFocus": "free-done"
+      },
+      "remainingScrollReductionPercent": 65.4
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "state": "home-pass-no-food",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1958,
+        "homeFocus": "next-pack"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 802,
+        "homeFocus": "next-pack"
+      },
+      "remainingScrollReductionPercent": 59.0
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "state": "home-pass-food",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1980,
+        "homeFocus": "feed"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 824,
+        "homeFocus": "feed"
+      },
+      "remainingScrollReductionPercent": 58.4
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "state": "home-pass-active",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1889,
+        "homeFocus": "resume"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 733,
+        "homeFocus": "resume"
+      },
+      "remainingScrollReductionPercent": 61.2
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "state": "home-new",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1457,
+        "homeFocus": "choose-pack"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 383,
+        "homeFocus": "choose-pack"
+      },
+      "remainingScrollReductionPercent": 73.7
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "state": "home-active",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1445,
+        "homeFocus": "resume"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 351,
+        "homeFocus": "resume"
+      },
+      "remainingScrollReductionPercent": 75.7
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "state": "home-free-completed",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1607,
+        "homeFocus": "free-done"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 513,
+        "homeFocus": "free-done"
+      },
+      "remainingScrollReductionPercent": 68.1
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "state": "home-pass-no-food",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1737,
+        "homeFocus": "next-pack"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 662,
+        "homeFocus": "next-pack"
+      },
+      "remainingScrollReductionPercent": 61.9
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "state": "home-pass-food",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1811,
+        "homeFocus": "feed"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 737,
+        "homeFocus": "feed"
+      },
+      "remainingScrollReductionPercent": 59.3
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "state": "home-pass-active",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1720,
+        "homeFocus": "resume"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 646,
+        "homeFocus": "resume"
+      },
+      "remainingScrollReductionPercent": 62.4
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "home-new",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1253,
+        "homeFocus": "choose-pack"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 160,
+        "homeFocus": "choose-pack"
+      },
+      "remainingScrollReductionPercent": 87.2
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "home-active",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1241,
+        "homeFocus": "resume"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 147,
+        "homeFocus": "resume"
+      },
+      "remainingScrollReductionPercent": 88.2
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "home-free-completed",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1403,
+        "homeFocus": "free-done"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 309,
+        "homeFocus": "free-done"
+      },
+      "remainingScrollReductionPercent": 78.0
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "home-pass-no-food",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1501,
+        "homeFocus": "next-pack"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 408,
+        "homeFocus": "next-pack"
+      },
+      "remainingScrollReductionPercent": 72.8
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "home-pass-food",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1576,
+        "homeFocus": "feed"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 482,
+        "homeFocus": "feed"
+      },
+      "remainingScrollReductionPercent": 69.4
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "home-pass-active",
+      "before": {
+        "packCount": 12,
+        "remainingScroll": 1485,
+        "homeFocus": "resume"
+      },
+      "after": {
+        "packCount": 3,
+        "remainingScroll": 391,
+        "homeFocus": "resume"
+      },
+      "remainingScrollReductionPercent": 73.7
+    }
+  ]
+}
