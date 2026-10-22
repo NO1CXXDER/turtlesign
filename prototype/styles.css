@@ -160,3 +160,19 @@ img.turtle-mascot{object-fit:contain;pointer-events:none;user-select:none}
 .home-suggestions .pack-list-heading .text-button .icon{width:16px;height:16px}
 .home-suggestions .packs-intro{margin-top:4px;line-height:1.6}
 @media(max-width:360px){.home-focus .feature-decoration{display:none}}
+
+/* The first practice keeps its controls outside the photo's scroll region. */
+.practice .practice-body{display:flex;flex-direction:column;padding:0 24px 8px;overflow-y:auto}
+.practice-intro{flex-shrink:0}
+.practice .practice-intro h2{font-size:22px;line-height:1.2;margin:4px 0 8px}
+.practice-intro p{font-size:12px;line-height:1.5;color:#56664c;margin:0}
+.practice .learning-deck,.practice .practice-body>.sign-card{flex:1 0 150px;min-height:150px;height:auto;max-height:420px;margin:12px 0 0}
+.practice-actions{flex-shrink:0;padding:8px 24px;background:var(--paper);border-top:1px solid var(--line)}
+.practice-actions .learning-tools{margin:0 0 8px}
+.practice .practice-actions .rating-buttons{margin:0}
+.practice-note{margin:0 0 6px;font-size:11px;line-height:1.4;text-align:center;color:#647558}
+.practice-actions>.text-button{display:flex;width:100%;min-height:48px;margin:4px 0 0;color:#526747}
+.practice-complete{text-align:center;padding:0 0 12px;color:#42672b}
+.practice-complete strong{font-size:15px;line-height:1.4}
+.practice-complete p{font-size:12px;line-height:1.5;margin:4px 0 0}
+.practice .photo-error .btn{min-height:48px}
