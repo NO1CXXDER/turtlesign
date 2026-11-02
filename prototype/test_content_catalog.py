@@ -31,7 +31,7 @@ class ContentCatalogTests(unittest.TestCase):
             after = load_pack(proto)
         self.assertEqual({c['id']: c for c in before['cards']}, {c['id']: c for c in after['cards']})
         self.assertEqual({b['id']: b for b in before['bundles']}, {b['id']: b for b in after['bundles']})
-        self.assertEqual(len(after['cards']), 63)
+        self.assertEqual(len(after['cards']), 75)
         self.assertEqual(after['appVersion'], json.loads((ROOT.parent / 'package.json').read_text())['version'])
 
     def test_invalid_content_is_rejected(self):

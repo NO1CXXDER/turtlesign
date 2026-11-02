@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.3.1",
+  "version": "1.4.0",
   "cards": [
     {
       "id": "exp_001",
@@ -983,6 +983,186 @@
         0.033
       ],
       "alt": "The final word on a blue sign above a railway ticket machine."
+    },
+    {
+      "id": "exp_064",
+      "korean": "휴게소",
+      "english": "Rest area",
+      "context": "A place to stop for a break during a road trip.",
+      "category": "Travel & stays",
+      "imageId": "photo-20.jpg",
+      "target": [
+        0.27917,
+        0.57322,
+        0.06874,
+        0.01804
+      ],
+      "alt": "A standing notice with red Korean text and a no-smoking symbol."
+    },
+    {
+      "id": "exp_065",
+      "korean": "건물",
+      "english": "Building",
+      "context": "This notice refers to the rest-area building.",
+      "category": "Travel & stays",
+      "imageId": "photo-20.jpg",
+      "target": [
+        0.35312,
+        0.57322,
+        0.04583,
+        0.01804
+      ],
+      "alt": "A standing notice with red Korean text and a no-smoking symbol."
+    },
+    {
+      "id": "exp_066",
+      "korean": "통로",
+      "english": "Passageway",
+      "context": "A passage used to walk through or between spaces.",
+      "category": "Travel & stays",
+      "imageId": "photo-20.jpg",
+      "target": [
+        0.43231,
+        0.57322,
+        0.04689,
+        0.01804
+      ],
+      "alt": "A standing notice with red Korean text and a no-smoking symbol."
+    },
+    {
+      "id": "exp_067",
+      "korean": "측면",
+      "english": "Side",
+      "context": "The notice points to the side of the building.",
+      "category": "Travel & stays",
+      "imageId": "photo-20.jpg",
+      "target": [
+        0.42604,
+        0.65442,
+        0.0323,
+        0.01596
+      ],
+      "alt": "A standing notice with red Korean text and a no-smoking symbol."
+    },
+    {
+      "id": "exp_068",
+      "korean": "세탁",
+      "english": "Laundry",
+      "context": "Look for this word in a laundry shop name.",
+      "category": "Everyday services",
+      "imageId": "photo-25.jpg",
+      "target": [
+        0.4615,
+        0.1523,
+        0.2062,
+        0.118
+      ],
+      "alt": "A laundry storefront with blue signs listing cleaning services."
+    },
+    {
+      "id": "exp_069",
+      "korean": "배달",
+      "english": "Delivery",
+      "context": "This laundry shop advertises delivery.",
+      "category": "Everyday services",
+      "imageId": "photo-25.jpg",
+      "target": [
+        0.1219,
+        0.5281,
+        0.0385,
+        0.0641
+      ],
+      "alt": "A laundry storefront with blue signs listing cleaning services."
+    },
+    {
+      "id": "exp_070",
+      "korean": "수거",
+      "english": "Pickup",
+      "context": "The shop can collect items to be cleaned.",
+      "category": "Everyday services",
+      "imageId": "photo-25.jpg",
+      "target": [
+        0.1104,
+        0.6062,
+        0.0427,
+        0.0648
+      ],
+      "alt": "A laundry storefront with blue signs listing cleaning services."
+    },
+    {
+      "id": "exp_071",
+      "korean": "운동화",
+      "english": "Sneakers",
+      "context": "A type of shoe listed among the items the shop cleans.",
+      "category": "Everyday services",
+      "imageId": "photo-25.jpg",
+      "target": [
+        0.8292,
+        0.5109,
+        0.1094,
+        0.0352
+      ],
+      "alt": "A laundry storefront with blue signs listing cleaning services."
+    },
+    {
+      "id": "exp_072",
+      "korean": "구두",
+      "english": "Dress shoes",
+      "context": "Shoes listed as a cleaning service.",
+      "category": "Everyday services",
+      "imageId": "photo-25.jpg",
+      "target": [
+        0.8281,
+        0.5703,
+        0.1125,
+        0.0336
+      ],
+      "alt": "A laundry storefront with blue signs listing cleaning services."
+    },
+    {
+      "id": "exp_073",
+      "korean": "모자",
+      "english": "Hats",
+      "context": "Hats are listed among the items this shop cleans.",
+      "category": "Everyday services",
+      "imageId": "photo-25.jpg",
+      "target": [
+        0.8313,
+        0.6281,
+        0.1125,
+        0.0344
+      ],
+      "alt": "A laundry storefront with blue signs listing cleaning services."
+    },
+    {
+      "id": "exp_074",
+      "korean": "가방",
+      "english": "Bags",
+      "context": "Bags are listed as a cleaning service.",
+      "category": "Everyday services",
+      "imageId": "photo-25.jpg",
+      "target": [
+        0.8313,
+        0.6852,
+        0.1135,
+        0.0367
+      ],
+      "alt": "A laundry storefront with blue signs listing cleaning services."
+    },
+    {
+      "id": "exp_075",
+      "korean": "침구류",
+      "english": "Bedding",
+      "context": "Bedding includes items such as blankets and sheets.",
+      "category": "Everyday services",
+      "imageId": "photo-25.jpg",
+      "target": [
+        0.8323,
+        0.7484,
+        0.1208,
+        0.0422
+      ],
+      "alt": "A laundry storefront with blue signs listing cleaning services."
     }
   ],
   "bundles": [
@@ -1188,6 +1368,42 @@
       "icon": "bowl",
       "color": "amber",
       "coverImageId": "photo-19.jpg"
+    },
+    {
+      "id": "rest-stop",
+      "title": "At a rest stop",
+      "subtitle": "Read signs during a travel break.",
+      "goal": "Recognize rest-area locations and smoking-area notices.",
+      "expressions": [
+        "exp_064",
+        "exp_065",
+        "exp_066",
+        "exp_033",
+        "exp_034",
+        "exp_067"
+      ],
+      "icon": "city",
+      "color": "green",
+      "coverImageId": "photo-20.jpg"
+    },
+    {
+      "id": "laundry-services",
+      "title": "At the laundry",
+      "subtitle": "Read pickup and cleaning signs.",
+      "goal": "Recognize laundry services and the items a shop cleans.",
+      "expressions": [
+        "exp_068",
+        "exp_069",
+        "exp_070",
+        "exp_071",
+        "exp_072",
+        "exp_073",
+        "exp_074",
+        "exp_075"
+      ],
+      "icon": "city",
+      "color": "green",
+      "coverImageId": "photo-25.jpg"
     }
   ]
 }

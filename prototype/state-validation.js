@@ -15,12 +15,14 @@ function validateSavedState(d,knownIds,expressionImages){
  for(const key of ['pass','autoAudio'])if(d[key]!==undefined)check(typeof d[key]==='boolean',key);
  check(record(d.learning),'learning map');
  for(const [id,value] of Object.entries(d.learning)){check(expression(id),'learning ID');learning(value,'learning record');}
- if(d.daily!==undefined){check(record(d.daily),'daily map');for(const [day,value] of Object.entries(d.daily)){check(date(day)&&record(value),'daily record');if(value.activeMs!==undefined)check(typeof value.activeMs==='number'&&Number.isFinite(value.activeMs)&&value.activeMs>=0&&value.activeMs<=Number.MAX_SAFE_INTEGER,'study time');if(value.foodGranted!==undefined)check(typeof value.foodGranted==='boolean','daily food flag');if(value.freeSessionId!==undefined)check(text(value.freeSessionId),'daily session');}}
+ if(d.daily!==undefined){check(record(d.daily),'daily map');for(const [day,value] of Object.entries(d.daily)){check(date(day)&&record(value),'daily record');if(value.activeMs!==undefined)check(typeof value.activeMs==='number'&&Number.isFinite(value.activeMs)&&value.activeMs>=0&&value.activeMs<=Number.MAX_SAFE_INTEGER,'study time');if(value.studyCompleted!==undefined)check(typeof value.studyCompleted==='boolean','daily study flag');if(value.foodGranted!==undefined)check(typeof value.foodGranted==='boolean','daily food flag');if(value.freeSessionId!==undefined)check(text(value.freeSessionId),'daily session');}}
  if(d.turtle!==undefined)check(record(d.turtle)&&integer(d.turtle.food)&&integer(d.turtle.fed),'turtle');
  check(Array.isArray(d.events),'events');const events=new Map();
  for(const e of d.events){check(record(e)&&text(e.id)&&!events.has(e.id),'event ID');check(text(e.sessionId)&&integer(e.position)&&expression(e.expressionId)&&rating(e.rating),'event');if(e.reverted!==undefined)check(typeof e.reverted==='boolean','event reversal');if(e.ratedAt!==undefined)check(timestamp(e.ratedAt),'event time');if(e.ratingDate!==undefined)check(date(e.ratingDate),'event date');events.set(e.id,e);}
  if(d.session===undefined||d.session===null)return;
  const s=d.session;
+ if(s.studyCompletedDate!==undefined)check(date(s.studyCompletedDate),'session completion date');
+ if(s.leafRewardSettled!==undefined)check(typeof s.leafRewardSettled==='boolean','session reward marker');
  check(record(s)&&text(s.id)&&['normal','review_due','review_difficult'].includes(s.mode)&&date(s.referenceDate),'session');
  if(s.origin!==undefined)check(['home','review'].includes(s.origin),'session origin');
  if(s.access!==undefined)check(['free','pass'].includes(s.access),'session access');

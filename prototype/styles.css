@@ -217,3 +217,114 @@ img.turtle-mascot{object-fit:contain;pointer-events:none;user-select:none}
 .home-header-actions{display:flex;align-items:center;gap:4px;min-width:0}
 .home-header-actions .plan-badge{min-width:0;font-size:9px;line-height:1.25;padding:6px 8px;text-align:center}
 @media(max-width:360px){.home-page>.topbar{padding-inline:12px;gap:6px}.home-header-actions{gap:0}.home-header-actions .plan-badge{padding-inline:7px}}
+
+/* Unified Turtle: one learning action, a compact companion, one pack entry. */
+.unified-page .scroll{padding-top:12px}
+.unified-page .home-focus{margin:0 0 16px;padding:18px;border-radius:20px}
+.unified-page .home-focus h3{font-size:18px;margin:0 0 14px}
+.unified-page .home-focus .btn{margin:0;min-height:48px}
+.turtle-home-card{border:2px solid #dce9cf;border-bottom-width:5px;border-radius:22px;background:#f5fbeD;padding:16px;margin-bottom:16px}
+.daily-leaf{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:#587a3d}
+.daily-leaf>span{display:flex;align-items:center;gap:6px;font-weight:800}.daily-leaf>strong{font-size:11px;text-align:right}
+.daily-leaf .icon{width:17px;height:17px}
+.turtle-home-art{display:block;border:0;background:transparent;width:100%;padding:0;cursor:pointer;border-radius:16px;margin:10px 0}
+.turtle-home-art .growth-stage{height:160px;border:0;background:transparent;padding:8px;align-items:center}
+.turtle-home-art .growth-ruler,.turtle-home-art .stage-caption{display:none}
+.turtle-home-art .growing-turtle{height:145px!important;width:auto!important;max-width:90%;max-height:100%;position:relative;bottom:auto;left:auto;transform:none}
+.turtle-home-meta{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#4f812d}.turtle-home-meta>span{display:flex;align-items:center;gap:5px;font-size:12px}.turtle-home-meta .icon{width:16px}
+.turtle-home-card .turtle-feeding{margin:12px 0 0;border-top:1px solid #dce9cf;padding-top:12px}.turtle-home-card .food-stash{margin:0 0 12px}.turtle-home-card .food-stash strong{font-size:22px}.turtle-home-card .food-empty{font-size:12px;margin:0;text-align:center}
+.pack-entry,.turtle-pass-entry{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;text-align:left;border:2px solid #e0e8d7;border-bottom-width:5px;border-radius:20px;background:white;padding:16px;color:#384238}
+.pack-entry>strong{flex:1;font-size:14px}.pack-entry>span:not(.tile-icon){font-size:11px;color:#6e805f;white-space:nowrap}.pack-entry>.icon{width:16px;flex:none}.pack-entry .tile-icon{display:grid;place-items:center;width:36px;height:36px;background:#f0fadd;border-radius:12px;color:#65922e;flex:none}
+.turtle-pass-entry{margin-bottom:16px}.turtle-pass-entry>.turtle-mascot{width:60px;height:70px}.turtle-pass-entry>span{flex:1}.turtle-pass-entry small{display:block;margin-top:6px;color:#748468}
+.study-ready{display:flex;flex-direction:column;gap:8px;padding:18px;margin-bottom:16px;background:#eaf6ff;border:2px solid #cce7fa;border-radius:20px;font-size:14px}.study-ready span{font-size:12px;color:#68869a}
+.tabbar .tab{flex:1;max-width:180px}
+@media(max-width:360px){.unified-page .scroll{padding-inline:16px}.pack-entry{gap:8px;padding:12px}.pack-entry>strong{font-size:13px}}
+
+.turtle-home-card .turtle-feeding{min-height:0}.turtle-home-card .food-empty{background:transparent;padding:4px 0}.turtle-home-art{position:relative}.turtle-home-art>.icon{position:absolute;right:4px;bottom:4px;width:18px;height:18px;color:#75975b}
+
+.tab-topbar{gap:8px}.tab-heading{display:flex;align-items:center;gap:9px;flex-shrink:0}.tab-app-logo{display:block;width:36px;height:36px;object-fit:contain;border-radius:10px}.tab-heading .home-title{font-size:18px;white-space:nowrap}
+@media(max-width:360px){.tab-topbar{padding-inline:12px}.tab-heading{gap:8px}}
+
+/* nubigo logo palette */
+:root{--brand:#3bcc10;--brand-hover:#35bb0d;--brand-shadow:#29950c;--brand-ink:#192e16;--brand-soft:#f2faed;--brand-selected:#e6f6dc;--brand-line:#d6e8cc;--brand-text:#386527;--brand-muted:#596b52;--ink:var(--brand-ink);--muted:var(--brand-muted);--green:var(--brand-text);--light:var(--brand-soft);--line:var(--brand-line)}
+.page{color:var(--brand-ink)}
+.page h1,.page h2,.page h3,.topbar strong,.section-title{color:var(--brand-ink)}
+.btn.primary,.feature .btn,.resume.feature .btn,.review-card .btn,.review-card.difficult .btn{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);box-shadow:0 4px 0 var(--brand-shadow)}
+.btn.primary:hover,.feature .btn:hover,.resume.feature .btn:hover,.review-card .btn:hover,.review-card.difficult .btn:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+.btn.secondary,.btn.white{background:#fff;border-color:var(--brand-line);color:var(--brand-text);box-shadow:0 4px 0 var(--brand-line)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--brand-text);outline-offset:3px}
+.feature,.resume.feature,.review-card,.review-card.difficult,.study-ready,.turtle-home-card,.practice-recall,.continue-strip,.free-limit,.daily-food,.pass-benefits{background:var(--brand-soft);border-color:var(--brand-line);color:var(--brand-ink)}
+.feature h3,.resume.feature h3,.review-card .count,.review-card.difficult .count{color:var(--brand-ink)}
+.feature .eyebrow,.feature p,.resume.feature .eyebrow,.resume.feature p,.study-ready span,.retry-photos strong,.retry-photos p,.continue-strip{color:var(--brand-muted)}
+.pill,.review-card .pill,.review-card.difficult .pill{background:var(--brand-selected);border-color:var(--brand-line);color:var(--brand-text)}
+.tab{color:var(--brand-muted)}.tab.active{background:var(--brand-selected);border-color:var(--brand-line);color:var(--brand-text)}
+.tabbar{border-top-color:var(--brand-line)}
+.icon-button,.text-button:not(.danger-link),.show-meaning,.meaning-handle{color:var(--brand-text)}
+.icon-button:hover{background:var(--brand-soft)}
+.pack-entry,.turtle-pass-entry,.due-card,.bundle-tile,.bundle-tile.green,.bundle-tile.amber{background:#fff;border-color:var(--brand-line);color:var(--brand-ink)}
+.pack-entry .tile-icon,.due-card .tile-icon{background:var(--brand-selected);color:var(--brand-text)}
+.bundle-tile strong,.pack-entry>strong,.turtle-pass-entry strong{color:var(--brand-ink)}
+.bundle-tile small,.bundle-tile em,.pack-entry>span:not(.tile-icon),.turtle-pass-entry small{color:var(--brand-muted)}
+.turtle-home-meta,.daily-leaf,.food-stash,.food-empty{color:var(--brand-text)}
+.turtle-home-card .turtle-feeding{border-top-color:var(--brand-line)}
+.audio{background:var(--brand-selected);border-color:var(--brand-line);color:var(--brand-text);box-shadow:0 3px 0 var(--brand-line)}
+.progress-track div,.time-track i,.live-dot,.toggle.on:before{background:var(--brand)}
+.toggle.on:before{box-shadow:inset 0 -3px 0 var(--brand-shadow)}
+.progress-track div:after{background:#91e77a}
+.growth-stage{background:linear-gradient(#f8fcf5,var(--brand-soft));border-color:var(--brand-line)}
+.turtle-home-art .growth-stage{background:transparent}
+.result-icon:after{color:var(--brand)}
+.welcome-visual img{box-shadow:0 5px 0 var(--brand-line)}
+.brand-mark{background:var(--brand);color:var(--brand-ink);box-shadow:0 4px 0 var(--brand-shadow)}
+.editorial h1 em{color:var(--brand-text)}
+
+/* Compact, filterable pack library. Controls stay outside the scrolling list. */
+.pack-controls{flex-shrink:0;padding:0 24px 10px;background:white;border-bottom:1px solid var(--brand-line)}
+.pack-controls .pack-search{position:static;margin:0;padding:0;background:white;box-shadow:none}
+.pack-controls .pack-search-status{margin:6px 0;font-size:11px}
+.pack-controls .pack-search-label{margin:0;min-height:32px}.pack-controls .pack-search-label label{font-size:12px}
+.pack-controls input{min-height:48px;padding-block:10px}
+.pack-categories{display:flex;gap:6px;flex-wrap:wrap}
+.pack-categories button{min-height:44px;padding:8px 12px;border:1px solid var(--brand-line);border-radius:24px;background:white;color:var(--brand-text);font-size:12px}
+.pack-categories button[aria-pressed=true]{background:var(--brand-selected);border-color:var(--brand-text)}
+.packs-page .learning-packs{margin:0}.packs-page .pack-list-heading{display:none}
+.packs-page .bundle-tile{position:relative;min-height:76px;padding:10px;margin:0 0 10px;gap:12px;border-bottom-width:3px;border-radius:16px}
+.packs-page .bundle-tile>img{width:48px;height:54px;border-radius:9px}
+.packs-page .bundle-tile strong{font-size:14px;line-height:1.35}.packs-page .bundle-tile em{margin-top:5px;font-size:11px}
+.packs-page .bundle-tile>span{padding-right:18px}.pack-complete{position:absolute;right:32px;top:50%;transform:translateY(-50%);color:var(--brand-text)!important}
+.packs-page.search-editing .pack-controls{padding-top:0}
+@media(max-width:360px){.pack-controls{padding-inline:16px}.pack-categories button{padding-inline:10px}.packs-page .scroll{padding-inline:16px}}
+
+/* Brand introduction on cold launch; kept inside the preview device. */
+.launch-splash{position:absolute;inset:0;z-index:10000;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;pointer-events:auto;transition:opacity 240ms ease}
+.launch-splash img{display:block;width:144px;height:144px;object-fit:contain}
+.launch-splash p{margin:0;color:var(--brand-ink);font-size:17px;font-weight:750;text-align:center;line-height:1.5}
+.launch-splash.is-leaving{opacity:0}
+@media(prefers-reduced-motion:reduce){.launch-splash{transition:none}}
+
+/* Study completion calendar: dates remain legible above shell stamps. */
+.calendar-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--brand-ink)}
+.calendar-heading>div{display:flex}.calendar-heading .icon-button{width:44px;height:44px}.calendar-heading button:disabled{opacity:.3;cursor:default}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:8px}
+.calendar-weekday{text-align:center;font-size:10px;color:var(--brand-muted);padding:4px 0}
+.calendar-day{height:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;border:1px solid transparent;border-radius:10px;font-size:11px;color:var(--brand-ink);padding-top:2px;line-height:15px}
+.calendar-day.is-today{border-color:var(--brand-text)}.shell-stamp{width:23px;height:24px;color:var(--brand-text)}
+.calendar-turtle-row{border-top:1px solid var(--brand-line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.calendar-turtle{display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;text-align:left;color:var(--brand-ink);cursor:pointer;min-height:60px}.calendar-turtle>.sign-buddy{width:44px;height:60px;object-fit:contain;flex:none}.calendar-turtle>span{display:flex;flex-direction:column;gap:4px}.calendar-turtle small{display:flex;align-items:center;gap:4px;font-size:11px}.calendar-turtle small .icon{width:14px;height:14px}
+.calendar-feed{display:flex;align-items:center;gap:8px}.calendar-feed>span:first-child{display:flex;align-items:center;gap:3px;font-size:13px}.calendar-feed .icon{width:16px;height:16px}.calendar-feed .btn{width:auto;min-height:44px;padding:8px 14px;margin:0;font-size:13px}.turtle-home-card .calendar-feed .food-empty{max-width:65px;font-size:10px}
+.study-calendar+.turtle-pass-entry{margin:0;border-top:1px solid var(--brand-line);border-radius:0;padding-top:12px}
+.stamp-new .shell-stamp{animation:shell-arrive .35s ease-out both}@keyframes shell-arrive{from{opacity:0;transform:scale(1.5) rotate(-15deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.stamp-new .shell-stamp{animation:none}}
+
+/* Quiet home hierarchy: one main action, compact weekly progress. */
+.unified-page .home-focus{background:#fff;border:1px solid var(--brand-line);box-shadow:none}
+.unified-page .turtle-home-card{border:1px solid var(--brand-line);padding:16px;border-radius:22px}
+.unified-page .pack-entry{border-width:1px;box-shadow:none;min-height:64px}
+.home-study-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.home-study-heading h3{margin:0;min-width:0}.home-study-heading .text-button{padding:8px 0 8px 8px;min-height:44px;flex:none;font-size:12px;margin:0}
+.home-study-heading+.btn{margin-top:16px}
+.calendar-toggle{border:0;background:none;color:var(--brand-ink);padding:0;display:flex;align-items:center;gap:5px;min-height:44px;cursor:pointer;text-align:left;font:inherit;font-size:14px}
+.calendar-disclosure{display:flex;transform:rotate(90deg)}.calendar-disclosure.expanded{transform:rotate(-90deg)}.calendar-disclosure .icon{width:14px;height:14px}
+.calendar-turtle-row{margin-top:14px}.calendar-turtle>.icon{width:16px;height:16px;margin-left:5px;color:var(--brand-muted)}
+.calendar-feed>span:first-child{color:var(--brand-muted)}
+.unified-page .study-calendar+.turtle-pass-entry{border:0;border-top:1px solid var(--brand-line);border-radius:0;background:transparent;box-shadow:none;margin-top:14px;padding:12px 0 0;min-height:68px}
+.unified-page .study-calendar+.turtle-pass-entry .sign-buddy{width:44px;height:60px;object-fit:contain}

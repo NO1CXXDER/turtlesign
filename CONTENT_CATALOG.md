@@ -1,8 +1,8 @@
 # nubigo 콘텐츠 목록
 
-콘텐츠 버전 1.3 · 원본: prototype/content/catalog.json. 기존 ID를 다른 표현에 재사용하지 않는다.
+콘텐츠 버전 1.4.0 · 원본: prototype/content/catalog.json. 기존 ID를 다른 표현에 재사용하지 않는다.
 
-2026-10-21 기준: 고유 표현 63개, 이미지 25장(실제 사진 23장·원본 메뉴 2장), 학습 묶음 12개. 학습에 사용하는 이미지는 24장이다. 기존 34개 기본 표현·7개 묶음·21개 사진 기록을 유지하고 새 표현 29개·사진 4장을 추가했다. 대체 사진은 같은 표현 ID를 사용하며 표현 수에 중복 집계하지 않는다.
+2026-11-02 기준: 고유 표현 75개, 이미지 26장(실제 사진 24장·원본 메뉴 2장), 학습 묶음 14개. 학습에 사용하는 이미지는 25장이다. 기존 34개 기본 표현·7개 묶음·21개 사진 기록을 유지하고 새 표현 29개·사진 4장을 추가했다. 대체 사진은 같은 표현 ID를 사용하며 표현 수에 중복 집계하지 않는다.
 
 사진·메뉴의 가격·운행 시각·좌석·서비스 조건은 촬영 당시의 읽기 예시이며 현재 여행 정보가 아니다. 새 표기·영어 뜻·맥락·좌표는 작성자가 사진과 앱 확대 화면을 대조해 수동 검수했다. 독립적인 한국어/영어 검수와 사용자 학습 효과 검증은 별도다.
 
@@ -132,3 +132,28 @@
 | photo-22-web.jpg | [Haneul-Park(sign).jpg](https://commons.wikimedia.org/wiki/File:Haneul-Park(sign).jpg) | Vanessaliam | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | 크기 조절, 글씨 변경 없음 |
 | photo-23-web.jpg | [Seoul-metro-228-Seoul-national-university-station-sign-20181121-124330.jpg](https://commons.wikimedia.org/wiki/File:Seoul-metro-228-Seoul-national-university-station-sign-20181121-124330.jpg) | LERK | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 크기 조절, 글씨 변경 없음 |
 | photo-24-web.jpg | [소래포구역사 승차권 자동발매기.jpg](https://commons.wikimedia.org/wiki/File:%EC%86%8C%EB%9E%98%ED%8F%AC%EA%B5%AC%EC%97%AD%EC%82%AC_%EC%8A%B9%EC%B0%A8%EA%B6%8C_%EC%9E%90%EB%8F%99%EB%B0%9C%EB%A7%A4%EA%B8%B0.jpg) | Narubaru7 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | 크기 조절, 글씨 변경 없음 |
+
+## 1.4.0 생활·여행 콘텐츠 추가
+
+- `rest-stop` / At a rest stop: 신규 exp_064–067(휴게소, 건물, 통로, 측면) 및 기존 exp_033–034(금연구역, 흡연구역). Travel 분류.
+- `laundry-services` / At the laundry: 신규 exp_068–075. 세탁, 배달, 수거, 운동화, 구두, 모자, 가방, 침구류. Daily life 분류.
+- photo-20: 기존 실제 휴게소 안내판 사진 재사용. 기존 카드와 좌표는 유지.
+- photo-25: 새로운 실제 세탁소 외부 간판. CC0. 작가·원본 링크·라이선스·가공 내역은 `prototype/assets/sources.json` 및 앱 출처 화면에 포함.
+- 기존 카드 ID와 학습 기록 구조는 유지한다. 과거 사진을 현재 영업·운영 정보로 보장하지 않는다.
+
+### 추가 카드 목록
+
+| ID | 한국어 | 의미 | 사진 |
+|---|---|---|---|
+| exp_064 | 휴게소 | Rest area | photo-20.jpg |
+| exp_065 | 건물 | Building | photo-20.jpg |
+| exp_066 | 통로 | Passageway | photo-20.jpg |
+| exp_067 | 측면 | Side | photo-20.jpg |
+| exp_068 | 세탁 | Laundry | photo-25.jpg |
+| exp_069 | 배달 | Delivery | photo-25.jpg |
+| exp_070 | 수거 | Pickup | photo-25.jpg |
+| exp_071 | 운동화 | Sneakers | photo-25.jpg |
+| exp_072 | 구두 | Dress shoes | photo-25.jpg |
+| exp_073 | 모자 | Hats | photo-25.jpg |
+| exp_074 | 가방 | Bags | photo-25.jpg |
+| exp_075 | 침구류 | Bedding | photo-25.jpg |
