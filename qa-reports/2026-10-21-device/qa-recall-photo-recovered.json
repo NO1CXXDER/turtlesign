@@ -1,0 +1,48 @@
+{
+  "screen": "recall",
+  "text": "A moment to remember\n1 / 2\nStudy timer paused\n0:01\n\nTake your time. Continue learning to resume the timer.\n\nWhat does this sign mean?\n\nThink first. Swipe up to check the meaning.\n\nFood & drink\nFull photo\n정식\nSet meal\n\nA meal served with several dishes together. Try zooming in on the yellow sign.\n\nNext sign\n\nOptional self-check · Your review schedule stays the same.",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "exit-recall",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "zoom",
+      "label": "Zoom photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "photo-view",
+      "label": "Full photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "audio",
+      "label": "Play pronunciation",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "next-recall",
+      "label": "Next sign",
+      "disabled": true,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "An alley lined with wooden buildings and vertical signs.",
+      "loaded": true
+    }
+  ]
+}

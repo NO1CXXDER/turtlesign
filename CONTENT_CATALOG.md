@@ -1,4 +1,4 @@
-# TurtleSign 콘텐츠 목록
+# nubigo 콘텐츠 목록
 
 콘텐츠 버전 1.3 · 원본: prototype/content/catalog.json. 기존 ID를 다른 표현에 재사용하지 않는다.
 

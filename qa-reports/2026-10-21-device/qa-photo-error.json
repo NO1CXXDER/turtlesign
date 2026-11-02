@@ -1,0 +1,67 @@
+{
+  "screen": "study",
+  "text": "1 / 2\n0 reviewed\nStudy timer paused\n0:00\n\nTake your time. Continue learning to resume the timer.\n\nYour first meal\n\nFood & drink\n\nPhoto unavailable.\n\nRetry\nSkip sign\nLearn again\nKnow it\nReport content issue",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "close-session",
+      "label": "Close session",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "undo",
+      "label": "Undo last choice",
+      "disabled": true,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "Visit your turtle ",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "zoom",
+      "label": "Zoom photo",
+      "disabled": true,
+      "href": null
+    },
+    {
+      "action": "retry-photo",
+      "label": "Retry",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "skip",
+      "label": "Skip sign",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "learn",
+      "label": "Learn again",
+      "disabled": true,
+      "href": null
+    },
+    {
+      "action": "know",
+      "label": "Know it",
+      "disabled": true,
+      "href": null
+    },
+    {
+      "action": "issue",
+      "label": "Report content issue",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": []
+}

@@ -17,7 +17,7 @@ const path=require('node:path');
  let page,original;
  try{
   page=browser.contexts()[0].pages().find(p=>p.url().includes('localhost'));
-  assert.ok(page,'TurtleSign debug WebView');page.setDefaultTimeout(8000);
+  assert.ok(page,'nubigo debug WebView');page.setDefaultTimeout(8000);
   await page.waitForFunction(()=>window.SignKorean);
   original=await page.evaluate(()=>localStorage.getItem('sign-korean-design-v02'));
   assert.equal(await page.evaluate(()=>SignKorean.getScreen()),'home','Start on Home; no automatic reset is performed');
@@ -35,20 +35,18 @@ const path=require('node:path');
   const unchanged=async()=>assert.equal(await page.evaluate(()=>localStorage.getItem('sign-korean-design-v02')),original,'Navigation must preserve stored records');
   const shot=name=>fs.writeFileSync(path.join(output,'screenshots',name+'.png'),execFileSync(adb,['-s',serial,'exec-out','screencap','-p']));
 
-  assert.equal(await page.locator('.home-suggestions .bundle-tile').count(),3);
+  assert.equal(await page.locator('.home-suggestions .bundle-tile').count(),0);
   await noOverflow();shot('home');
-  const tile=page.locator('.home-suggestions .bundle-tile').last();
-  const id=await tile.getAttribute('data-bundle');await tile.scrollIntoViewIfNeeded();
-  const top=await page.locator('.scroll').evaluate(n=>n.scrollTop);
-  await tile.click();await screen('bundle');await noOverflow();await back('home');
-  assert.ok(Math.abs(await page.locator('.scroll').evaluate(n=>n.scrollTop)-top)<=1);
-  assert.equal(await page.evaluate(()=>document.activeElement.dataset.bundle),id);await unchanged();
-  report.checks.push('Three Home recommendations; native Back restores the selected pack and Home scroll.');
-
   await page.getByRole('button',{name:/View all \d+ learning packs/}).click();await screen('packs');
   assert.equal(await page.locator('.bundle-tile').count(),12);
-  assert.equal(await page.locator('#pack-search').inputValue(),'');await noOverflow();await back('home');await unchanged();
-  report.checks.push('View all opens all 12 packs with an empty query; native Back returns Home.');
+  assert.equal(await page.locator('#pack-search').inputValue(),'');await noOverflow();shot('categories');
+  const tile=page.locator('.bundle-tile').last(),id=await tile.getAttribute('data-bundle');await tile.scrollIntoViewIfNeeded();
+  const top=await page.locator('.scroll').evaluate(n=>n.scrollTop);
+  await tile.click();await screen('bundle');await noOverflow();await back('packs');
+  assert.ok(Math.abs(await page.locator('.scroll').evaluate(n=>n.scrollTop)-top)<=1);
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.bundle),id);await unchanged();
+  await back('home');await unchanged();
+  report.checks.push('Home shows the category entry without inline cards; View all opens 12 packs; native Back restores the selected list tile then Home.');
 
   await click('settings');await screen('settings');
   assert.ok(await page.locator('.version-row').filter({hasText:'App version'}).innerText().then(t=>t.includes(report.content.appVersion)));

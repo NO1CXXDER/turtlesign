@@ -14,7 +14,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff}
 </style>
 '''
 html = html.replace('</head>', native_css + '</head>', 1)
-html = html.replace('<title>TurtleSign — Interactive design</title>', '<title>TurtleSign</title>', 1)
+html = html.replace('<title>nubigo — Interactive design</title>', '<title>nubigo</title>', 1)
 folder = root / 'www'
 folder.mkdir(exist_ok=True)
 (folder / 'index.html').write_text(html)

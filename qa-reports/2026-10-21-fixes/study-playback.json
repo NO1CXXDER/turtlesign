@@ -1,0 +1,15 @@
+[
+  {
+    "type": "request",
+    "text": "기다려 주세요",
+    "requestId": "eb6fc531-0dc5-489f-83f8-34c8353ea576"
+  },
+  {
+    "type": "started",
+    "requestId": "eb6fc531-0dc5-489f-83f8-34c8353ea576"
+  },
+  {
+    "type": "finished",
+    "requestId": "eb6fc531-0dc5-489f-83f8-34c8353ea576"
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "screen": "study",
+  "text": "7 / 10\n6 reviewed\nToday’s active study\n0:12\n\n4:49 of active study to your daily leaf.\n\nAt the station\nFull photo\n← Learn again\nKnow it →\n변경\nChange\n\nChanging something, such as a ticket. This word labels a service at the ticket window; conditions depend on the ticket.\n\nLearn again\nKnow it\nReport content issue",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "close-session",
+      "label": "Close session",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "undo",
+      "label": "Undo last choice",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "Visit your turtle ",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "zoom",
+      "label": "Zoom photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "photo-view",
+      "label": "Full photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "audio",
+      "label": "Play pronunciation",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "learn",
+      "label": "Learn again",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "know",
+      "label": "Know it",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "issue",
+      "label": "Report content issue",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "The middle service word on a dark-blue ticket-window sign.",
+      "loaded": true
+    }
+  ]
+}

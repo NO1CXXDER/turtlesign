@@ -1,0 +1,12 @@
+{
+  "exactSavedRecordMatch": true,
+  "pass": true,
+  "learningCount": 18,
+  "turtle": {
+    "food": 0,
+    "fed": 0
+  },
+  "sessionStatus": "completed",
+  "app": "com.turtlesign.app",
+  "qaPackageRemoved": true
+}

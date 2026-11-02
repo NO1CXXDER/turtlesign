@@ -1,0 +1,30 @@
+{
+  "screen": "bundle",
+  "text": "Learning pack\n7 real signs\n\nLEARN FOR THE MOMENT\n\nRead a station board\n\nRead common railway information headings and an entrance word within a station name.\n\n열차\nNew sign\n출발시간\nNew sign\n좌석\nNew sign\n정차역\nNew sign\n승강장\nNew sign\n발매현황\nNew sign\n입구\nNew sign\n\n0 / 7 seen · Self-rated, not a test score.\n\nYour daily free session can be used for 7 signs you haven’t seen in this pack. Review is included with Turtle Pass.\nStudy 7 signs\n\nYour choices are saved. You can stop and continue later.",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "packs",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "start-bundle",
+      "label": "Study 7 signs",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "Read a station board sign example",
+      "loaded": true
+    }
+  ]
+}

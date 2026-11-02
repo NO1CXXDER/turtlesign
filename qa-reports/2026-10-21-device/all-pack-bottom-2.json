@@ -1,0 +1,30 @@
+{
+  "screen": "bundle",
+  "text": "Learning pack\n2 real signs\n\nLEARN FOR THE MOMENT\n\nYour first meal\n\nRecognize set-meal and coffee signs.\n\n정식\nNew sign\n커피\nNew sign\n\n0 / 2 seen · Self-rated, not a test score.\n\nYour daily free session can be used for 2 signs you haven’t seen in this pack. Review is included with Turtle Pass.\nStudy 2 signs\n\nYour choices are saved. You can stop and continue later.",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "packs",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "start-bundle",
+      "label": "Study 2 signs",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "Your first meal sign example",
+      "loaded": true
+    }
+  ]
+}

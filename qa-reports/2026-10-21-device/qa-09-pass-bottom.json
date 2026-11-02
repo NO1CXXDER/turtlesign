@@ -1,0 +1,150 @@
+{
+  "screen": "pass",
+  "text": "Turtle Pass\n\n거북패스\n\nMore practice.\nA taller little friend.\nA small friend. A visible change.\nYour first day\nAfter 30 leaves · Level 2\nPractice for real situations\nAirport arrival\n공항 · 환승 · 출구 · 공항버스 · 터미널 · 타는 곳\nGetting to your stay\n역 · 서울역 · 공항버스\nYour first meal\n정식 · 커피\nEveryday essentials\n화장실 · 편의점 · 금연구역 · 약국 · 24시 · 우체국 · 흡연구역 · 품절 · 약\nRead a food menu\n김밥 · 파스타 · 정식 · 피자 · 샐러드 · 주문시간\nA cafe break\n녹차 · 커피 · 초코라떼 · 딸기라떼 · 유자차\nA day out\n매표소 · 동물원 · 입장권 · 환영합니다 · 박물관 · 자전거 보관소\nBuying a train ticket\n승차권 · 사는 곳 · 변경 · 반환 · 교통약자 · 우선창구 · 기다려 주세요 · 유실물 · 자동발매기\nRead a station board\n열차 · 출발시간 · 좌석 · 정차역 · 승강장 · 발매현황 · 입구\nA park visit\n공원 · 매표소 · 환영합니다 · 입장권 · 박물관 · 동물원\nChoose a cafe drink\n자몽 에이드 · 디카페인 · 카페인 · 캐모마일 · 피치스무디 · 시즌 메뉴\nRead menu ingredients\n새우 · 해물 · 토마토 · 버섯 · 치즈 · 스테이크\n\nUnlimited daily study sessions\n\nDue & difficult sign reviews\n\nYour own growing turtle\n\nOne daily leaf after more than 5 minutes of active study\n\nFree includes one study session a day. Pricing and plan duration are not set yet.\n\nTry Turtle Pass\n\nPreview only. No payment or subscription.",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "review",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Airport arrival\n공항 · 환승 · 출구 · 공항버스 · 터미널 · 타는 곳",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Getting to your stay\n역 · 서울역 · 공항버스",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Your first meal\n정식 · 커피",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Everyday essentials\n화장실 · 편의점 · 금연구역 · 약국 · 24시 · 우체국 · 흡연구역 · 품절 · 약",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Read a food menu\n김밥 · 파스타 · 정식 · 피자 · 샐러드 · 주문시간",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "A cafe break\n녹차 · 커피 · 초코라떼 · 딸기라떼 · 유자차",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "A day out\n매표소 · 동물원 · 입장권 · 환영합니다 · 박물관 · 자전거 보관소",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Buying a train ticket\n승차권 · 사는 곳 · 변경 · 반환 · 교통약자 · 우선창구 · 기다려 주세요 · 유실물 · 자동발매기",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Read a station board\n열차 · 출발시간 · 좌석 · 정차역 · 승강장 · 발매현황 · 입구",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "A park visit\n공원 · 매표소 · 환영합니다 · 입장권 · 박물관 · 동물원",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Choose a cafe drink\n자몽 에이드 · 디카페인 · 카페인 · 캐모마일 · 피치스무디 · 시즌 메뉴",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Read menu ingredients\n새우 · 해물 · 토마토 · 버섯 · 치즈 · 스테이크",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "activate-pass",
+      "label": "Try Turtle Pass",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    }
+  ]
+}

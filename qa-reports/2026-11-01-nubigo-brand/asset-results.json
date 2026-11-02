@@ -1,0 +1,14 @@
+{
+  "version": "0.10.9",
+  "sourceSha256": "0acc9f3ae22584ee4b279c7ef211a0d4a67c9745dd6ada78e923ada29638ec5a",
+  "approvedSourcePreserved": true,
+  "appIdPreserved": true,
+  "storageKeyPreserved": true,
+  "adaptiveIcons": [
+    "v26",
+    "v33"
+  ],
+  "legacyDensities": 5,
+  "splashResources": "nubigo",
+  "deviceInstallPerformed": false
+}

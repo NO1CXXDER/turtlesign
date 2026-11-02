@@ -1,0 +1,72 @@
+{
+  "screen": "study",
+  "text": "1 / 1\n0 reviewed\nToday’s active study\n0:03\n\n4:57 of active study to your daily leaf.\n\nTravel & stays\nFull photo\n← Learn again\nKnow it →\n역\n\nKorean audio is unavailable. Try again, or keep learning with the written meaning.\n\nStation\n\nThis word appears at the end of many station names, such as 서울역.\n\nLearn again\nKnow it\nReport content issue",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "close-session",
+      "label": "Close session",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "undo",
+      "label": "Undo last choice",
+      "disabled": true,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "Visit your turtle ",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "zoom",
+      "label": "Zoom photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "photo-view",
+      "label": "Full photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "audio",
+      "label": "Play pronunciation",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "learn",
+      "label": "Learn again",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "know",
+      "label": "Know it",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "issue",
+      "label": "Report content issue",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "The final Korean station character in a destination label on an airport railway sign.",
+      "loaded": true
+    }
+  ]
+}

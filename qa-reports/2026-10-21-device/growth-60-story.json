@@ -1,0 +1,73 @@
+{
+  "screen": "turtle",
+  "text": "My turtle\nTurtle Pass\n\nA LITTLE TURTLE. A TALL DREAM.\n\nYour turtle dreams of being as tall as a giraffe. Every long leaf helps it grow.\n\n60\n50\n40\n30\n20\n10\n60 cm grown · 0–60 cm view\nTake a closer look \nLevel 3\n0 / 30 leaves to Level 4\nToday’s active study\n0:00\n\n5:01 of active study to your daily leaf.\n\nYour daily practice\nActive learning counts. Breaks and background time do not.\nLong leaves\n2\nFeed one\nFeed all\n\nKeep your leaves. Feed whenever you like.\n\nThen & now \nOur little story\nOur first long leaf\n\nOne small leaf. One tiny stretch. Thanks for helping me reach a little higher.\n\nA little closer\n\nI can peek a little higher now. Maybe I will see the world like a giraffe one day.\n\nA taller dream\n\nTen leaves, and my dream feels a little closer. Let’s discover more signs together.\n\nHome\nReview\nMy turtle",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "home",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "turtle-zoom",
+      "label": "Take a closer look ",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "Visit your turtle ",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "daily-practice",
+      "label": "Your daily practice",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "feed",
+      "label": "Feed one",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "feed-all",
+      "label": "Feed all",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "compare-growth",
+      "label": "Then & now ",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "home",
+      "label": "Home",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "review",
+      "label": "Review",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "My turtle",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": []
+}

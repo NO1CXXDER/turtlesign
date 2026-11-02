@@ -1,0 +1,60 @@
+{
+  "screen": "practice",
+  "text": "Try one card\n\nGET THE FEEL OF IT\n\nOne photo. Two choices.\n\nSwipe up to reveal the meaning. Left or right to choose.\n\nFull photo\n← Learn again\nKnow it →\n약국\nPharmacy\n\nA place to buy medicine. Look for this word on pharmacy signs.\n\nLearn again\nKnow it\nLeft: Learn again\nRight: Know it\nChoose a learning pack\nSkip demo & choose a pack",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "welcome",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "photo-view",
+      "label": "Full photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "audio",
+      "label": "Play pronunciation",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "learn",
+      "label": "Learn again",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "know",
+      "label": "Know it",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "choose-packs",
+      "label": "Choose a learning pack",
+      "disabled": true,
+      "href": null
+    },
+    {
+      "action": "choose-packs",
+      "label": "Skip demo & choose a pack",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "Red and white lettering on a glass-fronted shop.",
+      "loaded": true
+    }
+  ]
+}

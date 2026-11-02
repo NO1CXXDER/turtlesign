@@ -1,0 +1,43 @@
+{
+  "screen": "settings",
+  "text": "Settings\n\nYOUR PLAN\n\nTurtle Pass preview\n\nPreview only. No payment or subscription.\n\nEnd preview\n\nYOUR LEARNING\n\nPlay audio when meaning opens\n\nPlays once per card after you reveal the meaning.\n\nYOUR PROGRESS\n\n Your progress is stored on this device. It may be lost if you uninstall the app or change devices.\nReset learning progress\n\nABOUT\n\nApp version\n0.10.1 · Design preview\nContent pack\n63 signs · 1.3.1\nPhoto credits & licenses",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "home",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "end-pass",
+      "label": "End preview",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "toggle-audio",
+      "label": "Play audio when meaning opens",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "reset",
+      "label": "Reset learning progress",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "credits",
+      "label": "Photo credits & licenses",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": []
+}

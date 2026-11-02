@@ -1,0 +1,4 @@
+{
+  "settingsActivity": "    topResumedActivity=ActivityRecord{58432954 u0 com.android.settings/.Settings$TextToSpeechSettingsActivity t614}",
+  "returned": "    topResumedActivity=ActivityRecord{199574921 u0 com.turtlesign.qa/com.turtlesign.app.MainActivity t614}"
+}

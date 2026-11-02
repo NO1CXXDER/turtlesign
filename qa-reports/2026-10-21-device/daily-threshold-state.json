@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "onboardingDone": true,
+  "autoAudio": false,
+  "pass": true,
+  "learning": {},
+  "events": [],
+  "daily": {
+    "2026-10-21": {
+      "activeMs": 302993.10009765625,
+      "foodGranted": true
+    }
+  },
+  "turtle": {
+    "food": 1,
+    "fed": 0
+  },
+  "session": {
+    "id": "qa-time",
+    "contentVersion": "1.3",
+    "mode": "normal",
+    "origin": "home",
+    "bundleId": null,
+    "referenceDate": "2026-10-21",
+    "access": "pass",
+    "queue": [
+      {
+        "id": "exp_001",
+        "status": "pending"
+      }
+    ],
+    "cursor": 0,
+    "status": "active",
+    "undo": null
+  }
+}

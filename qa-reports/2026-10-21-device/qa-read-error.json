@@ -1,0 +1,44 @@
+{
+  "screen": "welcome",
+  "text": "TurtleSign\nA city of words\n안녕, 한국!\nLook. Learn. Explore.\n\nKOREAN, IN THE WILD\n\nRead the signs\naround you.\n\nLearn Korean through real signs. Already know some Hangul? Start exploring, one photo at a time.\n\nNo account needed. Your progress stays here.\n\nContinue\n\nA little practice goes a long way.",
+  "overlay": "Couldn’t load your progress.\n\nYour progress hasn’t been reset.\n\nTry again\nOpen settings",
+  "buttons": [
+    {
+      "action": "practice",
+      "label": "Continue",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "retry-read",
+      "label": "Try again",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "read-settings",
+      "label": "Open settings",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "Smiling turtle",
+      "loaded": true
+    },
+    {
+      "alt": "An alley in Korea with signs on traditional buildings",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    }
+  ]
+}

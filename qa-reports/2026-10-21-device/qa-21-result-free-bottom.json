@@ -1,0 +1,36 @@
+{
+  "screen": "result",
+  "text": "Your session\n\nONE SMALL STEP FORWARD\n\nYour first meal, explored.\n\n2 signs explored · 1 marked Learn again\n\nSigns you explored\n2 SELF-RATED\n정식\nLearn again\nNext review: Tomorrow\n커피\nMarked familiar\nNext review: Oct 24\n\nYour choices, not a test score.\n\nYou wanted another look at\n\n정식\n\nReview is included with Turtle Pass.\n\nFamiliar signs return at spaced intervals to help you remember. Schedules are shown for reference. Review requires Turtle Pass.\n\nYour next free session is tomorrow.\n\nYou can browse the other packs from Home.\n\nUndo last choice\nBack to home",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "result-home",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "undo",
+      "label": "Undo last choice",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "result-home",
+      "label": "Back to home",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "",
+      "loaded": true
+    }
+  ]
+}

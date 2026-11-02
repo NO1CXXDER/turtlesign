@@ -1,0 +1,54 @@
+{
+  "screen": "recall",
+  "text": "A moment to remember\n1 / 2\nToday’s active study\n0:08\n\nStudy actively for 4 min 52 sec more to earn today’s leaf.\n\nWhat does this sign mean?\n\nThink first. Swipe up to check the meaning.\n\nAt the station\nFull photo\n기다려 주세요\nPlease wait\n\nA polite request to wait. Here the small sign asks people to wait at the queue barrier.\n\nNext sign\n\nOptional self-check · Your review schedule stays the same.",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "exit-recall",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "zoom",
+      "label": "Zoom photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "photo-view",
+      "label": "Full photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "audio",
+      "label": "Play pronunciation",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "audio-settings",
+      "label": "Set up Korean audio ",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "next-recall",
+      "label": "Next sign",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "Two lines in the middle and bottom of a small white queue notice.",
+      "loaded": true
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "screen": "study",
+  "text": "1 / 10\n0 reviewed\nToday’s active study\n0:00\n\n5:00 of active study to your daily leaf.\n\nShops\nFull photo\n← Learn again\nKnow it →\n품절\nSold out\n\nAn item is no longer available. This notice was photographed in 2020.\n\nLearn again\nKnow it\nReport content issue",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "close-session",
+      "label": "Close session",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "undo",
+      "label": "Undo last choice",
+      "disabled": true,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "Visit your turtle ",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "zoom",
+      "label": "Zoom photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "photo-view",
+      "label": "Full photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "audio",
+      "label": "Play pronunciation",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "learn",
+      "label": "Learn again",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "know",
+      "label": "Know it",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "issue",
+      "label": "Report content issue",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "A printed notice on a glass door beside vertical lettering.",
+      "loaded": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "screen": "issue",
+  "text": "Content issue\n\nCopy these details if you want to report a content issue. Nothing is sent automatically.\n\nWHAT NEEDS A SECOND LOOK?\n\nPhoto\nKorean text\nEnglish meaning\nAudio\nOther\n정식\nExpression: exp_009\nImage: photo-02.jpg\nApp: 0.10.0 · Content: 1.3\nCopy issue details",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "issue-back",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "select-issue",
+      "label": "Photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "select-issue",
+      "label": "Korean text",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "select-issue",
+      "label": "English meaning",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "select-issue",
+      "label": "Audio",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "select-issue",
+      "label": "Other",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "copy",
+      "label": "Copy issue details",
+      "disabled": true,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": []
+}

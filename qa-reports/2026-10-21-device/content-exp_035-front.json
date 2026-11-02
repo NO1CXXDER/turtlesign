@@ -1,0 +1,72 @@
+{
+  "screen": "study",
+  "text": "5 / 10\n4 reviewed\nToday’s active study\n0:07\n\n4:54 of active study to your daily leaf.\n\nAt the station\nFull photo\n← Learn again\nKnow it →\n승차권\nTravel ticket\n\nA ticket for a train or another vehicle. Here it labels the railway ticket counter and machines.\n\nLearn again\nKnow it\nReport content issue",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "close-session",
+      "label": "Close session",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "undo",
+      "label": "Undo last choice",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "Visit your turtle ",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "zoom",
+      "label": "Zoom photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "photo-view",
+      "label": "Full photo",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "audio",
+      "label": "Play pronunciation",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "learn",
+      "label": "Learn again",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "know",
+      "label": "Know it",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "issue",
+      "label": "Report content issue",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "White ticket lettering at the beginning of a railway counter sign.",
+      "loaded": true
+    }
+  ]
+}

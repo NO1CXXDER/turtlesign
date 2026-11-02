@@ -1,0 +1,28 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "checks": [
+      "Free locks, tabs, Settings and Back remain available without writes",
+      "Empty review shortcut removed; relevant review shortcut retained",
+      "0/1/2/3 leaves show only meaningful feeding controls; unified growth details, keyboard disclosure, fixed close and Back preserve records",
+      "Feeding 1→0, 2→1 and all→0 saves exactly once, shows Done, and restores focus to a real control/status",
+      "Save failure/retry keeps food atomic despite conditional controls",
+      "Free/Pass results keep one footer action; meaning, rating, Undo, recall and explicit Home return stay available"
+    ],
+    "passed": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "checks": [
+      "Free locks, tabs, Settings and Back remain available without writes",
+      "Empty review shortcut removed; relevant review shortcut retained",
+      "0/1/2/3 leaves show only meaningful feeding controls; unified growth details, keyboard disclosure, fixed close and Back preserve records",
+      "Feeding 1→0, 2→1 and all→0 saves exactly once, shows Done, and restores focus to a real control/status",
+      "Save failure/retry keeps food atomic despite conditional controls",
+      "Free/Pass results keep one footer action; meaning, rating, Undo, recall and explicit Home return stay available"
+    ],
+    "passed": true
+  }
+]

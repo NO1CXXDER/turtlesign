@@ -1,0 +1,54 @@
+[
+  {
+    "type": "request",
+    "text": "기다려 주세요",
+    "requestId": "eb6fc531-0dc5-489f-83f8-34c8353ea576"
+  },
+  {
+    "type": "started",
+    "requestId": "eb6fc531-0dc5-489f-83f8-34c8353ea576"
+  },
+  {
+    "type": "finished",
+    "requestId": "eb6fc531-0dc5-489f-83f8-34c8353ea576"
+  },
+  {
+    "type": "request",
+    "text": "기다려 주세요",
+    "requestId": "664d3548-af70-4d53-a2d8-17e492694fb1"
+  },
+  {
+    "type": "started",
+    "requestId": "664d3548-af70-4d53-a2d8-17e492694fb1"
+  },
+  {
+    "type": "canceled",
+    "requestId": "664d3548-af70-4d53-a2d8-17e492694fb1"
+  },
+  {
+    "type": "request",
+    "text": "기다려 주세요",
+    "requestId": "6c880cc3-25b8-446d-8d3d-ff9f6b214e68"
+  },
+  {
+    "type": "started",
+    "requestId": "6c880cc3-25b8-446d-8d3d-ff9f6b214e68"
+  },
+  {
+    "type": "canceled",
+    "requestId": "6c880cc3-25b8-446d-8d3d-ff9f6b214e68"
+  },
+  {
+    "type": "request",
+    "text": "기다려 주세요",
+    "requestId": "71f5e7cd-7513-474f-a4ea-f2d09d4f9bcb"
+  },
+  {
+    "type": "started",
+    "requestId": "71f5e7cd-7513-474f-a4ea-f2d09d4f9bcb"
+  },
+  {
+    "type": "canceled",
+    "requestId": "71f5e7cd-7513-474f-a4ea-f2d09d4f9bcb"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "screen": "daily-practice",
+  "text": "Your daily practice\n\nONE LEAF. A FEW SMALL STEPS.\n\nKeep your learning connected.\n\nStudy time adds up across packs and recall. More than 5 minutes of active learning earns today’s leaf.\n\nToday’s active study\n0:00\n\n5:01 of active study to your daily leaf.\n\nActive learning counts. Breaks and background time do not.\n\nSUGGESTED NEXT STEP\n\nEveryday essentials\n\n9 signs · 9 new. Read restroom, convenience-store, opening-hours and smoking-area signs.\n\nPreview this pack\nGo at your own pace.\nRead the sign before opening its meaning.\nUse Learn again when you want another look.\nTry optional recall, then choose another pack if you want.\n\nNo countdown to rush you. Breaks, browsing and background time do not count.\n\nBrowse all learning packs",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "practice-origin",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "practice-bundle",
+      "label": "Preview this pack",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "packs",
+      "label": "Browse all learning packs",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": []
+}

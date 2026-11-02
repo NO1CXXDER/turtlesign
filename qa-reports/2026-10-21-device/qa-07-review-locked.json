@@ -1,0 +1,48 @@
+{
+  "screen": "review",
+  "text": "Review\nTurtle Pass · 거북패스\nReview with Turtle Pass\n\nRevisit signs and practice the ones you want to learn again.\n\nExplore Turtle Pass\n\nFree: one daily session. Pass: more practice & growth.\n\nHome\nReview\nMy turtle",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "home",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "pass",
+      "label": "Explore Turtle Pass",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "home",
+      "label": "Home",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "review",
+      "label": "Review",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "My turtle",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "",
+      "loaded": true
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "screen": "recall",
+  "text": "A moment to remember\n1 / 2\nStudy timer paused\n0:01\n\nTake your time. Continue learning to resume the timer.\n\nWhat does this sign mean?\n\nThink first. Swipe up to check the meaning.\n\nFood & drink\n\nPhoto unavailable.\n\nRetry\nSkip unavailable photo\n\nOptional self-check · Your review schedule stays the same.",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "exit-recall",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "zoom",
+      "label": "Zoom photo",
+      "disabled": true,
+      "href": null
+    },
+    {
+      "action": "retry-photo",
+      "label": "Retry",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "next-recall",
+      "label": "Skip unavailable photo",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": []
+}

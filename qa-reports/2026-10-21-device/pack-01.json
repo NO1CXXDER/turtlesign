@@ -1,0 +1,29 @@
+{
+  "screen": "bundle",
+  "text": "Learning pack\n6 real signs\n\nLEARN FOR THE MOMENT\n\nAirport arrival\n\nRecognize airport, terminal, exit, transfer and bus boarding signs.\n\n공항\nSeen\n환승\nSeen\n출구\nSeen\n공항버스\nSeen\n터미널\nSeen\n타는 곳\nSeen\n\n6 / 6 seen · Self-rated, not a test score.\n\nPractice 6 signs\n\nYour choices are saved. You can stop and continue later.",
+  "buttons": [
+    {
+      "action": "packs",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "start-bundle",
+      "label": "Practice 6 signs",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "Airport arrival sign example",
+      "loaded": true
+    }
+  ]
+}

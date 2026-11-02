@@ -1,0 +1,30 @@
+{
+  "screen": "bundle",
+  "text": "Learning pack\n9 real signs\n\nLEARN FOR THE MOMENT\n\nEveryday essentials\n\nRead restroom, convenience-store, opening-hours and smoking-area signs.\n\n화장실\nNew sign\n편의점\nNew sign\n금연구역\nNew sign\n약국\nNew sign\n24시\nNew sign\n우체국\nNew sign\n흡연구역\nNew sign\n품절\nNew sign\n약\nNew sign\n\n0 / 9 seen · Self-rated, not a test score.\n\nYour daily free session can be used for 9 signs you haven’t seen in this pack. Review is included with Turtle Pass.\nStudy 9 signs\n\nYour choices are saved. You can stop and continue later.",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "packs",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "start-bundle",
+      "label": "Study 9 signs",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "Everyday essentials sign example",
+      "loaded": true
+    }
+  ]
+}

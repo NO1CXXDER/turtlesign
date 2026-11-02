@@ -1,0 +1,648 @@
+[
+  {
+    "screen": "home-free",
+    "buttons": 9,
+    "disabled": 0,
+    "actions": [
+      {
+        "action": "settings",
+        "label": "Settings",
+        "disabled": false
+      },
+      {
+        "action": "packs",
+        "label": "Choose a learning pack",
+        "disabled": false
+      },
+      {
+        "action": "packs",
+        "label": "View all 12 learning packs",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Airport arrivalFind your way after landing.6 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Getting to your stayRead the signs on your way into the city.3 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Your first mealSpot a set meal and a coffee stop.2 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "home",
+        "label": "Home",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "Review",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "My turtle",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "screen": "home-pass-empty",
+    "buttons": 11,
+    "disabled": 0,
+    "actions": [
+      {
+        "action": "settings",
+        "label": "Settings",
+        "disabled": false
+      },
+      {
+        "action": "packs",
+        "label": "Choose your next pack",
+        "disabled": false
+      },
+      {
+        "action": "daily-practice",
+        "label": "Your daily practice",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "Your review spacePractice signs you want to revisit.",
+        "disabled": false
+      },
+      {
+        "action": "packs",
+        "label": "View all 12 learning packs",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Airport arrivalFind your way after landing.6 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Getting to your stayRead the signs on your way into the city.3 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Your first mealSpot a set meal and a coffee stop.2 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "home",
+        "label": "Home",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "Review",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "My turtle",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "screen": "home-review-due",
+    "buttons": 11,
+    "disabled": 0,
+    "actions": [
+      {
+        "action": "settings",
+        "label": "Settings",
+        "disabled": false
+      },
+      {
+        "action": "packs",
+        "label": "Choose your next pack",
+        "disabled": false
+      },
+      {
+        "action": "daily-practice",
+        "label": "Your daily practice",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "1 sign ready to reviewBring this sign back to mind.",
+        "disabled": false
+      },
+      {
+        "action": "packs",
+        "label": "View all 12 learning packs",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Airport arrivalFind your way after landing.6 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Getting to your stayRead the signs on your way into the city.3 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Your first mealSpot a set meal and a coffee stop.2 signs · 1 seen",
+        "disabled": false
+      },
+      {
+        "action": "home",
+        "label": "Home",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "Review",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "My turtle",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "screen": "home-food-0",
+    "buttons": 12,
+    "disabled": 0,
+    "actions": [
+      {
+        "action": "settings",
+        "label": "Settings",
+        "disabled": false
+      },
+      {
+        "action": "packs",
+        "label": "Choose your next pack",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "Visit your turtle",
+        "disabled": false
+      },
+      {
+        "action": "daily-practice",
+        "label": "Your daily practice",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "Your review spacePractice signs you want to revisit.",
+        "disabled": false
+      },
+      {
+        "action": "packs",
+        "label": "View all 12 learning packs",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Airport arrivalFind your way after landing.6 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Getting to your stayRead the signs on your way into the city.3 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Your first mealSpot a set meal and a coffee stop.2 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "home",
+        "label": "Home",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "Review",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "My turtle",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "screen": "turtle-food-0",
+    "buttons": 10,
+    "disabled": 2,
+    "actions": [
+      {
+        "action": "home",
+        "label": "Back",
+        "disabled": false
+      },
+      {
+        "action": "turtle-zoom",
+        "label": "Take a closer look",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "Visit your turtle",
+        "disabled": false
+      },
+      {
+        "action": "daily-practice",
+        "label": "Your daily practice",
+        "disabled": false
+      },
+      {
+        "action": "feed",
+        "label": "Feed one",
+        "disabled": true
+      },
+      {
+        "action": "feed-all",
+        "label": "Feed all",
+        "disabled": true
+      },
+      {
+        "action": "compare-growth",
+        "label": "Then & now",
+        "disabled": false
+      },
+      {
+        "action": "home",
+        "label": "Home",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "Review",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "My turtle",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "screen": "home-food-1",
+    "buttons": 13,
+    "disabled": 0,
+    "actions": [
+      {
+        "action": "settings",
+        "label": "Settings",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "Visit & feed your turtle",
+        "disabled": false
+      },
+      {
+        "action": "packs",
+        "label": "Choose your next pack",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "Visit your turtle",
+        "disabled": false
+      },
+      {
+        "action": "daily-practice",
+        "label": "Your daily practice",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "Your review spacePractice signs you want to revisit.",
+        "disabled": false
+      },
+      {
+        "action": "packs",
+        "label": "View all 12 learning packs",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Airport arrivalFind your way after landing.6 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Getting to your stayRead the signs on your way into the city.3 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Your first mealSpot a set meal and a coffee stop.2 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "home",
+        "label": "Home",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "Review",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "My turtle",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "screen": "turtle-food-1",
+    "buttons": 10,
+    "disabled": 0,
+    "actions": [
+      {
+        "action": "home",
+        "label": "Back",
+        "disabled": false
+      },
+      {
+        "action": "turtle-zoom",
+        "label": "Take a closer look",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "Visit your turtle",
+        "disabled": false
+      },
+      {
+        "action": "daily-practice",
+        "label": "Your daily practice",
+        "disabled": false
+      },
+      {
+        "action": "feed",
+        "label": "Feed one",
+        "disabled": false
+      },
+      {
+        "action": "feed-all",
+        "label": "Feed all",
+        "disabled": false
+      },
+      {
+        "action": "compare-growth",
+        "label": "Then & now",
+        "disabled": false
+      },
+      {
+        "action": "home",
+        "label": "Home",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "Review",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "My turtle",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "screen": "home-food-3",
+    "buttons": 13,
+    "disabled": 0,
+    "actions": [
+      {
+        "action": "settings",
+        "label": "Settings",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "Visit & feed your turtle",
+        "disabled": false
+      },
+      {
+        "action": "packs",
+        "label": "Choose your next pack",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "Visit your turtle",
+        "disabled": false
+      },
+      {
+        "action": "daily-practice",
+        "label": "Your daily practice",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "Your review spacePractice signs you want to revisit.",
+        "disabled": false
+      },
+      {
+        "action": "packs",
+        "label": "View all 12 learning packs",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Airport arrivalFind your way after landing.6 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Getting to your stayRead the signs on your way into the city.3 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "open-bundle",
+        "label": "Your first mealSpot a set meal and a coffee stop.2 signs · 0 seen",
+        "disabled": false
+      },
+      {
+        "action": "home",
+        "label": "Home",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "Review",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "My turtle",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "screen": "turtle-food-3",
+    "buttons": 10,
+    "disabled": 0,
+    "actions": [
+      {
+        "action": "home",
+        "label": "Back",
+        "disabled": false
+      },
+      {
+        "action": "turtle-zoom",
+        "label": "Take a closer look",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "Visit your turtle",
+        "disabled": false
+      },
+      {
+        "action": "daily-practice",
+        "label": "Your daily practice",
+        "disabled": false
+      },
+      {
+        "action": "feed",
+        "label": "Feed one",
+        "disabled": false
+      },
+      {
+        "action": "feed-all",
+        "label": "Feed all",
+        "disabled": false
+      },
+      {
+        "action": "compare-growth",
+        "label": "Then & now",
+        "disabled": false
+      },
+      {
+        "action": "home",
+        "label": "Home",
+        "disabled": false
+      },
+      {
+        "action": "review",
+        "label": "Review",
+        "disabled": false
+      },
+      {
+        "action": "turtle",
+        "label": "My turtle",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "screen": "growth-details",
+    "buttons": 1,
+    "disabled": 0,
+    "actions": [
+      {
+        "action": "cancel",
+        "label": "Close",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "screen": "result-free",
+    "buttons": 3,
+    "disabled": 0,
+    "actions": [
+      {
+        "action": "result-home",
+        "label": "Back",
+        "disabled": false
+      },
+      {
+        "action": "undo",
+        "label": "Undo last choice",
+        "disabled": false
+      },
+      {
+        "action": "result-home",
+        "label": "Back to home",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "screen": "result-pass",
+    "buttons": 6,
+    "disabled": 0,
+    "actions": [
+      {
+        "action": "result-home",
+        "label": "Back",
+        "disabled": false
+      },
+      {
+        "action": "daily-practice",
+        "label": "Your daily practice",
+        "disabled": false
+      },
+      {
+        "action": "begin-recall",
+        "label": "Recall 2 signs",
+        "disabled": false
+      },
+      {
+        "action": "undo",
+        "label": "Undo last choice",
+        "disabled": false
+      },
+      {
+        "action": "packs",
+        "label": "Choose your next pack",
+        "disabled": false
+      },
+      {
+        "action": "result-home",
+        "label": "Back to home",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "screen": "feed-reward",
+    "buttons": 2,
+    "disabled": 0,
+    "actions": [
+      {
+        "action": "cancel",
+        "label": "Keep exploring",
+        "disabled": false
+      },
+      {
+        "action": "reward-turtle",
+        "label": "Visit my turtle",
+        "disabled": false
+      }
+    ]
+  }
+]

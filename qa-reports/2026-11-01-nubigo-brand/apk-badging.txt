@@ -1,0 +1,6 @@
+package: name='com.turtlesign.app' versionCode='1' versionName='0.10.9' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'24'
+targetSdkVersion:'36'
+application-label:'nubigo'
+application: label='nubigo' icon='res/mipmap-anydpi-v33/ic_launcher.xml'
+launchable-activity: name='com.turtlesign.app.MainActivity'  label='nubigo' icon=''

@@ -1,0 +1,43 @@
+{
+  "screen": "review",
+  "text": "Review\nA little repetition\n\nMAKE IT FAMILIAR\n\nSome signs are\nworth a second look.\nDue now\n1 sign\n\nBring these signs back to mind.\n\nReview 1 sign\nLearn again\n1 sign\n\nPractice signs you marked “Learn again”.\n\nPractice 1 sign\n\nYour choices help decide when a sign appears again.\n\nHome\nReview\nMy turtle",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "due",
+      "label": "Review 1 sign",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "difficult",
+      "label": "Practice 1 sign",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "home",
+      "label": "Home",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "review",
+      "label": "Review",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "My turtle",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": []
+}

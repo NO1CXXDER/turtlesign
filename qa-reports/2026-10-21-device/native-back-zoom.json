@@ -1,0 +1,7 @@
+{
+  "max": "400%",
+  "min": "100%",
+  "before": "    topResumedActivity=ActivityRecord{222047383 u0 com.turtlesign.qa/com.turtlesign.app.MainActivity t558}",
+  "after": "      topResumedActivity=ActivityRecord{228060173 u0 com.sec.android.app.launcher/.activities.LauncherActivity t423}",
+  "reopened": "    topResumedActivity=ActivityRecord{222047383 u0 com.turtlesign.qa/com.turtlesign.app.MainActivity t558}"
+}

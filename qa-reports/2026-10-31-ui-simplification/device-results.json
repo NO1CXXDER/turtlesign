@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": [
+    "0.10.8 and original progress present on Home; no duplicate timer visit.",
+    "Current food count shows conditional actions; unified comparison expands, Close stays visible, native Back restores its trigger without writes.",
+    "Native Back through My turtle, Settings/credits and Review returns Home; original raw progress is unchanged."
+  ],
+  "version": "0.10.8",
+  "model": "SM-S901N",
+  "turtle": {
+    "food": 0,
+    "fed": 30
+  },
+  "storagePreserved": true,
+  "feedingPerformed": false
+}

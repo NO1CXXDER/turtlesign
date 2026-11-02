@@ -1,0 +1,11 @@
+{
+  "version": "0.10.7",
+  "turtle": {
+    "food": 0,
+    "fed": 30
+  },
+  "recordPreserved": true,
+  "neckExtension": 600,
+  "device": "Galaxy S22",
+  "feedingPerformed": false
+}

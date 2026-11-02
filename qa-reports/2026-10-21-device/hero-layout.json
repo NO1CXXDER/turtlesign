@@ -1,0 +1,24 @@
+{
+  "text": "START WITH YOUR SITUATION",
+  "textRect": {
+    "x": 48,
+    "y": 184,
+    "width": 201.88021850585938,
+    "height": 14,
+    "top": 184,
+    "right": 249.88021850585938,
+    "bottom": 198,
+    "left": 48
+  },
+  "mascot": {
+    "x": 230.18002319335938,
+    "y": 160.55227661132812,
+    "width": 113.63997650146484,
+    "height": 117.89546966552734,
+    "top": 160.55227661132812,
+    "right": 343.8199996948242,
+    "bottom": 278.44774627685547,
+    "left": 230.18002319335938
+  },
+  "font": "ui-rounded, \"Arial Rounded MT Bold\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif"
+}

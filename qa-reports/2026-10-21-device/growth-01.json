@@ -1,0 +1,73 @@
+{
+  "screen": "turtle",
+  "text": "My turtle\nTurtle Pass\n\nA LITTLE TURTLE. A TALL DREAM.\n\nYour turtle dreams of being as tall as a giraffe. Every long leaf helps it grow.\n\n30\n25\n20\n15\n10\n5\n1 cm grown · 0–30 cm view\nTake a closer look \nLevel 1\n1 / 30 leaves to Level 2\nToday’s active study\n0:00\n\n5:01 of active study to your daily leaf.\n\nYour daily practice\nActive learning counts. Breaks and background time do not.\nLong leaves\n2\nFeed one\nFeed all\n\nKeep your leaves. Feed whenever you like.\n\nThen & now \nOur little story\nOur first long leaf\n\nOne small leaf. One tiny stretch. Thanks for helping me reach a little higher.\n\nAt 5 leaves\n\nA new chapter is waiting.\n\nAt 10 leaves\n\nA new chapter is waiting.\n\nHome\nReview\nMy turtle",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "home",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "turtle-zoom",
+      "label": "Take a closer look ",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "Visit your turtle ",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "daily-practice",
+      "label": "Your daily practice",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "feed",
+      "label": "Feed one",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "feed-all",
+      "label": "Feed all",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "compare-growth",
+      "label": "Then & now ",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "home",
+      "label": "Home",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "review",
+      "label": "Review",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "My turtle",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": []
+}

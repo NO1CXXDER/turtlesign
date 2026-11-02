@@ -1,0 +1,30 @@
+{
+  "screen": "bundle",
+  "text": "Learning pack\n6 real signs\n\nLEARN FOR THE MOMENT\n\nChoose a cafe drink\n\nRecognize grapefruit ade, chamomile, smoothie and caffeine-related menu labels.\n\n자몽 에이드\nNew sign\n디카페인\nNew sign\n카페인\nNew sign\n캐모마일\nNew sign\n피치스무디\nNew sign\n시즌 메뉴\nNew sign\n\n0 / 6 seen · Self-rated, not a test score.\n\nYour daily free session can be used for 6 signs you haven’t seen in this pack. Review is included with Turtle Pass.\nStudy 6 signs\n\nYour choices are saved. You can stop and continue later.",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "packs",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "start-bundle",
+      "label": "Study 6 signs",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "Choose a cafe drink sign example",
+      "loaded": true
+    }
+  ]
+}

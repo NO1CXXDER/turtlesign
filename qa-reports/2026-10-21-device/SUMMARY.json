@@ -1,0 +1,24 @@
+{
+  "commit": "303dd78",
+  "branch": "codex/next-improvements",
+  "device": "Samsung Galaxy S22 SM-S901N",
+  "android": "16",
+  "webview": "155.0.8059.43",
+  "appVersion": "0.10.0",
+  "contentVersion": "1.3",
+  "screenshots": 292,
+  "screenTypes": 15,
+  "actionTypes": 56,
+  "actionExecutions": 281,
+  "externalLinksOpenedAndReturned": 50,
+  "primaryExpressions": 63,
+  "variantPhotos": 3,
+  "appSourceModified": false,
+  "qaPackageRemoved": true,
+  "originalSavedRecordExactMatch": true,
+  "findings": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 4
+  }
+}

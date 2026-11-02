@@ -1,0 +1,29 @@
+{
+  "screen": "bundle",
+  "text": "Learning pack\n3 real signs\n\nLEARN FOR THE MOMENT\n\nGetting to your stay\n\nRecognize station names and airport bus signs.\n\n역\nNew sign\n서울역\nNew sign\n공항버스\nSeen\n\n1 / 3 seen · Self-rated, not a test score.\n\nStudy 3 signs\n\nYour choices are saved. You can stop and continue later.",
+  "buttons": [
+    {
+      "action": "packs",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "start-bundle",
+      "label": "Study 3 signs",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "Getting to your stay sign example",
+      "loaded": true
+    }
+  ]
+}

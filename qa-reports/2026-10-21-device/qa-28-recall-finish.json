@@ -1,0 +1,48 @@
+{
+  "screen": "result",
+  "text": "Your session\n\nONE SMALL STEP FORWARD\n\nYour first meal, explored.\n\n2 signs explored · 1 marked Learn again\n\nSigns you explored\n2 SELF-RATED\n정식\nLearn again\nNext review: Tomorrow\n커피\nMarked familiar\nNext review: Oct 24\n\nYour choices, not a test score.\n\nYou wanted another look at\n\n정식\n\nFind these signs in Review.\n\nFamiliar signs return at spaced intervals to help you remember.\n\nToday’s active study\n0:02\n\n4:58 of active study to your daily leaf.\n\nYour daily practice\nActive learning counts. Breaks and background time do not.\nKeep exploring\n\nYour study time adds up across packs. More than 5 minutes of active study earns today’s leaf.\n\nOPTIONAL · TURTLE PASS\nA moment to remember.\n\n2 of 2 meanings checked. This is a self-check, not a test score.\n\nTry recall again\nChoose your next pack\nBack to home",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "result-home",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "daily-practice",
+      "label": "Your daily practice",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "begin-recall",
+      "label": "Try recall again",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "packs",
+      "label": "Choose your next pack",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "result-home",
+      "label": "Back to home",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "",
+      "loaded": true
+    }
+  ]
+}

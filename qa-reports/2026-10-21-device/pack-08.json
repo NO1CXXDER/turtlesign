@@ -1,0 +1,29 @@
+{
+  "screen": "bundle",
+  "text": "Learning pack\n9 real signs\n\nLEARN FOR THE MOMENT\n\nBuying a train ticket\n\nRead ticket sales, changes, returns, priority service and ticket machines.\n\n승차권\nNew sign\n사는 곳\nNew sign\n변경\nNew sign\n반환\nNew sign\n교통약자\nNew sign\n우선창구\nNew sign\n기다려 주세요\nNew sign\n유실물\nNew sign\n자동발매기\nNew sign\n\n0 / 9 seen · Self-rated, not a test score.\n\nStudy 9 signs\n\nYour choices are saved. You can stop and continue later.",
+  "buttons": [
+    {
+      "action": "packs",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "start-bundle",
+      "label": "Study 9 signs",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "Buying a train ticket sign example",
+      "loaded": true
+    }
+  ]
+}

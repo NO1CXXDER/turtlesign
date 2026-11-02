@@ -1,0 +1,14 @@
+[
+  {
+    "type": "request",
+    "text": "약국",
+    "requestId": "eba152c5-154e-4e19-96c7-3d6fe36353c5"
+  },
+  {
+    "type": "started",
+    "requestId": "eba152c5-154e-4e19-96c7-3d6fe36353c5"
+  },
+  {
+    "type": "finished"
+  }
+]

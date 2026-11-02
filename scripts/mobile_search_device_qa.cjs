@@ -16,7 +16,7 @@ const path=require('node:path');
  const report={checks:[]};
  try{
   const page=browser.contexts()[0].pages().find(p=>p.url().includes('localhost'));
-  assert.ok(page,'TurtleSign debug WebView');page.setDefaultTimeout(8000);await page.waitForFunction(()=>window.SignKorean);
+  assert.ok(page,'nubigo debug WebView');page.setDefaultTimeout(8000);await page.waitForFunction(()=>window.SignKorean);
   const original=await page.evaluate(()=>localStorage.getItem('sign-korean-design-v02'));
   assert.equal(await page.evaluate(()=>SignKorean.getScreen()),'home','Start on Home; no automatic state reset is performed');
   report.device={model:run(['shell','getprop','ro.product.model']).trim(),android:run(['shell','getprop','ro.build.version.release']).trim(),webview:browser.version(),app:await page.evaluate(()=>JSON.parse(document.getElementById('content-data').textContent).appVersion)};

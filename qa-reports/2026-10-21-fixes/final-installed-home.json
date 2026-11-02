@@ -1,0 +1,202 @@
+{
+  "screen": "home",
+  "text": "TurtleSign\nTurtle Pass preview\nMy turtle\n\nYOUR NEXT LITTLE DISCOVERY\n\nWhat would you like to read?\n\nChoose a situation to explore or practice.\n\nChoose your next pack\nToday’s active study\n0:00\n\nStudy actively for 5 min 1 sec more to earn today’s leaf.\n\nYour daily practice\nActive learning counts. Breaks and background time do not.\n1 sign ready to review\nBring this sign back to mind.\nLearning packs\nREAL SIGNS · REAL SITUATIONS\nView all\n\nPick a situation you want to feel ready for.\n\nAirport arrival\nFind your way after landing.\n6 signs · 6 seen\nGetting to your stay\nRead the signs on your way into the city.\n3 signs · 1 seen\nYour first meal\nSpot a set meal and a coffee stop.\n2 signs · 1 seen\nEveryday essentials\nFind a restroom, a shop or a pharmacy.\n9 signs · 0 seen\nRead a food menu\nChoose a quick meal and read ordering hours.\n6 signs · 6 seen\nA cafe break\nFind familiar words on a drink menu.\n5 signs · 0 seen\nA day out\nRead ticket and attraction signs.\n6 signs · 6 seen\nBuying a train ticket\nFind the counter, change a ticket and wait your turn.\n9 signs · 0 seen\nRead a station board\nRecognize train, departure time, seat and platform labels.\n7 signs · 0 seen\nA park visit\nRecognize a park name and familiar visitor signs.\n6 signs · 5 seen\nChoose a cafe drink\nRead seasonal drinks and caffeine labels.\n6 signs · 0 seen\nRead menu ingredients\nSpot shrimp, seafood, mushrooms and cheese.\n6 signs · 0 seen\n\n Progress is saved on this device.\n\nHome\nReview\nMy turtle",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "settings",
+      "label": "Settings",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "My turtle",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "packs",
+      "label": "Choose your next pack",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "Visit your turtle ",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "daily-practice",
+      "label": "Your daily practice",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "review",
+      "label": "1 sign ready to review\nBring this sign back to mind.",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "packs",
+      "label": "View all",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Airport arrival\nFind your way after landing.\n6 signs · 6 seen",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Getting to your stay\nRead the signs on your way into the city.\n3 signs · 1 seen",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Your first meal\nSpot a set meal and a coffee stop.\n2 signs · 1 seen",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Everyday essentials\nFind a restroom, a shop or a pharmacy.\n9 signs · 0 seen",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Read a food menu\nChoose a quick meal and read ordering hours.\n6 signs · 6 seen",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "A cafe break\nFind familiar words on a drink menu.\n5 signs · 0 seen",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "A day out\nRead ticket and attraction signs.\n6 signs · 6 seen",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Buying a train ticket\nFind the counter, change a ticket and wait your turn.\n9 signs · 0 seen",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Read a station board\nRecognize train, departure time, seat and platform labels.\n7 signs · 0 seen",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "A park visit\nRecognize a park name and familiar visitor signs.\n6 signs · 5 seen",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Choose a cafe drink\nRead seasonal drinks and caffeine labels.\n6 signs · 0 seen",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "open-bundle",
+      "label": "Read menu ingredients\nSpot shrimp, seafood, mushrooms and cheese.\n6 signs · 0 seen",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "home",
+      "label": "Home",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "review",
+      "label": "Review",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "turtle",
+      "label": "My turtle",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "Smiling turtle",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    },
+    {
+      "alt": "",
+      "loaded": true
+    }
+  ]
+}

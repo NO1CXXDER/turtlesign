@@ -1,6 +1,6 @@
-# TurtleSign Android 실행
+# nubigo Android 실행
 
-기존 HTML을 Capacitor 8.5.3으로 연결한 안드로이드 프로젝트다. 앱 ID는 `com.turtlesign.app`, 표시 이름은 TurtleSign이다. Android Studio에서는 저장소 루트가 아닌 **android 폴더**를 Open한다.
+기존 HTML을 Capacitor 8.5.3으로 연결한 안드로이드 프로젝트다. 앱 ID는 `com.turtlesign.app`, 표시 이름은 nubigo다. 기존 설치의 기록을 유지하기 위해 앱 ID는 변경하지 않는다. Android Studio에서는 저장소 루트가 아닌 **android 폴더**를 Open한다.
 
 ## 준비
 
@@ -142,3 +142,10 @@ Manifest에 `windowSoftInputMode="adjustResize"`를 명시하고 기존 Capacito
 [실기기 보고서](qa-reports/2026-10-22-mobile-search/README.md)에 변경 전후 전체 화면과 결과를 기록했다. 재현 스크립트는 scripts/mobile_search_device_qa.cjs이며 TS_ADB(ADB 절대 경로), TS_ANDROID_SERIAL(허용된 연결 기기), TS_CDP_URL(그 앱의 디버그 WebView 포트)을 명시해야 한다. 이미 온보딩을 마친 Home에서 실행하며 기록을 시드/초기화/복원하지 않는다. 기본 캡처는 prototype/qa/mobile-device로 출력한다. 기기 입력을 수행하므로 명시적으로 선택한 시험 기기에서만 실행한다.
 
 이 결과를 다른 제조사·Android 버전·키보드·TalkBack 전체 검증으로 확대하지 않는다. 일반 저장·학습·성장 회귀는 별도 Chrome 검사와 Android 빌드로 확인한다.
+
+
+## nubigo 로고 적용 (2026-11-01 · 0.10.9)
+
+앱/활동 이름은 nubigo, 아이콘은 승인 PNG에서 생성한 legacy/adaptive 자산을 사용한다. API 33 이상 단색 아이콘도 포함한다. 시작 화면은 AndroidX SplashScreen과 새 앱 아이콘을 연결하고 이전 기본 splash PNG 대신 공용 로고를 사용한다. 자산 재생성은 Pillow가 설치된 Python 3에서 `npm run brand:build`로 수행한다.
+
+Java 21 오프라인 debug 빌드를 통과하고 APK의 nubigo 라벨·0.10.9 버전·기존 앱 ID와 아이콘 리소스 참조를 확인했다. 이번 요청은 파일에만 적용하므로 실제 기기에 설치하지 않았고, 시작 화면의 실제 OS 표시도 검증하지 않았다. [브랜드 검증 보고서](qa-reports/2026-11-01-nubigo-brand/README.md)를 참고한다.

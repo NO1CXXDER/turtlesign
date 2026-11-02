@@ -1,0 +1,54 @@
+{
+  "screen": "bundle",
+  "text": "Learning pack\n6 real signs\n\nLEARN FOR THE MOMENT\n\nAirport arrival\n\nRecognize airport, terminal, exit, transfer and bus boarding signs.\n\n공항\nNew sign\n환승\nNew sign\n출구\nNew sign\n공항버스\nNew sign\n터미널\nNew sign\n타는 곳\nNew sign\n\n0 / 6 seen · Self-rated, not a test score.\n\nYour saved session\n1 remaining · Continue your saved session\nStudy 6 signs\n\nYour choices are saved. You can stop and continue later.",
+  "overlay": "You have a session in progress.\n\nContinue it, or start a new session. Your saved choices will stay.\n\nContinue session\nStart new session\nCancel",
+  "buttons": [
+    {
+      "action": "packs",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "resume",
+      "label": "Your saved session\n1 remaining · Continue your saved session",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "start-bundle",
+      "label": "Study 6 signs",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "modal-resume",
+      "label": "Continue session",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "modal-new",
+      "label": "Start new session",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "cancel",
+      "label": "Cancel",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "Airport arrival sign example",
+      "loaded": true
+    }
+  ]
+}

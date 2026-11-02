@@ -1,0 +1,30 @@
+{
+  "screen": "bundle",
+  "text": "Learning pack\n6 real signs\n\nLEARN FOR THE MOMENT\n\nRead a food menu\n\nRecognize gimbap, pasta, pizza, salad and kitchen ordering hours.\n\n김밥\nNew sign\n파스타\nNew sign\n정식\nNew sign\n피자\nNew sign\n샐러드\nNew sign\n주문시간\nNew sign\n\n0 / 6 seen · Self-rated, not a test score.\n\nYour daily free session can be used for 6 signs you haven’t seen in this pack. Review is included with Turtle Pass.\nStudy 6 signs\n\nYour choices are saved. You can stop and continue later.",
+  "overlay": "",
+  "buttons": [
+    {
+      "action": "packs",
+      "label": "Back",
+      "disabled": false,
+      "href": null
+    },
+    {
+      "action": "start-bundle",
+      "label": "Study 6 signs",
+      "disabled": false,
+      "href": null
+    }
+  ],
+  "layout": {
+    "w": 360,
+    "h": 780,
+    "scrollWidth": 360
+  },
+  "images": [
+    {
+      "alt": "Read a food menu sign example",
+      "loaded": true
+    }
+  ]
+}
