@@ -1,0 +1,762 @@
+[
+  {
+    "locale": "en",
+    "width": 320,
+    "screens": [
+      {
+        "name": "home",
+        "overflow": []
+      },
+      {
+        "name": "welcome",
+        "overflow": []
+      },
+      {
+        "name": "practice",
+        "overflow": []
+      },
+      {
+        "name": "review",
+        "overflow": []
+      },
+      {
+        "name": "turtle",
+        "overflow": []
+      },
+      {
+        "name": "growth-details",
+        "overflow": []
+      },
+      {
+        "name": "packs",
+        "overflow": []
+      },
+      {
+        "name": "bundle",
+        "overflow": []
+      },
+      {
+        "name": "pass",
+        "overflow": []
+      },
+      {
+        "name": "settings",
+        "overflow": []
+      },
+      {
+        "name": "reset",
+        "overflow": []
+      },
+      {
+        "name": "credits",
+        "overflow": []
+      },
+      {
+        "name": "daily-practice",
+        "overflow": []
+      },
+      {
+        "name": "study",
+        "overflow": []
+      },
+      {
+        "name": "meaning",
+        "overflow": []
+      },
+      {
+        "name": "issue",
+        "overflow": []
+      },
+      {
+        "name": "result",
+        "overflow": []
+      }
+    ],
+    "missing": [],
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "width": 390,
+    "screens": [
+      {
+        "name": "home",
+        "overflow": []
+      },
+      {
+        "name": "welcome",
+        "overflow": []
+      },
+      {
+        "name": "practice",
+        "overflow": []
+      },
+      {
+        "name": "review",
+        "overflow": []
+      },
+      {
+        "name": "turtle",
+        "overflow": []
+      },
+      {
+        "name": "growth-details",
+        "overflow": []
+      },
+      {
+        "name": "packs",
+        "overflow": []
+      },
+      {
+        "name": "bundle",
+        "overflow": []
+      },
+      {
+        "name": "pass",
+        "overflow": []
+      },
+      {
+        "name": "settings",
+        "overflow": []
+      },
+      {
+        "name": "reset",
+        "overflow": []
+      },
+      {
+        "name": "credits",
+        "overflow": []
+      },
+      {
+        "name": "daily-practice",
+        "overflow": []
+      },
+      {
+        "name": "study",
+        "overflow": []
+      },
+      {
+        "name": "meaning",
+        "overflow": []
+      },
+      {
+        "name": "issue",
+        "overflow": []
+      },
+      {
+        "name": "result",
+        "overflow": []
+      }
+    ],
+    "missing": [],
+    "errors": []
+  },
+  {
+    "locale": "ja",
+    "width": 320,
+    "screens": [
+      {
+        "name": "home",
+        "overflow": []
+      },
+      {
+        "name": "welcome",
+        "overflow": []
+      },
+      {
+        "name": "practice",
+        "overflow": []
+      },
+      {
+        "name": "review",
+        "overflow": []
+      },
+      {
+        "name": "turtle",
+        "overflow": []
+      },
+      {
+        "name": "growth-details",
+        "overflow": []
+      },
+      {
+        "name": "packs",
+        "overflow": []
+      },
+      {
+        "name": "bundle",
+        "overflow": []
+      },
+      {
+        "name": "pass",
+        "overflow": []
+      },
+      {
+        "name": "settings",
+        "overflow": []
+      },
+      {
+        "name": "reset",
+        "overflow": []
+      },
+      {
+        "name": "credits",
+        "overflow": []
+      },
+      {
+        "name": "daily-practice",
+        "overflow": []
+      },
+      {
+        "name": "study",
+        "overflow": []
+      },
+      {
+        "name": "meaning",
+        "overflow": []
+      },
+      {
+        "name": "issue",
+        "overflow": []
+      },
+      {
+        "name": "result",
+        "overflow": []
+      }
+    ],
+    "missing": [],
+    "errors": []
+  },
+  {
+    "locale": "ja",
+    "width": 390,
+    "screens": [
+      {
+        "name": "home",
+        "overflow": []
+      },
+      {
+        "name": "welcome",
+        "overflow": []
+      },
+      {
+        "name": "practice",
+        "overflow": []
+      },
+      {
+        "name": "review",
+        "overflow": []
+      },
+      {
+        "name": "turtle",
+        "overflow": []
+      },
+      {
+        "name": "growth-details",
+        "overflow": []
+      },
+      {
+        "name": "packs",
+        "overflow": []
+      },
+      {
+        "name": "bundle",
+        "overflow": []
+      },
+      {
+        "name": "pass",
+        "overflow": []
+      },
+      {
+        "name": "settings",
+        "overflow": []
+      },
+      {
+        "name": "reset",
+        "overflow": []
+      },
+      {
+        "name": "credits",
+        "overflow": []
+      },
+      {
+        "name": "daily-practice",
+        "overflow": []
+      },
+      {
+        "name": "study",
+        "overflow": []
+      },
+      {
+        "name": "meaning",
+        "overflow": []
+      },
+      {
+        "name": "issue",
+        "overflow": []
+      },
+      {
+        "name": "result",
+        "overflow": []
+      }
+    ],
+    "missing": [],
+    "errors": []
+  },
+  {
+    "locale": "zh-CN",
+    "width": 320,
+    "screens": [
+      {
+        "name": "home",
+        "overflow": []
+      },
+      {
+        "name": "welcome",
+        "overflow": []
+      },
+      {
+        "name": "practice",
+        "overflow": []
+      },
+      {
+        "name": "review",
+        "overflow": []
+      },
+      {
+        "name": "turtle",
+        "overflow": []
+      },
+      {
+        "name": "growth-details",
+        "overflow": []
+      },
+      {
+        "name": "packs",
+        "overflow": []
+      },
+      {
+        "name": "bundle",
+        "overflow": []
+      },
+      {
+        "name": "pass",
+        "overflow": []
+      },
+      {
+        "name": "settings",
+        "overflow": []
+      },
+      {
+        "name": "reset",
+        "overflow": []
+      },
+      {
+        "name": "credits",
+        "overflow": []
+      },
+      {
+        "name": "daily-practice",
+        "overflow": []
+      },
+      {
+        "name": "study",
+        "overflow": []
+      },
+      {
+        "name": "meaning",
+        "overflow": []
+      },
+      {
+        "name": "issue",
+        "overflow": []
+      },
+      {
+        "name": "result",
+        "overflow": []
+      }
+    ],
+    "missing": [],
+    "errors": []
+  },
+  {
+    "locale": "zh-CN",
+    "width": 390,
+    "screens": [
+      {
+        "name": "home",
+        "overflow": []
+      },
+      {
+        "name": "welcome",
+        "overflow": []
+      },
+      {
+        "name": "practice",
+        "overflow": []
+      },
+      {
+        "name": "review",
+        "overflow": []
+      },
+      {
+        "name": "turtle",
+        "overflow": []
+      },
+      {
+        "name": "growth-details",
+        "overflow": []
+      },
+      {
+        "name": "packs",
+        "overflow": []
+      },
+      {
+        "name": "bundle",
+        "overflow": []
+      },
+      {
+        "name": "pass",
+        "overflow": []
+      },
+      {
+        "name": "settings",
+        "overflow": []
+      },
+      {
+        "name": "reset",
+        "overflow": []
+      },
+      {
+        "name": "credits",
+        "overflow": []
+      },
+      {
+        "name": "daily-practice",
+        "overflow": []
+      },
+      {
+        "name": "study",
+        "overflow": []
+      },
+      {
+        "name": "meaning",
+        "overflow": []
+      },
+      {
+        "name": "issue",
+        "overflow": []
+      },
+      {
+        "name": "result",
+        "overflow": []
+      }
+    ],
+    "missing": [],
+    "errors": []
+  },
+  {
+    "locale": "zh-TW",
+    "width": 320,
+    "screens": [
+      {
+        "name": "home",
+        "overflow": []
+      },
+      {
+        "name": "welcome",
+        "overflow": []
+      },
+      {
+        "name": "practice",
+        "overflow": []
+      },
+      {
+        "name": "review",
+        "overflow": []
+      },
+      {
+        "name": "turtle",
+        "overflow": []
+      },
+      {
+        "name": "growth-details",
+        "overflow": []
+      },
+      {
+        "name": "packs",
+        "overflow": []
+      },
+      {
+        "name": "bundle",
+        "overflow": []
+      },
+      {
+        "name": "pass",
+        "overflow": []
+      },
+      {
+        "name": "settings",
+        "overflow": []
+      },
+      {
+        "name": "reset",
+        "overflow": []
+      },
+      {
+        "name": "credits",
+        "overflow": []
+      },
+      {
+        "name": "daily-practice",
+        "overflow": []
+      },
+      {
+        "name": "study",
+        "overflow": []
+      },
+      {
+        "name": "meaning",
+        "overflow": []
+      },
+      {
+        "name": "issue",
+        "overflow": []
+      },
+      {
+        "name": "result",
+        "overflow": []
+      }
+    ],
+    "missing": [],
+    "errors": []
+  },
+  {
+    "locale": "zh-TW",
+    "width": 390,
+    "screens": [
+      {
+        "name": "home",
+        "overflow": []
+      },
+      {
+        "name": "welcome",
+        "overflow": []
+      },
+      {
+        "name": "practice",
+        "overflow": []
+      },
+      {
+        "name": "review",
+        "overflow": []
+      },
+      {
+        "name": "turtle",
+        "overflow": []
+      },
+      {
+        "name": "growth-details",
+        "overflow": []
+      },
+      {
+        "name": "packs",
+        "overflow": []
+      },
+      {
+        "name": "bundle",
+        "overflow": []
+      },
+      {
+        "name": "pass",
+        "overflow": []
+      },
+      {
+        "name": "settings",
+        "overflow": []
+      },
+      {
+        "name": "reset",
+        "overflow": []
+      },
+      {
+        "name": "credits",
+        "overflow": []
+      },
+      {
+        "name": "daily-practice",
+        "overflow": []
+      },
+      {
+        "name": "study",
+        "overflow": []
+      },
+      {
+        "name": "meaning",
+        "overflow": []
+      },
+      {
+        "name": "issue",
+        "overflow": []
+      },
+      {
+        "name": "result",
+        "overflow": []
+      }
+    ],
+    "missing": [],
+    "errors": []
+  },
+  {
+    "locale": "zh-HK",
+    "width": 320,
+    "screens": [
+      {
+        "name": "home",
+        "overflow": []
+      },
+      {
+        "name": "welcome",
+        "overflow": []
+      },
+      {
+        "name": "practice",
+        "overflow": []
+      },
+      {
+        "name": "review",
+        "overflow": []
+      },
+      {
+        "name": "turtle",
+        "overflow": []
+      },
+      {
+        "name": "growth-details",
+        "overflow": []
+      },
+      {
+        "name": "packs",
+        "overflow": []
+      },
+      {
+        "name": "bundle",
+        "overflow": []
+      },
+      {
+        "name": "pass",
+        "overflow": []
+      },
+      {
+        "name": "settings",
+        "overflow": []
+      },
+      {
+        "name": "reset",
+        "overflow": []
+      },
+      {
+        "name": "credits",
+        "overflow": []
+      },
+      {
+        "name": "daily-practice",
+        "overflow": []
+      },
+      {
+        "name": "study",
+        "overflow": []
+      },
+      {
+        "name": "meaning",
+        "overflow": []
+      },
+      {
+        "name": "issue",
+        "overflow": []
+      },
+      {
+        "name": "result",
+        "overflow": []
+      }
+    ],
+    "missing": [],
+    "errors": []
+  },
+  {
+    "locale": "zh-HK",
+    "width": 390,
+    "screens": [
+      {
+        "name": "home",
+        "overflow": []
+      },
+      {
+        "name": "welcome",
+        "overflow": []
+      },
+      {
+        "name": "practice",
+        "overflow": []
+      },
+      {
+        "name": "review",
+        "overflow": []
+      },
+      {
+        "name": "turtle",
+        "overflow": []
+      },
+      {
+        "name": "growth-details",
+        "overflow": []
+      },
+      {
+        "name": "packs",
+        "overflow": []
+      },
+      {
+        "name": "bundle",
+        "overflow": []
+      },
+      {
+        "name": "pass",
+        "overflow": []
+      },
+      {
+        "name": "settings",
+        "overflow": []
+      },
+      {
+        "name": "reset",
+        "overflow": []
+      },
+      {
+        "name": "credits",
+        "overflow": []
+      },
+      {
+        "name": "daily-practice",
+        "overflow": []
+      },
+      {
+        "name": "study",
+        "overflow": []
+      },
+      {
+        "name": "meaning",
+        "overflow": []
+      },
+      {
+        "name": "issue",
+        "overflow": []
+      },
+      {
+        "name": "result",
+        "overflow": []
+      }
+    ],
+    "missing": [],
+    "errors": []
+  }
+]

@@ -149,3 +149,19 @@ Manifest에 `windowSoftInputMode="adjustResize"`를 명시하고 기존 Capacito
 앱/활동 이름은 nubigo, 아이콘은 승인 PNG에서 생성한 legacy/adaptive 자산을 사용한다. API 33 이상 단색 아이콘도 포함한다. 시작 화면은 AndroidX SplashScreen과 새 앱 아이콘을 연결하고 이전 기본 splash PNG 대신 공용 로고를 사용한다. 자산 재생성은 Pillow가 설치된 Python 3에서 `npm run brand:build`로 수행한다.
 
 Java 21 오프라인 debug 빌드를 통과하고 APK의 nubigo 라벨·0.10.9 버전·기존 앱 ID와 아이콘 리소스 참조를 확인했다. 이번 요청은 파일에만 적용하므로 실제 기기에 설치하지 않았고, 시작 화면의 실제 OS 표시도 검증하지 않았다. [브랜드 검증 보고서](qa-reports/2026-11-01-nubigo-brand/README.md)를 참고한다.
+
+## Typecast 한국어 발음
+
+공식 `@neosapience/typecast-js` SDK로 개발 PC에서 한국어 음성을 생성한 후 앱에 포함합니다. 앱/브라우저에서 Typecast API를 호출하거나 API 키를 보관하지 않습니다. 생성 도구의 attribution은 `source=api-page`, `generatedBy=codex`이며 manifest에도 `generated_by=codex`로 남습니다.
+
+1. 프로젝트의 git 제외 파일 `.env.typecast`에 `TYPECAST_API_KEY`를 로컬로 설정합니다. 키를 채팅이나 코드에 넣지 마세요. Node 22 이상이 필요합니다.
+2. `npm run audio:typecast -- voices "clear calm Korean adult voice for language learning"`로 후보를 확인합니다. 목소리 메타데이터만으로 한국어 억양을 검증할 수 없으므로 샘플을 청취해야 합니다.
+3. 선택한 `TYPECAST_VOICE_ID`도 `.env.typecast`에 설정하고 `npm run audio:typecast -- sample exp_001`로 약국 발음 샘플을 만듭니다. 샘플은 `output/typecast-samples`에만 저장되며 앱에는 포함되지 않습니다.
+4. 목소리를 확인한 뒤 `npm run audio:typecast -- generate`를 실행하면 전체 학습 표현의 음성을 생성합니다. API 사용량이 발생합니다. 동일한 표현/목소리/설정 및 정상 파일은 재사용하며 실패 시 이미 완료한 파일을 보존합니다.
+5. `npm run android:sync` 후 Android를 빌드합니다. `prototype/assets/typecast/manifest.json`과 MP3는 실제 생성 후 보관할 콘텐츠이며, 빌드가 텍스트 일치와 파일 해시를 확인합니다. 표현이 변경되면 재생성해야 합니다.
+
+Typecast 음성이 포함된 표현은 저장된 음성을 우선 재생합니다. 아직 음성을 생성하지 않은 표현은 기존 Android/브라우저 TTS를 유지합니다. Typecast 파일 재생 오류는 오류로 표시하며 다른 목소리로 몰래 대체하지 않습니다. 중지, 카드 이동, 화면 전환, 앱 백그라운드 진입 시 재생을 취소합니다.
+
+검사: `node --test scripts/typecast-audio.test.cjs`는 가짜 API 응답으로 요청/attribution/캐시/부분 실패를 검사합니다. 실제 API 성공이나 한국어 발음 품질을 확인하는 검사는 아닙니다.
+
+선택한 발음 목소리는 `scripts/typecast-voice.json`의 **은경**입니다. 생성 도구는 API 음성 목록에서 이름이 정확히 일치하는 항목을 찾습니다. 없거나 동명이인이 있으면 중단하며 임의의 다른 음성으로 대체하지 않습니다. `TYPECAST_VOICE_ID`를 직접 설정해도 상세 조회의 이름이 은경인지 검증합니다. API 키가 있어야 실제 음성 ID·모델 지원 여부를 확인할 수 있습니다.

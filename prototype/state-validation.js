@@ -11,7 +11,7 @@ function validateSavedState(d,knownIds,expressionImages){
  const check=(ok,label)=>{if(!ok)throw Error(`Invalid saved ${label}`);};
  const learning=(value,label)=>{check(record(value),label);check(rating(value.lastRating),`${label} rating`);check(integer(value.knownStreak),`${label} streak`);check(date(value.dueDate),`${label} due date`);check(timestamp(value.lastRatedAt),`${label} timestamp`);if(value.lastImageId!==undefined)check(typeof value.lastImageId==='string'&&/^photo-\d+\.jpg$/.test(value.lastImageId),`${label} image`);if(value.lastKnownAdvanceDate!==undefined&&value.lastKnownAdvanceDate!==null)check(date(value.lastKnownAdvanceDate),`${label} advance date`);};
  check(record(d)&&d.schema===1,'schema');
- check(typeof d.onboardingDone==='boolean','onboarding');
+ check(typeof d.onboardingDone==='boolean','onboarding');if(d.coachProgress!==undefined){check(record(d.coachProgress),'coach progress');for(const [k,max] of Object.entries({home:3,learn:3,reward:2,review:1}))check(integer(d.coachProgress[k])&&d.coachProgress[k]<=max,'coach step');check(typeof d.coachProgress.dismissed==='boolean','coach dismissed');}if(d.coachVersion!==undefined)check(Number.isSafeInteger(d.coachVersion)&&d.coachVersion>=0,'coach version');
  for(const key of ['pass','autoAudio'])if(d[key]!==undefined)check(typeof d[key]==='boolean',key);
  check(record(d.learning),'learning map');
  for(const [id,value] of Object.entries(d.learning)){check(expression(id),'learning ID');learning(value,'learning record');}
@@ -32,6 +32,14 @@ function validateSavedState(d,knownIds,expressionImages){
  for(const q of s.queue){check(record(q)&&expression(q.id)&&knownIds.has(q.id)&&!queued.has(q.id),'queued ID');queued.add(q.id);if(q.imageId!==undefined)check(text(q.imageId)&&expressionImages?.get(q.id)?.has(q.imageId),'queued image');check(['pending','rated','skipped'].includes(q.status),'queued status');if(q.status==='rated'||q.rating!==undefined)check(rating(q.rating),'queued rating');if(q.dueDate!==undefined)check(date(q.dueDate),'queued review date');if(q.skipReason!==undefined)check(text(q.skipReason),'skip reason');}
  check(integer(s.cursor)&&s.cursor<=s.queue.length,'session cursor');const pending=s.queue.findIndex(q=>q.status==='pending');
  check(pending<0?s.status==='completed'&&s.cursor===s.queue.length:s.status==='active'&&s.cursor===pending,'session position');
+ if(s.quizRequired!==undefined)check(typeof s.quizRequired==='boolean','quiz requirement');
+ if(s.quiz!==undefined){
+  const quiz=s.quiz;check(record(quiz)&&Array.isArray(quiz.questions)&&quiz.questions.length<=s.queue.length&&integer(quiz.index)&&typeof quiz.completed==='boolean','quiz');
+  const ids=new Set();for(const q of quiz.questions){check(record(q)&&queued.has(q.id)&&!ids.has(q.id)&&s.queue.some(v=>v.id===q.id&&v.status==='rated'),'quiz expression');ids.add(q.id);check(Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=3&&new Set(q.options).size===q.options.length&&q.options.includes(q.id)&&q.options.every(id=>knownIds.has(id)),'quiz options');check(q.answer===null||q.options.includes(q.answer),'quiz answer');}
+  check(quiz.questions.length?quiz.index<quiz.questions.length:quiz.index===0,'quiz index');
+  check(!quiz.completed||(quiz.questions.length>0&&quiz.questions.every(q=>q.answer!==null)),'quiz completion');
+  check(quiz.questions.every((q,i)=>i>=quiz.index||q.answer!==null),'quiz progress');
+ }
  if(s.undo===undefined||s.undo===null)return;
  const u=s.undo;check(record(u)&&expression(u.id)&&integer(u.index)&&u.index<s.queue.length&&text(u.eventId),'undo');
  const q=s.queue[u.index],e=events.get(u.eventId);

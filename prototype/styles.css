@@ -328,3 +328,64 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .calendar-feed>span:first-child{color:var(--brand-muted)}
 .unified-page .study-calendar+.turtle-pass-entry{border:0;border-top:1px solid var(--brand-line);border-radius:0;background:transparent;box-shadow:none;margin-top:14px;padding:12px 0 0;min-height:68px}
 .unified-page .study-calendar+.turtle-pass-entry .sign-buddy{width:44px;height:60px;object-fit:contain}
+
+/* Single home, thumb-reachable actions; no bottom tab bar. */
+.home-action-dock{flex:0 0 auto;max-height:55%;overflow-y:auto;padding:12px 24px max(16px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--brand-line)}
+.home-action-dock .home-focus{margin:0;padding:14px 16px;border-radius:18px}.home-action-dock .home-focus h3{font-size:18px;line-height:1.35}.home-action-dock .home-focus .btn{min-height:52px;margin-bottom:0}
+.home-action-dock .pack-entry{margin:8px 0 0;padding:8px 12px;min-height:48px;border:0;background:none}.home-action-dock .pack-entry .tile-icon{width:28px;height:28px;background:transparent}.home-action-dock .pack-entry strong{font-size:13px}
+.home-review-entry{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 12px;border:0;background:none;color:var(--brand-ink);font:inherit;text-align:left;margin:0 0 8px;cursor:pointer}.home-review-entry strong{flex:1;font-size:14px}.home-review-entry small{font-size:10px;color:var(--brand-muted)}.home-review-entry .icon{width:20px;height:20px;flex:none}
+.home-overview{min-height:0}.home-overview .turtle-home-card{margin:0}.unified-page .home-overview{padding-bottom:16px}
+.home-action-dock .study-ready{margin:0;padding:10px 12px;border:0;background:none;font-size:14px}
+.review-back .btn{min-height:48px;margin:0}
+@media(max-width:360px){.home-action-dock{padding-inline:16px}}
+@media(max-height:600px){.home-action-dock{max-height:60%;padding-top:6px;padding-bottom:8px}.home-action-dock .home-focus{padding:8px 12px}.home-review-entry{margin-bottom:2px}}
+
+/* Original SVG egg and staged hatch; the saved reward is independent of motion. */
+.calendar-turtle>.turtle-egg{width:44px;height:60px;flex:none}.egg-preview{height:220px;display:flex;justify-content:center;margin:16px 0}.egg-preview .turtle-egg{height:100%;width:auto}.turtle-egg .egg-crack{opacity:0}
+.hatch-scene{position:relative;height:260px;max-width:290px;margin:0 auto 16px;overflow:hidden;isolation:isolate}.hatch-egg{position:absolute;width:160px;height:190px;left:calc(50% - 80px);bottom:20px;z-index:2;overflow:visible}
+.hatch-baby{position:absolute;bottom:0;left:calc(50% - 65px);width:130px;height:190px;z-index:1;transform-origin:50% 100%;animation:hatch-baby-in 2600ms ease both}.hatch-baby .sign-buddy{width:100%;height:100%;object-fit:contain}
+.hatch-glow{position:absolute;inset:24px 14px;border-radius:50%;background:radial-gradient(ellipse,#e5f6bc 0%,#f2faed00 70%);animation:hatch-glow-in 2600ms ease both}
+.hatch-egg .egg-shell{transform-origin:80px 170px;animation:egg-wiggle 1250ms ease-in-out both}.hatch-egg .egg-crack{animation:egg-crack-in 2600ms linear both}.hatch-egg .egg-top{transform-origin:80px 105px;animation:egg-top-open 2600ms cubic-bezier(.2,.7,.2,1) both}.hatch-egg .egg-bottom{transform-origin:80px 174px;animation:egg-bottom-open 2600ms ease both}
+.hatch-spark{position:absolute;font-size:28px;color:#7aa52a;animation:hatch-spark-in 2600ms ease both}.spark-one{left:32px;top:58px}.spark-two{right:28px;top:96px;font-size:20px}.hatch-level{text-align:center;font-weight:800;color:var(--brand-text);margin:8px 0}.hatch-scene+h2{text-align:center}
+@keyframes egg-wiggle{0%,18%,42%,65%,100%{transform:rotate(0)}25%,52%,78%{transform:rotate(-7deg)}33%,59%,87%{transform:rotate(7deg)}}
+@keyframes egg-crack-in{0%,28%{opacity:0}36%,52%{opacity:1}60%,100%{opacity:0}}
+@keyframes egg-top-open{0%,46%{transform:translateY(0) rotate(0);opacity:1}75%,100%{transform:translate(-65px,-90px) rotate(-40deg);opacity:0}}
+@keyframes egg-bottom-open{0%,50%{transform:translateY(0);opacity:1}78%,100%{transform:translateY(38px) scale(.9);opacity:0}}
+@keyframes hatch-baby-in{0%,46%{opacity:0;transform:translateY(65px) scale(.45)}56%{opacity:1}80%{transform:translateY(-8px) scale(1.04)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes hatch-glow-in{0%,40%{opacity:0;transform:scale(.6)}75%,100%{opacity:1;transform:scale(1)}}
+@keyframes hatch-spark-in{0%,65%{opacity:0;transform:scale(.4)}80%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.hatch-scene *{animation:none!important}.hatch-egg{display:none}.hatch-baby{opacity:1;transform:none}.hatch-spark{display:none}.hatch-glow{opacity:1}}
+
+/* Review: a useful preview, no zero-count cards, one reachable primary action. */
+.review-summary h2{font-size:26px;line-height:1.25;margin:8px 0 12px}.review-summary>p{font-size:12px;color:var(--brand-muted);margin:0 0 16px}
+.review-options{display:flex;gap:8px;margin:0 0 20px}.review-options button{flex:1;min-height:44px;padding:9px;border:1px solid var(--brand-line);border-radius:14px;background:#fff;color:var(--brand-ink);font:inherit;font-size:12px;font-weight:750}.review-options button[aria-pressed="true"]{background:var(--brand-selected);border-color:var(--brand-text)}
+.review-preview{border:1px solid var(--brand-line);border-radius:18px;overflow:hidden}.review-preview-row{display:flex;align-items:center;gap:14px;padding:12px 14px;min-height:76px;background:#fff}.review-preview-row+.review-preview-row{border-top:1px solid var(--brand-line)}.review-preview-row img{width:48px;height:54px;object-fit:cover;border-radius:8px;flex:none}.review-preview-row strong{font-size:18px;overflow-wrap:anywhere;min-width:0}
+.review-actions{flex-shrink:0;padding-bottom:max(12px,env(safe-area-inset-bottom))}.review-actions .btn{margin:0;min-height:52px}.review-actions>.text-button{display:block;margin:4px auto 0;min-height:44px;padding:8px 24px;font-size:13px}
+
+
+#coach-root{position:fixed;inset:0;z-index:9000;pointer-events:none}#coach-root[hidden]{display:none}.coach-shade{position:absolute;background:rgba(15,27,16,.65);pointer-events:auto}.coach-ring{position:absolute;border:2px solid #c4f38d;border-radius:14px;box-shadow:0 0 0 3px #ffffff40;pointer-events:none}.coach-note{position:absolute;padding:14px 16px;background:#fff;border-radius:16px;color:#192e16;box-shadow:0 8px 30px #0003;pointer-events:auto;font-size:14px}.coach-note p{margin:0;line-height:1.5;font-weight:750}.coach-note>div{display:flex;justify-content:flex-end;gap:12px;margin-top:6px}.coach-note button{border:0;background:none;color:#386527;min-height:44px;font:inherit;font-size:12px;font-weight:750;padding:8px}.guide-setting{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 0;min-height:48px;border:0;background:none;color:var(--brand-ink);font:inherit;font-weight:750}.welcome-skip{display:block;min-height:44px;margin:auto}
+
+.coach-mask{position:absolute;inset:0;pointer-events:none}.coach-mask path{pointer-events:fill}.coach-note{box-sizing:border-box}
+
+.coach-progress{display:block;font-size:10px;color:var(--brand-muted);margin-bottom:6px}.coach-note>div{gap:4px;flex-wrap:wrap}.coach-note button{padding:8px 7px}
+
+@media(max-height:480px){.coach-note{padding:9px 12px;font-size:12px}.coach-note p{line-height:1.3}.coach-progress{margin-bottom:3px}.coach-note>div{margin-top:2px}.coach-note button{padding:4px 7px}}
+@media(max-height:480px){body.coach-calendar-compact .status-bar,body.coach-calendar-compact .home-page>.topbar,body.coach-calendar-compact .home-action-dock{display:none}body.coach-calendar-compact .home-page>.scroll{padding-top:12px}}
+
+.quiz-progress{font-size:13px;font-weight:800;color:var(--brand-muted);margin:0 0 12px}.quiz-photo{height:160px;overflow:hidden;border-radius:20px;background:var(--brand-soft)}.quiz-photo img{width:100%;height:100%;object-fit:cover}.quiz-question{font-size:28px;margin:16px 0 4px}.quiz-page .muted{margin:0 0 16px}.quiz-options{display:grid;gap:10px}.quiz-options .btn{justify-content:flex-start;text-align:left;min-height:52px}.quiz-options .btn:disabled{opacity:1}.quiz-options .quiz-correct{background:#e6f5dc;border-color:#4e7936}.quiz-options .quiz-wrong{background:#fff1e9;border-color:#b5754c}.quiz-feedback{margin-top:18px;font-size:14px;line-height:1.5}.quiz-feedback p{margin:6px 0}.quiz-score{font-size:24px;font-weight:800;color:var(--brand-ink)}@media(max-height:650px){.quiz-photo{height:100px}.quiz-question{margin-top:10px}.quiz-page .scroll{padding-top:8px}}
+
+/* Localized labels can wrap; keep controls usable at narrow phone widths. */
+:lang(ja) .btn,:lang(zh) .btn{white-space:normal;overflow-wrap:anywhere;line-height:1.5;height:auto;min-height:48px}
+:lang(ja) .topbar,:lang(zh) .topbar{gap:6px}
+:lang(ja) .topbar>strong,:lang(zh) .topbar>strong{min-width:0;overflow-wrap:anywhere}
+:lang(ja) .setting-row>div,:lang(zh) .setting-row>div{min-width:0}
+:lang(ja) .toggle,:lang(zh) .toggle{flex-shrink:0}
+:lang(ja) .coach-note,:lang(zh) .coach-note{overflow-wrap:anywhere}
+/* Keep the level and progress readable when translated feed labels need space. */
+.calendar-turtle>span{min-width:max-content}
+.calendar-turtle strong,.calendar-turtle small{white-space:nowrap}
+@media(max-width:360px){
+ :lang(ja) .calendar-turtle-row,:lang(zh) .calendar-turtle-row{flex-wrap:wrap}
+ :lang(ja) .calendar-feed,:lang(zh) .calendar-feed{margin-left:auto}
+ :lang(ja) .calendar-feed .btn,:lang(zh) .calendar-feed .btn{white-space:nowrap}
+}
