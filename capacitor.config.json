@@ -1,5 +1,10 @@
 {
   "appId": "com.turtlesign.app",
   "appName": "nubigo",
-  "webDir": "www"
+  "webDir": "www",
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT"
+    }
+  }
 }

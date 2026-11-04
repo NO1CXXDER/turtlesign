@@ -2,6 +2,8 @@ const{chromium}=require('playwright'),path=require('path'),{pathToFileURL}=requi
 (async()=>{const b=await chromium.launch({channel:'chrome',headless:true});try{
 for(const viewport of [{width:320,height:568},{width:568,height:320},{width:390,height:844},{width:1357,height:1347}]){
  const p=await b.newPage({viewport,reducedMotion:'reduce'}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ // Existing users bypass first-run travel setup and still receive the home guide.
+ await p.addInitScript(()=>{if(!localStorage.getItem('sign-korean-design-v02'))localStorage.setItem('sign-korean-design-v02',JSON.stringify({schema:1,onboardingDone:true,learning:{},events:[],session:null}));});
  await p.goto(pathToFileURL(path.resolve('design.html')).href);await p.locator('.coach-note').waitFor();
  for(let step=0;step<3;step++){
   await p.waitForTimeout(150);

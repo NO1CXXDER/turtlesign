@@ -20,6 +20,7 @@
 Python 3 환경에서 다음을 실행합니다. 이미지와 캐릭터는 HTML에 포함되므로 결과물은 단일 파일로 실행됩니다.
 
 ```sh
+python3 -m pip install Pillow
 python3 prototype/build.py
 ```
 
@@ -270,3 +271,9 @@ Home에는 Suggested packs 제목과 View all 12만 표시합니다. 아래 추�
 ### 현재 UI 작업: Turtle 통합
 
 `codex/turtle-unified`에서는 Turtle·Review 두 탭을 사용합니다. Turtle에서 학습 시작/이어하기, 거북이 급여, 학습 묶음 탐색을 수행합니다. 거북패스 보상은 하루 첫 세션의 모든 카드 평가 완료 시 먹이 1개이며 시간 기준 지급은 종료했습니다. 기존 학습·먹이·성장 기록은 유지합니다. 3탭 복원 지점은 `7ebfec8`입니다. 상세 규칙은 PRD_SRS.md 46절, 검증은 `prototype/unified-turtle-qa.cjs`를 참고하세요.
+
+## 여행 준비·상황형 미션
+
+여행 방문일과 관심사에 따른 추천, 공항·철도 상황형 5문항, 거북이 이동, 완료 기록과 일일 보상을 지원합니다. 개발·검증 범위는 [1단계](docs/TRAVEL_STAGE_1.md)부터 [5단계 QA 보고서](docs/TRAVEL_STAGE_5.md)까지 기록했습니다. 현재 일반 학습은 14개 묶음·75개 표현이며, 상황형 미션은 1개입니다. 실제 구매 연동은 아직 없으며 패스는 체험 상태입니다.
+
+일반 HTML 빌드에도 사진 크기 확인을 위해 Pillow가 필요합니다. 여행 정책은 `prototype/travel.js`, 미션 상태/저장은 `prototype/missions.js`, 콘텐츠는 `prototype/content/missions.json`에서 관리합니다.

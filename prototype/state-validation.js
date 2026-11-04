@@ -11,6 +11,14 @@ function validateSavedState(d,knownIds,expressionImages){
  const check=(ok,label)=>{if(!ok)throw Error(`Invalid saved ${label}`);};
  const learning=(value,label)=>{check(record(value),label);check(rating(value.lastRating),`${label} rating`);check(integer(value.knownStreak),`${label} streak`);check(date(value.dueDate),`${label} due date`);check(timestamp(value.lastRatedAt),`${label} timestamp`);if(value.lastImageId!==undefined)check(typeof value.lastImageId==='string'&&/^photo-\d+\.jpg$/.test(value.lastImageId),`${label} image`);if(value.lastKnownAdvanceDate!==undefined&&value.lastKnownAdvanceDate!==null)check(date(value.lastKnownAdvanceDate),`${label} advance date`);};
  check(record(d)&&d.schema===1,'schema');
+ if(d.travel!==undefined&&d.travel!==null){const t=d.travel;
+  check(record(t)&&t.version===1&&['planned','undecided','in-korea'].includes(t.status),'travel profile');
+  check(t.status==='planned'?date(t.arrivalDate):t.arrivalDate===null,'travel arrival date');
+  check(Array.isArray(t.interests)&&new Set(t.interests).size===t.interests.length&&t.interests.every(x=>['transport','food','shopping','stay','help'].includes(x)),'travel interests');
+  check(timestamp(t.updatedAt),'travel timestamp');
+ }
+ if(d.studyQuota!==undefined){const q=d.studyQuota;check(record(q)&&q.version===1&&q.timezone==='Asia/Seoul'&&record(q.used),'study quota');for(const [day,id] of Object.entries(q.used))check(date(day)&&text(id),'study quota entry');}
+ if(d.missionSession!=null||d.missionResults!==undefined||d.leafLedger!==undefined)NubigoMissions.validate(d,knownIds,expressionImages);
  check(typeof d.onboardingDone==='boolean','onboarding');if(d.coachProgress!==undefined){check(record(d.coachProgress),'coach progress');for(const [k,max] of Object.entries({home:3,learn:3,reward:2,review:1}))check(integer(d.coachProgress[k])&&d.coachProgress[k]<=max,'coach step');check(typeof d.coachProgress.dismissed==='boolean','coach dismissed');}if(d.coachVersion!==undefined)check(Number.isSafeInteger(d.coachVersion)&&d.coachVersion>=0,'coach version');
  for(const key of ['pass','autoAudio'])if(d[key]!==undefined)check(typeof d[key]==='boolean',key);
  check(record(d.learning),'learning map');

@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "locales": [
+    "en",
+    "ja",
+    "zh-CN",
+    "zh-TW",
+    "zh-HK"
+  ],
+  "missions": [
+    {
+      "id": "airport-rail-prep",
+      "version": 1,
+      "status": "content-ready",
+      "published": true,
+      "access": "basic",
+      "essential": true,
+      "category": "transport",
+      "estimatedMinutes": 5,
+      "prerequisites": [],
+      "evidenceReviewedOn": "2026-11-03",
+      "review": {
+        "photoContent": "visually-reviewed",
+        "translations": "authored-and-layout-tested",
+        "nativeSpeakerReview": false,
+        "liveRouteVerified": false
+      },
+      "title": {
+        "en": "Get ready for airport rail travel",
+        "ja": "空港から鉄道に乗る準備",
+        "zh-CN": "准备从机场乘坐铁路",
+        "zh-TW": "準備從機場搭乘鐵路",
+        "zh-HK": "準備從機場乘搭鐵路"
+      },
+      "goal": {
+        "en": "Recognize your terminal, destination, ticket signs and platform wording.",
+        "ja": "ターミナル、行き先、切符売り場、ホームの言葉を見分けましょう。",
+        "zh-CN": "认出航站楼、目的地、购票标识和站台用语。",
+        "zh-TW": "認出航廈、目的地、購票標示和月台用語。",
+        "zh-HK": "認出客運大樓、目的地、購票標示和月台用語。"
+      },
+      "scopeNote": {
+        "en": "A sign-reading practice using photos from different stations. This is not a live route through Incheon Airport. Check current signs when travelling.",
+        "ja": "異なる駅の写真で表示を読む練習です。仁川空港の現在の移動経路ではありません。旅行中は現地の案内を確認してください。",
+        "zh-CN": "使用不同车站照片练习阅读标识，不是仁川机场的实时路线。出行时请查看现场标识。",
+        "zh-TW": "使用不同車站照片練習閱讀標示，不是仁川機場的即時路線。旅行時請查看現場標示。",
+        "zh-HK": "使用不同車站相片練習閱讀標示，並非仁川機場的即時路線。出行時請查看現場標示。"
+      },
+      "completion": {
+        "en": "You practised five signs for rail travel. You are ready for your next practice mission.",
+        "ja": "鉄道利用に役立つ5つの表示を練習しました。次のミッションへ進みましょう。",
+        "zh-CN": "你练习了五种铁路出行标识，可以继续下一个练习任务。",
+        "zh-TW": "你練習了五種鐵路交通標示，可以繼續下一個練習任務。",
+        "zh-HK": "你練習了五種鐵路交通標示，可以繼續下一個練習任務。"
+      },
+      "steps": [
+        {
+          "id": "terminal",
+          "expressionId": "exp_013",
+          "imageId": "photo-10.jpg",
+          "target": [
+            0.63,
+            0.1,
+            0.23,
+            0.2
+          ],
+          "photoContext": {
+            "en": "Incheon Airport Terminal 2 station sign, photographed in 2018.",
+            "ja": "2018年撮影の仁川空港第2ターミナル駅の表示。",
+            "zh-CN": "2018年拍摄的仁川机场2号航站楼站标识。",
+            "zh-TW": "2018年拍攝的仁川機場第2航廈站標示。",
+            "zh-HK": "2018年拍攝的仁川機場2號客運大樓站標示。"
+          },
+          "situation": {
+            "en": "You have arrived at an airport station. First, read the location name on the sign.",
+            "ja": "空港の駅に着きました。まず表示の場所の名前を読みましょう。",
+            "zh-CN": "你到了机场车站，先读标识上的地点名称。",
+            "zh-TW": "你到了機場車站，先讀標示上的地點名稱。",
+            "zh-HK": "你到了機場車站，先讀標示上的地點名稱。"
+          },
+          "question": {
+            "en": "What does “2터미널” identify here?",
+            "ja": "ここで「2터미널」は何を表していますか？",
+            "zh-CN": "这里的“2터미널”表示什么？",
+            "zh-TW": "這裡的「2터미널」表示什麼？",
+            "zh-HK": "這裡的「2터미널」表示甚麼？"
+          },
+          "hint": {
+            "en": "The number belongs to the word 터미널, not a platform number.",
+            "ja": "数字は터미널に付いています。ホームの番号ではありません。",
+            "zh-CN": "数字属于터미널这个词，不是站台编号。",
+            "zh-TW": "數字屬於터미널這個詞，不是月台編號。",
+            "zh-HK": "數字屬於터미널這個詞，不是月台編號。"
+          },
+          "explanation": {
+            "en": "터미널 means terminal. This station name refers to Terminal 2; it does not say platform 2 or exit 2.",
+            "ja": "터미널はターミナルです。この駅名は第2ターミナルを指し、2番ホームや2番出口ではありません。",
+            "zh-CN": "터미널指航站楼。这个站名指2号航站楼，不是2号站台或2号出口。",
+            "zh-TW": "터미널指航廈。這個站名指第2航廈，不是2號月台或2號出口。",
+            "zh-HK": "터미널指客運大樓。這個站名指2號客運大樓，不是2號月台或2號出口。"
+          },
+          "options": [
+            {
+              "id": "terminal-1",
+              "text": {
+                "en": "Terminal 2",
+                "ja": "第2ターミナル",
+                "zh-CN": "2号航站楼",
+                "zh-TW": "第2航廈",
+                "zh-HK": "2號客運大樓"
+              }
+            },
+            {
+              "id": "terminal-2",
+              "text": {
+                "en": "Platform 2",
+                "ja": "2番ホーム",
+                "zh-CN": "2号站台",
+                "zh-TW": "2號月台",
+                "zh-HK": "2號月台"
+              }
+            },
+            {
+              "id": "terminal-3",
+              "text": {
+                "en": "Exit 2",
+                "ja": "2番出口",
+                "zh-CN": "2号出口",
+                "zh-TW": "2號出口",
+                "zh-HK": "2號出口"
+              }
+            }
+          ],
+          "correctOptionId": "terminal-1",
+          "checkpoint": {
+            "from": 0,
+            "to": 1
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "destination",
+          "expressionId": "exp_014",
+          "imageId": "photo-10.jpg",
+          "target": [
+            0.48,
+            0.76,
+            0.14,
+            0.12
+          ],
+          "photoContext": {
+            "en": "Another part of the same airport station sign.",
+            "ja": "同じ空港駅の表示の別の部分。",
+            "zh-CN": "同一块机场车站标识的另一部分。",
+            "zh-TW": "同一塊機場車站標示的另一部分。",
+            "zh-HK": "同一塊機場車站標示的另一部分。"
+          },
+          "situation": {
+            "en": "For this practice trip, you want to reach Seoul Station. Look at the destination below the terminal name.",
+            "ja": "この練習ではソウル駅に向かいます。ターミナル名の下の行き先を見ましょう。",
+            "zh-CN": "本次练习的目的地是首尔站。请看航站楼名称下方的目的地。",
+            "zh-TW": "本次練習的目的地是首爾站。請看航廈名稱下方的目的地。",
+            "zh-HK": "本次練習的目的地是首爾站。請看客運大樓名稱下方的目的地。"
+          },
+          "question": {
+            "en": "Which destination is written as “서울역”?",
+            "ja": "「서울역」と書かれている行き先はどこですか？",
+            "zh-CN": "“서울역”是哪一个目的地？",
+            "zh-TW": "「서울역」是哪一個目的地？",
+            "zh-HK": "「서울역」是哪一個目的地？"
+          },
+          "hint": {
+            "en": "서울 is Seoul. 역 is the word often found at the end of station names.",
+            "ja": "서울はソウル。역は駅名の最後によく付く言葉です。",
+            "zh-CN": "서울是首尔，역常出现在车站名称末尾。",
+            "zh-TW": "서울是首爾，역常出現在車站名稱末尾。",
+            "zh-HK": "서울是首爾，역常出現在車站名稱末尾。"
+          },
+          "explanation": {
+            "en": "서울역 means Seoul Station. The pictured arrow groups destinations; it does not tell you a current train time or ticket type.",
+            "ja": "서울역はソウル駅です。写真の矢印は行き先をまとめていますが、現在の発車時刻や切符の種類は示していません。",
+            "zh-CN": "서울역指首尔站。照片中的箭头将目的地归在一起，并不说明当前发车时间或票种。",
+            "zh-TW": "서울역指首爾站。照片中的箭頭將目的地歸在一起，並不說明目前發車時間或票種。",
+            "zh-HK": "서울역指首爾站。相片中的箭頭將目的地歸在一起，並不說明目前開車時間或票種。"
+          },
+          "options": [
+            {
+              "id": "destination-1",
+              "text": {
+                "en": "The airport terminal",
+                "ja": "空港ターミナル",
+                "zh-CN": "机场航站楼",
+                "zh-TW": "機場航廈",
+                "zh-HK": "機場客運大樓"
+              }
+            },
+            {
+              "id": "destination-2",
+              "text": {
+                "en": "Seoul Station",
+                "ja": "ソウル駅",
+                "zh-CN": "首尔站",
+                "zh-TW": "首爾站",
+                "zh-HK": "首爾站"
+              }
+            },
+            {
+              "id": "destination-3",
+              "text": {
+                "en": "A bus stop",
+                "ja": "バス停",
+                "zh-CN": "巴士站",
+                "zh-TW": "巴士站",
+                "zh-HK": "巴士站"
+              }
+            }
+          ],
+          "correctOptionId": "destination-2",
+          "checkpoint": {
+            "from": 1,
+            "to": 2
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "ticket-sales",
+          "expressionId": "exp_036",
+          "imageId": "photo-21.jpg",
+          "target": [
+            0.328,
+            0.443,
+            0.041,
+            0.028
+          ],
+          "photoContext": {
+            "en": "Ticket area at Pyeongtaek Station, March 2024. A separate station example, not Incheon Airport.",
+            "ja": "2024年3月の平沢駅の切符売り場。仁川空港とは別の駅の例です。",
+            "zh-CN": "2024年3月平泽站售票区。是另一车站的示例，不是仁川机场。",
+            "zh-TW": "2024年3月平澤站售票區。是另一車站的範例，不是仁川機場。",
+            "zh-HK": "2024年3月平澤站售票區。是另一車站的例子，並非仁川機場。"
+          },
+          "situation": {
+            "en": "Next, practise finding where tickets are sold. This photo is from another Korean station.",
+            "ja": "次は切符を買う場所を探す練習です。別の韓国の駅の写真を使います。",
+            "zh-CN": "接下来练习找购票位置。这张照片来自韩国另一车站。",
+            "zh-TW": "接下來練習找購票位置。這張照片來自韓國另一車站。",
+            "zh-HK": "接下來練習找購票位置。這張相片來自韓國另一車站。"
+          },
+          "question": {
+            "en": "What can you do at “승차권 사는 곳”?",
+            "ja": "「승차권 사는 곳」では何ができますか？",
+            "zh-CN": "在“승차권 사는 곳”可以做什么？",
+            "zh-TW": "在「승차권 사는 곳」可以做什麼？",
+            "zh-HK": "在「승차권 사는 곳」可以做甚麼？"
+          },
+          "hint": {
+            "en": "승차권 is a travel ticket. 사는 곳 tells you where to buy something.",
+            "ja": "승차권は乗車券。사는 곳は買う場所です。",
+            "zh-CN": "승차권是车票，사는 곳指买东西的地方。",
+            "zh-TW": "승차권是車票，사는 곳指買東西的地方。",
+            "zh-HK": "승차권是車票，사는 곳指買東西的地方。"
+          },
+          "explanation": {
+            "en": "The sign identifies a place to buy tickets. Do not confuse 사는 곳 with 타는 곳, a place to board.",
+            "ja": "この表示は切符を買う場所を示します。乗る場所を意味する타는 곳と区別しましょう。",
+            "zh-CN": "这个标识表示买票的地方。不要与表示上车地点的타는 곳混淆。",
+            "zh-TW": "這個標示表示買票的地方。不要與表示上車地點的타는 곳混淆。",
+            "zh-HK": "這個標示表示買票的地方。不要與表示上車地點的타는 곳混淆。"
+          },
+          "options": [
+            {
+              "id": "ticket-sales-1",
+              "text": {
+                "en": "Board a train",
+                "ja": "列車に乗る",
+                "zh-CN": "上火车",
+                "zh-TW": "上火車",
+                "zh-HK": "上火車"
+              }
+            },
+            {
+              "id": "ticket-sales-2",
+              "text": {
+                "en": "Collect lost property",
+                "ja": "忘れ物を受け取る",
+                "zh-CN": "领取失物",
+                "zh-TW": "領取失物",
+                "zh-HK": "領取失物"
+              }
+            },
+            {
+              "id": "ticket-sales-3",
+              "text": {
+                "en": "Buy a ticket",
+                "ja": "切符を買う",
+                "zh-CN": "购买车票",
+                "zh-TW": "購買車票",
+                "zh-HK": "購買車票"
+              }
+            }
+          ],
+          "correctOptionId": "ticket-sales-3",
+          "checkpoint": {
+            "from": 2,
+            "to": 3
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "ticket-machine",
+          "expressionId": "exp_063",
+          "imageId": "photo-24.jpg",
+          "target": [
+            0.487,
+            0.403,
+            0.078,
+            0.054
+          ],
+          "photoContext": {
+            "en": "Ticket machines at Soraepogu Station. This is not an airport ticket machine.",
+            "ja": "蘇莱浦口駅の券売機。空港の券売機ではありません。",
+            "zh-CN": "苏莱浦口站售票机，不是机场售票机。",
+            "zh-TW": "蘇萊浦口站售票機，不是機場售票機。",
+            "zh-HK": "蘇萊浦口站售票機，並非機場售票機。"
+          },
+          "situation": {
+            "en": "You are looking for a ticket machine rather than a staffed counter. Read the blue sign.",
+            "ja": "窓口ではなく券売機を探しています。青い表示を読みましょう。",
+            "zh-CN": "你想找售票机而非人工柜台。请读蓝色标识。",
+            "zh-TW": "你想找售票機而非人工櫃台。請讀藍色標示。",
+            "zh-HK": "你想找售票機而非職員櫃位。請讀藍色標示。"
+          },
+          "question": {
+            "en": "What does “승차권 자동발매기” label?",
+            "ja": "「승차권 자동발매기」は何の表示ですか？",
+            "zh-CN": "“승차권 자동발매기”指什么？",
+            "zh-TW": "「승차권 자동발매기」指什麼？",
+            "zh-HK": "「승차권 자동발매기」指甚麼？"
+          },
+          "hint": {
+            "en": "자동 means automatic. Look at what is underneath the blue sign.",
+            "ja": "자동は自動です。青い表示の下にあるものを見ましょう。",
+            "zh-CN": "자동表示自动。看看蓝色标识下面是什么。",
+            "zh-TW": "자동表示自動。看看藍色標示下面是什麼。",
+            "zh-HK": "자동表示自動。看看藍色標示下面是甚麼。"
+          },
+          "explanation": {
+            "en": "It labels a ticket vending machine. The nearby 역무실 sign identifies a station office, not the machine. Payment methods are not established by this photo.",
+            "ja": "券売機の表示です。近くの역무실は駅の事務室を指します。写真だけでは支払い方法は分かりません。",
+            "zh-CN": "它表示自动售票机。旁边的역무실指站务室，不是售票机。照片无法确定付款方式。",
+            "zh-TW": "它表示自動售票機。旁邊的역무실指站務室，不是售票機。照片無法確定付款方式。",
+            "zh-HK": "它表示自動售票機。旁邊的역무실指站務室，並非售票機。相片無法確定付款方式。"
+          },
+          "options": [
+            {
+              "id": "ticket-machine-1",
+              "text": {
+                "en": "A ticket vending machine",
+                "ja": "券売機",
+                "zh-CN": "自动售票机",
+                "zh-TW": "自動售票機",
+                "zh-HK": "自動售票機"
+              }
+            },
+            {
+              "id": "ticket-machine-2",
+              "text": {
+                "en": "A station office",
+                "ja": "駅の事務室",
+                "zh-CN": "站务室",
+                "zh-TW": "站務室",
+                "zh-HK": "站務室"
+              }
+            },
+            {
+              "id": "ticket-machine-3",
+              "text": {
+                "en": "A place to return luggage",
+                "ja": "荷物を返す場所",
+                "zh-CN": "退还行李的地方",
+                "zh-TW": "退還行李的地方",
+                "zh-HK": "退還行李的地方"
+              }
+            }
+          ],
+          "correctOptionId": "ticket-machine-1",
+          "checkpoint": {
+            "from": 3,
+            "to": 4
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "platform-word",
+          "expressionId": "exp_046",
+          "imageId": "photo-21.jpg",
+          "target": [
+            0.844,
+            0.17,
+            0.082,
+            0.048
+          ],
+          "photoContext": {
+            "en": "A word in a scrolling notice at Pyeongtaek Station. This is not a platform-direction sign.",
+            "ja": "平沢駅の電光案内の言葉です。ホームへの方向表示ではありません。",
+            "zh-CN": "平泽站滚动通知中的词语，不是指向站台的路标。",
+            "zh-TW": "平澤站滾動通知中的詞語，不是指向月台的路標。",
+            "zh-HK": "平澤站滾動告示中的詞語，並非指向月台的路標。"
+          },
+          "situation": {
+            "en": "Before boarding, learn one more word you may see in station notices: 승강장.",
+            "ja": "乗車の前に、駅の案内で使われる승강장という言葉を覚えましょう。",
+            "zh-CN": "上车前，再认识一个车站告示常用词：승강장。",
+            "zh-TW": "上車前，再認識一個車站告示常用詞：승강장。",
+            "zh-HK": "上車前，再認識一個車站告示常用詞：승강장。"
+          },
+          "question": {
+            "en": "What kind of place does “승강장” mean?",
+            "ja": "「승강장」はどんな場所ですか？",
+            "zh-CN": "“승강장”是哪种地方？",
+            "zh-TW": "「승강장」是哪種地方？",
+            "zh-HK": "「승강장」是哪種地方？"
+          },
+          "hint": {
+            "en": "Think of the area where passengers get on and off a train.",
+            "ja": "乗客が列車に乗り降りする場所を考えましょう。",
+            "zh-CN": "想想乘客上下列车的地方。",
+            "zh-TW": "想想乘客上下列車的地方。",
+            "zh-HK": "想想乘客上下列車的地方。"
+          },
+          "explanation": {
+            "en": "승강장 means platform. This notice does not identify which platform you need. Read the current destination and platform signs at your station.",
+            "ja": "승강장はホームです。この案内だけでは乗るホームは分かりません。現地の最新の行き先とホーム案内を確認しましょう。",
+            "zh-CN": "승강장指站台。此告示并未说明你该去哪个站台，请查看现场最新的目的地和站台标识。",
+            "zh-TW": "승강장指月台。此告示並未說明你該去哪個月台，請查看現場最新的目的地和月台標示。",
+            "zh-HK": "승강장指月台。此告示並未說明你該去哪個月台，請查看現場最新的目的地和月台標示。"
+          },
+          "options": [
+            {
+              "id": "platform-word-1",
+              "text": {
+                "en": "A ticket counter",
+                "ja": "切符の窓口",
+                "zh-CN": "售票柜台",
+                "zh-TW": "售票櫃台",
+                "zh-HK": "售票櫃位"
+              }
+            },
+            {
+              "id": "platform-word-2",
+              "text": {
+                "en": "A train platform",
+                "ja": "列車のホーム",
+                "zh-CN": "列车站台",
+                "zh-TW": "列車月台",
+                "zh-HK": "列車月台"
+              }
+            },
+            {
+              "id": "platform-word-3",
+              "text": {
+                "en": "An airport terminal",
+                "ja": "空港ターミナル",
+                "zh-CN": "机场航站楼",
+                "zh-TW": "機場航廈",
+                "zh-HK": "機場客運大樓"
+              }
+            }
+          ],
+          "correctOptionId": "platform-word-2",
+          "checkpoint": {
+            "from": 4,
+            "to": 5
+          },
+          "shuffleOptions": true
+        }
+      ]
+    }
+  ]
+}
