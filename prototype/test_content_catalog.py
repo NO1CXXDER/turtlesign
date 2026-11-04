@@ -31,7 +31,7 @@ class ContentCatalogTests(unittest.TestCase):
             after = load_pack(proto)
         self.assertEqual({c['id']: c for c in before['cards']}, {c['id']: c for c in after['cards']})
         self.assertEqual({b['id']: b for b in before['bundles']}, {b['id']: b for b in after['bundles']})
-        self.assertEqual(len(after['cards']), 75)
+        self.assertEqual(len(after['cards']), 81)
         self.assertEqual(after['appVersion'], json.loads((ROOT.parent / 'package.json').read_text())['version'])
 
     def test_invalid_content_is_rejected(self):
@@ -85,7 +85,7 @@ class ContentCatalogTests(unittest.TestCase):
             for file in (ROOT / 'assets').iterdir():
                 if file.is_file() and file.name != 'content.json':
                     (asset_dir / file.name).symlink_to(file.resolve())
-            for file in ['build.py', 'content_catalog.py', 'template.html', 'styles.css', 'app.js']:
+            for file in ['build.py', 'content_catalog.py', 'typecast_assets.py', 'mission_catalog.py', 'template.html', 'styles.css', 'app.js']:
                 shutil.copyfile(ROOT / file, proto / file)
             shutil.copyfile(ROOT.parent / 'package.json', project / 'package.json')
             self.catalog['cards'][0]['target'] = [0, 0, 2, 2]

@@ -1,0 +1,29 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const key='sign-korean-design-v02',out=path.join(__dirname,'qa/shopping');fs.mkdirSync(out,{recursive:true});
+const catalog=JSON.parse(fs.readFileSync(path.join(__dirname,'content/catalog.json'))),dict=JSON.parse(fs.readFileSync(path.join(__dirname,'locales.json')));
+const T=require('./travel.js');assert(T.recommendations({trip:{status:'planned',arrivalDate:'2099-01-01',interests:['shopping']},bundles:catalog.bundles,pass:true}).slice(0,3).some(b=>b.id==='beauty-shopping'));
+const base=pass=>({schema:1,onboardingDone:true,autoAudio:false,learning:{},events:[],session:null,pass,daily:{},turtle:{food:0,fed:0},coachVersion:2,coachProgress:{home:3,learn:3,reward:2,review:1,dismissed:true}});
+(async()=>{const b=await chromium.launch({channel:'chrome'});const click=(p,a)=>p.locator(`#app [data-action="${a}"]`).first().click();
+async function open(locale='en',pass=true){const p=await b.newPage({viewport:{width:320,height:740},reducedMotion:'reduce'});p.errors=[];p.on('pageerror',e=>p.errors.push(e.message));await p.addInitScript(({key,locale,record})=>{if(!localStorage.getItem(key)){localStorage.setItem(key,JSON.stringify(record));localStorage.setItem('nubigo-ui-language',locale)}},{key,locale,record:base(pass)});await p.goto('file://'+path.resolve('design.html')+'?shopping-qa='+Date.now());await p.waitForFunction(()=>window.SignKorean&&!document.getElementById('launch-splash'));return p;}
+async function choose(p,id='beauty-shopping'){await click(p,'travel-plan');assert.equal(await p.locator('[data-action=mission-outline]').count(),2);await p.locator(`[data-action=mission-outline][data-mission="${id}"]`).click();await click(p,'mission-start')}
+async function answer(p,wrong=false){const q=await p.evaluate(()=>{const s=SignKorean.getState().missionSession;return s.snapshot.steps[s.cursor]});await p.locator(`[data-action=mission-answer][data-choice="${wrong?q.options.find(o=>o.id!==q.correctOptionId).id:q.correctOptionId}"]`).click();return q;}
+async function snap(p,name){assert(await p.evaluate(()=>document.querySelector('#app').scrollWidth<=document.querySelector('#app').clientWidth+1));await p.screenshot({path:`${out}/${name}.png`});}
+try{
+for(const locale of ['en','ja','zh-CN','zh-TW','zh-HK']){
+ const p=await open(locale);await click(p,'travel-plan');await click(p,'packs');await p.locator('[data-action=pack-category][data-category=shopping]').click();assert.equal(await p.locator('[data-action=open-bundle]').count(),1);await snap(p,`${locale}-category`);await p.locator('[data-action=open-bundle][data-bundle=beauty-shopping]').click();await snap(p,`${locale}-pack`);
+ if(locale!=='en')for(const c of catalog.cards.slice(-6))for(const k of ['english','context','alt'])assert(dict[locale][c[k]],`${locale} ${c.id} ${k}`);
+ await p.evaluate(()=>SignKorean.handleBack());await p.evaluate(()=>SignKorean.handleBack());await choose(p);assert.equal(await p.evaluate(()=>SignKorean.getState().missionSession.snapshot.id),'beauty-shopping');
+ for(let i=0;i<6;i++){
+  const s=await p.evaluate(()=>{const m=SignKorean.getState().missionSession;return m.snapshot.steps[m.cursor]});assert.equal(await p.locator('.mission-page h2').innerText(),s.question[locale]);const crop=await p.locator('.mission-photo').evaluate(el=>({box:el.getAttribute('viewBox').split(' ').map(Number),width:Number(el.querySelector('image').getAttribute('width'))}));assert(Math.abs(crop.box[0]/crop.width-Math.max(0,s.target[0]-Math.min(.04,Math.max(s.target[2],s.target[3])*.15)))<.0001);await snap(p,`${locale}-q${i+1}`);
+  if(i===0){await answer(p,true);await click(p,'mission-hint');assert.equal(await p.locator('.mission-mover').evaluate(e=>e.style.left),'0%');}
+  await answer(p);assert.equal(await p.locator('.mission-feedback p').innerText(),s.explanation[locale]);await snap(p,`${locale}-a${i+1}`);
+  if(i===2){const before=await p.evaluate(()=>SignKorean.getState().missionSession);await p.reload();await p.waitForFunction(()=>window.SignKorean&&!document.getElementById('launch-splash'));await click(p,'mission-resume');assert.deepEqual(await p.evaluate(()=>SignKorean.getState().missionSession),before);}
+  await click(p,i===5?'mission-finish':'mission-next');
+ }
+ let state=await p.evaluate(()=>SignKorean.getState());assert.equal(state.turtle.food,1);assert.equal(state.missionSession.status,'completed');assert.equal(Object.keys(state.missionResults).length,1);await snap(p,`${locale}-result`);
+ await choose(p,'airport-rail-prep');assert.equal(await p.evaluate(()=>SignKorean.getState().missionSession.snapshot.id),'airport-rail-prep');for(let i=0;i<5;i++){await answer(p);await click(p,i===4?'mission-finish':'mission-next')}assert.equal(await p.evaluate(()=>SignKorean.getState().turtle.food),1);assert.deepEqual(p.errors,[]);await p.close();console.log('PASS',locale,'category, six translated questions/answers, wrong/hint, reload, cross-mission reward cap');
+}
+const f=await open('en',false);const before=await f.evaluate(()=>SignKorean.getState());await choose(f);assert.equal(await f.evaluate(()=>SignKorean.getScreen()),'pass');assert.deepEqual(await f.evaluate(()=>SignKorean.getState()),before);await f.close();
+const a=await open();await choose(a,'airport-rail-prep');const saved=await a.evaluate(()=>SignKorean.getState().missionSession);await click(a,'mission-exit');await a.locator('[data-action=mission-outline][data-mission=beauty-shopping]').click();await click(a,'mission-start');assert.deepEqual(await a.evaluate(()=>SignKorean.getState().missionSession),saved);await a.close();
+console.log('PASS free preview gate has no state/quota side effects; active airport mission preserved');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

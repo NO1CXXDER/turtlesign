@@ -17,6 +17,7 @@ const NubigoTravel=(()=>{
   return {mode:days<0?'confirm-arrival':days<=3?'essentials':days<=7?'short':days<=30?'steady':'extended',days};
  }
  const packPolicy={
+  'beauty-shopping':{interest:'shopping'},
   airport:{basic:true,essential:true,interest:'transport'},
   'getting-around':{basic:true,essential:true,interest:'transport'},
   'first-meal':{basic:true,essential:false,interest:'food'},

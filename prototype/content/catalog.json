@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.4.0",
+  "version": "1.5.0",
   "cards": [
     {
       "id": "exp_001",
@@ -952,7 +952,20 @@
         0.066,
         0.077
       ],
-      "alt": "The last two characters of the large central station name."
+      "alt": "The last two characters of the large central station name.",
+      "variants": [
+        {
+          "imageId": "photo-29.jpg",
+          "target": [
+            0.754,
+            0.78,
+            0.027,
+            0.045
+          ],
+          "alt": "An entrance marker beside a cosmetics-store checkout queue.",
+          "context": "입구 means entrance. Here it marks the entrance to a checkout queue in an Olive Young store, photographed in 2024."
+        }
+      ]
     },
     {
       "id": "exp_062",
@@ -1163,6 +1176,96 @@
         0.0422
       ],
       "alt": "A laundry storefront with blue signs listing cleaning services."
+    },
+    {
+      "id": "exp_076",
+      "korean": "OLIVE YOUNG",
+      "english": "Olive Young",
+      "context": "This shop sign uses English. Its Korean name is 올리브영. The photo was published in 2021.",
+      "category": "Beauty shopping",
+      "imageId": "photo-26.jpg",
+      "target": [
+        0.07,
+        0.51,
+        0.53,
+        0.25
+      ],
+      "alt": "An illuminated Olive Young shop sign."
+    },
+    {
+      "id": "exp_077",
+      "korean": "기초",
+      "english": "Skincare",
+      "context": "On this cosmetics poster, 기초 refers to basic skincare. 기초대전 advertises a skincare promotion photographed in 2020.",
+      "category": "Beauty shopping",
+      "imageId": "photo-27.jpg",
+      "target": [
+        0.707,
+        0.247,
+        0.052,
+        0.031
+      ],
+      "alt": "A skincare promotion poster inside Olive Young."
+    },
+    {
+      "id": "exp_078",
+      "korean": "향수",
+      "english": "Perfume",
+      "context": "향수 means perfume. This shelf notice asks shoppers to use scent-testing paper.",
+      "category": "Beauty shopping",
+      "imageId": "photo-28.jpg",
+      "target": [
+        0.264,
+        0.141,
+        0.026,
+        0.018
+      ],
+      "alt": "A green perfume-testing notice above perfume bottles."
+    },
+    {
+      "id": "exp_079",
+      "korean": "시향 종이",
+      "english": "Scent-testing paper",
+      "context": "시향 종이 is a paper strip used to try a fragrance. The notice says to use this paper.",
+      "category": "Beauty shopping",
+      "imageId": "photo-28.jpg",
+      "target": [
+        0.263,
+        0.159,
+        0.032,
+        0.015
+      ],
+      "alt": "A Korean notice asking shoppers to use scent-testing paper."
+    },
+    {
+      "id": "exp_080",
+      "korean": "1+1",
+      "english": "Buy one, get one free",
+      "context": "1+1 marks a buy-one-get-one offer for eligible items. Check which products qualify. This is a 2020 offer label.",
+      "category": "Beauty shopping",
+      "imageId": "photo-27.jpg",
+      "target": [
+        0.612,
+        0.44,
+        0.045,
+        0.05
+      ],
+      "alt": "A green 1+1 label on a cosmetics shelf."
+    },
+    {
+      "id": "exp_081",
+      "korean": "수분",
+      "english": "Moisture",
+      "context": "수분 means moisture. It appears here in a cosmetics advertisement, not as a guarantee about the product.",
+      "category": "Beauty shopping",
+      "imageId": "photo-27.jpg",
+      "target": [
+        0.662,
+        0.166,
+        0.033,
+        0.024
+      ],
+      "alt": "Korean moisture wording on a pink cosmetics display."
     }
   ],
   "bundles": [
@@ -1404,6 +1507,23 @@
       "icon": "city",
       "color": "green",
       "coverImageId": "photo-25.jpg"
+    },
+    {
+      "id": "beauty-shopping",
+      "title": "Shop for beauty products",
+      "subtitle": "Read Olive Young signs and shopping labels.",
+      "goal": "Recognize skincare, perfume, scent-testing paper and 1+1 offers.",
+      "expressions": [
+        "exp_076",
+        "exp_077",
+        "exp_078",
+        "exp_079",
+        "exp_080",
+        "exp_081"
+      ],
+      "icon": "city",
+      "color": "green",
+      "coverImageId": "photo-26.jpg"
     }
   ]
 }

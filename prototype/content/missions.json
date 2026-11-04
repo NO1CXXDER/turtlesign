@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "locales": [
     "en",
     "ja",
@@ -474,6 +474,552 @@
             "to": 5
           },
           "shuffleOptions": true
+        }
+      ]
+    },
+    {
+      "id": "beauty-shopping",
+      "version": 1,
+      "status": "content-ready",
+      "published": true,
+      "access": "pass",
+      "essential": false,
+      "category": "shopping",
+      "estimatedMinutes": 5,
+      "prerequisites": [],
+      "evidenceReviewedOn": "2026-11-04",
+      "review": {
+        "photoContent": "visually-reviewed",
+        "translations": "authored",
+        "nativeSpeakerReview": false,
+        "liveRouteVerified": false
+      },
+      "title": {
+        "en": "Shop for beauty products",
+        "ja": "韓国でコスメを買う",
+        "zh-CN": "在韩国买美妆",
+        "zh-TW": "在韓國買美妝",
+        "zh-HK": "在韓國買美妝"
+      },
+      "goal": {
+        "en": "Find the shop, read product and offer labels, then join the checkout queue.",
+        "ja": "店を見つけ、商品やセールの表示を読み、レジの列へ進みましょう。",
+        "zh-CN": "找到店铺，读懂商品和优惠标识，再进入结账队伍。",
+        "zh-TW": "找到店家，讀懂商品和優惠標示，再進入結帳隊伍。",
+        "zh-HK": "找到店舖，讀懂貨品和優惠標示，再進入付款隊伍。"
+      },
+      "scopeNote": {
+        "en": "Practice with Olive Young photos from 2020–2024. Stores and offers may differ today; this is not a current store guide.",
+        "ja": "2020〜2024年のオリーブヤングの写真で練習します。現在の店舗案内やセール情報ではありません。",
+        "zh-CN": "使用2020至2024年的Olive Young照片练习。现在的门店和优惠可能不同，这不是实时购物指南。",
+        "zh-TW": "使用2020至2024年的Olive Young照片練習。現在的門市和優惠可能不同，這不是即時購物指南。",
+        "zh-HK": "使用2020至2024年的Olive Young相片練習。現時店舖和優惠可能不同，這不是即時購物指南。"
+      },
+      "completion": {
+        "en": "You practised six steps of a beauty-shopping visit.",
+        "ja": "コスメの買い物に役立つ6つの場面を練習しました。",
+        "zh-CN": "你练习了美妆购物的六个场景。",
+        "zh-TW": "你練習了美妝購物的六個情境。",
+        "zh-HK": "你練習了美妝購物的六個情境。"
+      },
+      "steps": [
+        {
+          "id": "find-shop",
+          "expressionId": "exp_076",
+          "imageId": "photo-26.jpg",
+          "target": [
+            0.07,
+            0.51,
+            0.53,
+            0.25
+          ],
+          "checkpoint": {
+            "from": 0,
+            "to": 1
+          },
+          "photoContext": {
+            "en": "Olive Young shop sign, published in 2021.",
+            "ja": "2021年公開のオリーブヤングの看板写真。",
+            "zh-CN": "2021年发布的Olive Young店铺招牌照片。",
+            "zh-TW": "2021年發布的Olive Young店家招牌照片。",
+            "zh-HK": "2021年發布的Olive Young店舖招牌相片。"
+          },
+          "situation": {
+            "en": "You want to visit 올리브영. Match its Korean name to the shop sign.",
+            "ja": "올리브영へ行きたいと思っています。韓国語の店名と看板を結びつけましょう。",
+            "zh-CN": "你想去올리브영。请把韩文店名和招牌对应起来。",
+            "zh-TW": "你想去올리브영。請把韓文店名和招牌對應起來。",
+            "zh-HK": "你想去올리브영。請把韓文店名和招牌對應起來。"
+          },
+          "question": {
+            "en": "Which shop is 올리브영?",
+            "ja": "올리브영はどのお店ですか？",
+            "zh-CN": "올리브영是哪家店？",
+            "zh-TW": "올리브영是哪家店？",
+            "zh-HK": "올리브영是哪間店？"
+          },
+          "hint": {
+            "en": "Read 올리브 as Olive and 영 as Young.",
+            "ja": "올리브はOlive、영はYoungです。",
+            "zh-CN": "올리브对应Olive，영对应Young。",
+            "zh-TW": "올리브對應Olive，영對應Young。",
+            "zh-HK": "올리브對應Olive，영對應Young。"
+          },
+          "explanation": {
+            "en": "OLIVE YOUNG is written 올리브영 in Korean. This sign uses the English brand name.",
+            "ja": "OLIVE YOUNGは韓国語で올리브영と書きます。この看板は英語表記です。",
+            "zh-CN": "OLIVE YOUNG的韩文写法是올리브영。这块招牌使用英文品牌名。",
+            "zh-TW": "OLIVE YOUNG的韓文寫法是올리브영。這塊招牌使用英文品牌名。",
+            "zh-HK": "OLIVE YOUNG的韓文寫法是올리브영。這塊招牌使用英文品牌名。"
+          },
+          "options": [
+            {
+              "id": "olive",
+              "text": {
+                "en": "Olive Young",
+                "ja": "オリーブヤング",
+                "zh-CN": "Olive Young",
+                "zh-TW": "Olive Young",
+                "zh-HK": "Olive Young"
+              }
+            },
+            {
+              "id": "pharmacy",
+              "text": {
+                "en": "A pharmacy",
+                "ja": "薬局",
+                "zh-CN": "药店",
+                "zh-TW": "藥局",
+                "zh-HK": "藥房"
+              }
+            },
+            {
+              "id": "cafe",
+              "text": {
+                "en": "A cafe",
+                "ja": "カフェ",
+                "zh-CN": "咖啡店",
+                "zh-TW": "咖啡店",
+                "zh-HK": "咖啡店"
+              }
+            }
+          ],
+          "correctOptionId": "olive"
+        },
+        {
+          "id": "skincare",
+          "expressionId": "exp_077",
+          "imageId": "photo-27.jpg",
+          "target": [
+            0.7,
+            0.24,
+            0.077,
+            0.047
+          ],
+          "checkpoint": {
+            "from": 1,
+            "to": 2
+          },
+          "photoContext": {
+            "en": "Olive Young Wonju Dangu store, April 2020.",
+            "ja": "2020年4月、オリーブヤング原州丹邱店。",
+            "zh-CN": "2020年4月，Olive Young原州丹邱店。",
+            "zh-TW": "2020年4月，Olive Young原州丹邱店。",
+            "zh-HK": "2020年4月，Olive Young原州丹邱店。"
+          },
+          "situation": {
+            "en": "You are looking for skincare products. Read the promotion poster.",
+            "ja": "スキンケア用品を探しています。セールのポスターを読みましょう。",
+            "zh-CN": "你正在找护肤品。看看这张促销海报。",
+            "zh-TW": "你正在找保養品。看看這張促銷海報。",
+            "zh-HK": "你正在找護膚品。看看這張推廣海報。"
+          },
+          "question": {
+            "en": "What does 기초 refer to on this cosmetics poster?",
+            "ja": "この化粧品ポスターの기초は何を指しますか？",
+            "zh-CN": "这张化妆品海报上的기초指什么？",
+            "zh-TW": "這張化妝品海報上的기초指什麼？",
+            "zh-HK": "這張化妝品海報上的기초指甚麼？"
+          },
+          "hint": {
+            "en": "In a cosmetics shop, 기초 can refer to basic skincare products.",
+            "ja": "化粧品店での기초は基礎化粧品を指すことがあります。",
+            "zh-CN": "在化妆品店，기초可以指基础护肤品。",
+            "zh-TW": "在化妝品店，기초可以指基礎保養品。",
+            "zh-HK": "在化妝品店，기초可以指基礎護膚品。"
+          },
+          "explanation": {
+            "en": "Here 기초 means basic skincare. 기초대전 is a skincare promotion title; the pictured offer is from 2020.",
+            "ja": "ここでの기초は基礎化粧品です。기초대전はスキンケアセールの見出しで、写真は2020年のものです。",
+            "zh-CN": "这里的기초指基础护肤。기초대전是护肤促销活动的标题，照片中的活动来自2020年。",
+            "zh-TW": "這裡的기초指基礎保養。기초대전是保養品促銷活動的標題，照片中的活動來自2020年。",
+            "zh-HK": "這裏的기초指基礎護膚。기초대전是護膚品推廣活動的標題，相片中的活動來自2020年。"
+          },
+          "options": [
+            {
+              "id": "skin",
+              "text": {
+                "en": "Skincare",
+                "ja": "スキンケア",
+                "zh-CN": "护肤",
+                "zh-TW": "保養",
+                "zh-HK": "護膚"
+              }
+            },
+            {
+              "id": "snack",
+              "text": {
+                "en": "Snacks",
+                "ja": "お菓子",
+                "zh-CN": "零食",
+                "zh-TW": "零食",
+                "zh-HK": "零食"
+              }
+            },
+            {
+              "id": "ticket",
+              "text": {
+                "en": "Train tickets",
+                "ja": "電車の切符",
+                "zh-CN": "火车票",
+                "zh-TW": "火車票",
+                "zh-HK": "火車票"
+              }
+            }
+          ],
+          "correctOptionId": "skin"
+        },
+        {
+          "id": "perfume",
+          "expressionId": "exp_078",
+          "imageId": "photo-28.jpg",
+          "target": [
+            0.242,
+            0.113,
+            0.067,
+            0.09
+          ],
+          "checkpoint": {
+            "from": 2,
+            "to": 3
+          },
+          "photoContext": {
+            "en": "Olive Young Wonju Dangu store, April 2020.",
+            "ja": "2020年4月、オリーブヤング原州丹邱店。",
+            "zh-CN": "2020年4月，Olive Young原州丹邱店。",
+            "zh-TW": "2020年4月，Olive Young原州丹邱店。",
+            "zh-HK": "2020年4月，Olive Young原州丹邱店。"
+          },
+          "situation": {
+            "en": "Next, you want to try a fragrance. Read the green shelf notice.",
+            "ja": "次は香りを試したいと思っています。棚の緑色の案内を読みましょう。",
+            "zh-CN": "接着你想试闻香水。读一读货架上的绿色提示。",
+            "zh-TW": "接著你想試聞香水。讀一讀貨架上的綠色提示。",
+            "zh-HK": "接着你想試聞香水。讀一讀貨架上的綠色提示。"
+          },
+          "question": {
+            "en": "What does 향수 mean?",
+            "ja": "향수は何ですか？",
+            "zh-CN": "향수是什么意思？",
+            "zh-TW": "향수是什麼意思？",
+            "zh-HK": "향수是甚麼意思？"
+          },
+          "hint": {
+            "en": "It is a product you choose by its scent.",
+            "ja": "香りで選ぶものです。",
+            "zh-CN": "这是通过香气挑选的产品。",
+            "zh-TW": "這是透過香氣挑選的產品。",
+            "zh-HK": "這是透過香氣挑選的產品。"
+          },
+          "explanation": {
+            "en": "향수 means perfume. The notice explains how to try the fragrance.",
+            "ja": "향수は香水です。この案内は香りの試し方を説明しています。",
+            "zh-CN": "향수是香水。这张提示说明如何试闻香气。",
+            "zh-TW": "향수是香水。這張提示說明如何試聞香氣。",
+            "zh-HK": "향수是香水。這張提示說明如何試聞香氣。"
+          },
+          "options": [
+            {
+              "id": "perfume",
+              "text": {
+                "en": "Perfume",
+                "ja": "香水",
+                "zh-CN": "香水",
+                "zh-TW": "香水",
+                "zh-HK": "香水"
+              }
+            },
+            {
+              "id": "cream",
+              "text": {
+                "en": "Hand cream",
+                "ja": "ハンドクリーム",
+                "zh-CN": "护手霜",
+                "zh-TW": "護手霜",
+                "zh-HK": "護手霜"
+              }
+            },
+            {
+              "id": "shampoo",
+              "text": {
+                "en": "Shampoo",
+                "ja": "シャンプー",
+                "zh-CN": "洗发水",
+                "zh-TW": "洗髮精",
+                "zh-HK": "洗頭水"
+              }
+            }
+          ],
+          "correctOptionId": "perfume"
+        },
+        {
+          "id": "scent-paper",
+          "expressionId": "exp_079",
+          "imageId": "photo-28.jpg",
+          "target": [
+            0.242,
+            0.113,
+            0.067,
+            0.09
+          ],
+          "checkpoint": {
+            "from": 3,
+            "to": 4
+          },
+          "photoContext": {
+            "en": "Olive Young Wonju Dangu store, April 2020.",
+            "ja": "2020年4月、オリーブヤング原州丹邱店。",
+            "zh-CN": "2020年4月，Olive Young原州丹邱店。",
+            "zh-TW": "2020年4月，Olive Young原州丹邱店。",
+            "zh-HK": "2020年4月，Olive Young原州丹邱店。"
+          },
+          "situation": {
+            "en": "You have found the perfume shelf. Follow the instruction before trying a scent.",
+            "ja": "香水の棚が見つかりました。香りを試す前に案内を確認しましょう。",
+            "zh-CN": "你找到了香水货架。试闻前先看清提示。",
+            "zh-TW": "你找到了香水貨架。試聞前先看清提示。",
+            "zh-HK": "你找到了香水貨架。試聞前先看清提示。"
+          },
+          "question": {
+            "en": "The notice says 시향 종이 이용해 주세요. What should you use?",
+            "ja": "시향 종이 이용해 주세요とあります。何を使いますか？",
+            "zh-CN": "提示写着시향 종이 이용해 주세요。应该使用什么？",
+            "zh-TW": "提示寫著시향 종이 이용해 주세요。應該使用什麼？",
+            "zh-HK": "提示寫着시향 종이 이용해 주세요。應該使用甚麼？"
+          },
+          "hint": {
+            "en": "종이 means paper. 시향 means trying a scent.",
+            "ja": "종이は紙、시향は香りを試すことです。",
+            "zh-CN": "종이是纸，시향是试闻香气。",
+            "zh-TW": "종이是紙，시향是試聞香氣。",
+            "zh-HK": "종이是紙，시향是試聞香氣。"
+          },
+          "explanation": {
+            "en": "Use the scent-testing paper. 이용해 주세요 politely asks you to use something.",
+            "ja": "試香紙を使います。이용해 주세요は「使ってください」という丁寧な表現です。",
+            "zh-CN": "使用试香纸。이용해 주세요是“请使用”的礼貌说法。",
+            "zh-TW": "使用試香紙。이용해 주세요是「請使用」的禮貌說法。",
+            "zh-HK": "使用試香紙。이용해 주세요是「請使用」的禮貌說法。"
+          },
+          "options": [
+            {
+              "id": "paper",
+              "text": {
+                "en": "Scent-testing paper",
+                "ja": "試香紙",
+                "zh-CN": "试香纸",
+                "zh-TW": "試香紙",
+                "zh-HK": "試香紙"
+              }
+            },
+            {
+              "id": "receipt",
+              "text": {
+                "en": "Your receipt",
+                "ja": "レシート",
+                "zh-CN": "购物小票",
+                "zh-TW": "收據",
+                "zh-HK": "收據"
+              }
+            },
+            {
+              "id": "bag",
+              "text": {
+                "en": "A shopping bag",
+                "ja": "買い物袋",
+                "zh-CN": "购物袋",
+                "zh-TW": "購物袋",
+                "zh-HK": "購物袋"
+              }
+            }
+          ],
+          "correctOptionId": "paper"
+        },
+        {
+          "id": "offer",
+          "expressionId": "exp_080",
+          "imageId": "photo-27.jpg",
+          "target": [
+            0.612,
+            0.44,
+            0.045,
+            0.05
+          ],
+          "checkpoint": {
+            "from": 4,
+            "to": 5
+          },
+          "photoContext": {
+            "en": "Olive Young Wonju Dangu store, April 2020.",
+            "ja": "2020年4月、オリーブヤング原州丹邱店。",
+            "zh-CN": "2020年4月，Olive Young原州丹邱店。",
+            "zh-TW": "2020年4月，Olive Young原州丹邱店。",
+            "zh-HK": "2020年4月，Olive Young原州丹邱店。"
+          },
+          "situation": {
+            "en": "Before buying, look at the offer label on this product.",
+            "ja": "買う前に、この商品のキャンペーン表示を確認しましょう。",
+            "zh-CN": "购买前，看看这件商品的优惠标识。",
+            "zh-TW": "購買前，看看這件商品的優惠標示。",
+            "zh-HK": "購買前，看看這件貨品的優惠標示。"
+          },
+          "question": {
+            "en": "What does 1+1 usually mean on this offer label?",
+            "ja": "このキャンペーン表示の1+1は通常どんな意味ですか？",
+            "zh-CN": "这个优惠标识上的1+1通常是什么意思？",
+            "zh-TW": "這個優惠標示上的1+1通常是什麼意思？",
+            "zh-HK": "這個優惠標示上的1+1通常是甚麼意思？"
+          },
+          "hint": {
+            "en": "One purchased item plus one extra eligible item.",
+            "ja": "対象商品を1個買うと、もう1個付いてきます。",
+            "zh-CN": "购买一件，再获得一件符合条件的商品。",
+            "zh-TW": "購買一件，再獲得一件符合條件的商品。",
+            "zh-HK": "購買一件，再獲得一件符合條件的貨品。"
+          },
+          "explanation": {
+            "en": "It means buy one, get one free for eligible products. Check the current terms; this 2020 label is a reading example.",
+            "ja": "対象商品を1個買うともう1個無料という意味です。現在の条件を確認しましょう。この表示は2020年の練習用写真です。",
+            "zh-CN": "表示指定商品买一赠一。请确认当前活动条件，这个2020年的标识只用于阅读练习。",
+            "zh-TW": "表示指定商品買一送一。請確認目前活動條件，這個2020年的標示只用於閱讀練習。",
+            "zh-HK": "表示指定貨品買一送一。請確認現時優惠條件，這個2020年的標示只用於閱讀練習。"
+          },
+          "options": [
+            {
+              "id": "bogo",
+              "text": {
+                "en": "Buy one, get one free",
+                "ja": "1個買うともう1個無料",
+                "zh-CN": "买一赠一",
+                "zh-TW": "買一送一",
+                "zh-HK": "買一送一"
+              }
+            },
+            {
+              "id": "won",
+              "text": {
+                "en": "Everything costs 1 won",
+                "ja": "すべて1ウォン",
+                "zh-CN": "所有商品只要1韩元",
+                "zh-TW": "所有商品只要1韓元",
+                "zh-HK": "所有貨品只需1韓圜"
+              }
+            },
+            {
+              "id": "limit",
+              "text": {
+                "en": "Only one item is allowed",
+                "ja": "1個しか買えない",
+                "zh-CN": "只能购买一件",
+                "zh-TW": "只能購買一件",
+                "zh-HK": "只可購買一件"
+              }
+            }
+          ],
+          "correctOptionId": "bogo"
+        },
+        {
+          "id": "checkout-entry",
+          "expressionId": "exp_061",
+          "imageId": "photo-29.jpg",
+          "target": [
+            0.754,
+            0.78,
+            0.027,
+            0.045
+          ],
+          "checkpoint": {
+            "from": 5,
+            "to": 6
+          },
+          "photoContext": {
+            "en": "Checkout queue at Olive Young Myeongdong, August 2024.",
+            "ja": "2024年8月、オリーブヤング明洞のレジ待ち列。",
+            "zh-CN": "2024年8月，Olive Young明洞店的结账队伍。",
+            "zh-TW": "2024年8月，Olive Young明洞店的結帳隊伍。",
+            "zh-HK": "2024年8月，Olive Young明洞店的付款隊伍。"
+          },
+          "situation": {
+            "en": "You are ready to pay. Look for the Korean word on the queue entrance sign.",
+            "ja": "会計をしたいと思っています。列の入口の看板で韓国語を探しましょう。",
+            "zh-CN": "你准备付款了。看看排队入口牌上的韩文。",
+            "zh-TW": "你準備付款了。看看排隊入口牌上的韓文。",
+            "zh-HK": "你準備付款了。看看排隊入口牌上的韓文。"
+          },
+          "question": {
+            "en": "What does 입구 tell you here?",
+            "ja": "ここでの입구は何を示していますか？",
+            "zh-CN": "这里的입구表示什么？",
+            "zh-TW": "這裡的입구表示什麼？",
+            "zh-HK": "這裏的입구表示甚麼？"
+          },
+          "hint": {
+            "en": "입구 means entrance; 출구 means exit.",
+            "ja": "입구は入口、출구は出口です。",
+            "zh-CN": "입구是入口，출구是出口。",
+            "zh-TW": "입구是入口，출구是出口。",
+            "zh-HK": "입구是入口，출구是出口。"
+          },
+          "explanation": {
+            "en": "입구 marks the entrance. Here it helps you find where to join the checkout queue.",
+            "ja": "입구は入口を示します。ここではレジ待ちの列に並ぶ場所を案内しています。",
+            "zh-CN": "입구表示入口。这里帮助你找到结账队伍的入口。",
+            "zh-TW": "입구表示入口。這裡幫助你找到結帳隊伍的入口。",
+            "zh-HK": "입구表示入口。這裏幫助你找到付款隊伍的入口。"
+          },
+          "options": [
+            {
+              "id": "entry",
+              "text": {
+                "en": "Where to enter the queue",
+                "ja": "列に入る場所",
+                "zh-CN": "排队入口",
+                "zh-TW": "排隊入口",
+                "zh-HK": "排隊入口"
+              }
+            },
+            {
+              "id": "exit",
+              "text": {
+                "en": "The exit",
+                "ja": "出口",
+                "zh-CN": "出口",
+                "zh-TW": "出口",
+                "zh-HK": "出口"
+              }
+            },
+            {
+              "id": "closed",
+              "text": {
+                "en": "The shop is closed",
+                "ja": "閉店中",
+                "zh-CN": "店铺已关门",
+                "zh-TW": "店家已關門",
+                "zh-HK": "店舖已關門"
+              }
+            }
+          ],
+          "correctOptionId": "entry"
         }
       ]
     }

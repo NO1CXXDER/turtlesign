@@ -18,6 +18,15 @@ class MissionContractTests(unittest.TestCase):
         self.assertTrue(mission['published'])
         self.assertEqual(mission['access'], 'basic')
 
+    def test_shopping_mission_and_photos(self):
+        mission = next(m for m in self.data['missions'] if m['id'] == 'beauty-shopping')
+        self.assertEqual(len(mission['steps']), 6)
+        self.assertEqual(mission['access'], 'pass')
+        self.assertTrue(mission['published'])
+        self.assertEqual(mission['steps'][-1]['expressionId'], 'exp_061')
+        for step in mission['steps']:
+            self.assertIn(step['imageId'], ['photo-26.jpg','photo-27.jpg','photo-28.jpg','photo-29.jpg'])
+
     def test_rejects_broken_content(self):
         def missing_locale(m): del m['steps'][0]['hint']['zh-HK']
         def wrong_answer(m): m['steps'][0]['correctOptionId'] = 'missing'
