@@ -27,7 +27,16 @@ class MissionContractTests(unittest.TestCase):
         for step in mission['steps']:
             self.assertIn(step['imageId'], ['photo-26.jpg','photo-27.jpg','photo-28.jpg','photo-29.jpg'])
 
+    def test_session_expansion(self):
+        rows={m['id']:m for m in self.data['missions']}
+        self.assertEqual(len(rows),6)
+        self.assertEqual(sum(len(m['steps']) for m in rows.values()),32)
+        for name,count,category,access in [('train-ticket-trip',6,'travel','pass'),('cafe-ordering',5,'food','pass'),('everyday-stops',5,'daily','basic'),('restaurant-ordering',5,'food','pass')]:
+            self.assertEqual((len(rows[name]['steps']),rows[name]['category'],rows[name]['access']),(count,category,access))
+
     def test_rejects_broken_content(self):
+        def wrong_category(m): m['category']='unknown'
+        def wrong_bundle(m): m['sourceBundleIds']=['missing']
         def missing_locale(m): del m['steps'][0]['hint']['zh-HK']
         def wrong_answer(m): m['steps'][0]['correctOptionId'] = 'missing'
         def wrong_photo(m): m['steps'][0]['imageId'] = 'photo-21.jpg'
@@ -36,7 +45,7 @@ class MissionContractTests(unittest.TestCase):
         def duplicate_choice(m): m['steps'][0]['options'][1]['text'] = m['steps'][0]['options'][0]['text'].copy()
         def missing_prerequisite(m): m['prerequisites'] = ['missing']
         def published_draft(m): m.update(status='draft',published=True)
-        for mutate in [missing_locale,wrong_answer,wrong_photo,wrong_crop,broken_path,duplicate_choice,missing_prerequisite,published_draft]:
+        for mutate in [wrong_category,wrong_bundle,missing_locale,wrong_answer,wrong_photo,wrong_crop,broken_path,duplicate_choice,missing_prerequisite,published_draft]:
             with self.subTest(case=mutate.__name__):
                 data=copy.deepcopy(self.data);mutate(data['missions'][0])
                 with self.assertRaises(ValueError): validate_missions(data,self.pack)

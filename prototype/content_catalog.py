@@ -82,6 +82,8 @@ def validate_catalog(catalog, photos, assets):
         if not isinstance(bundle, dict):
             raise ValueError('Invalid learning pack')
         required_text(bundle, ['id', 'title', 'subtitle', 'goal', 'coverImageId', 'icon', 'color'], 'Learning pack')
+        if bundle.get('category') not in {'travel','food','daily','shopping','sightseeing'}:
+            raise ValueError('Invalid learning pack category')
         bid = bundle['id']
         if not re.fullmatch(r'[a-z][a-z0-9-]*', bid) or bid in bundle_ids:
             raise ValueError(f'Duplicate or invalid learning pack ID: {bid}')

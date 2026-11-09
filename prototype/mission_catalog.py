@@ -12,12 +12,14 @@ def validate_missions(data, pack):
         check(all(isinstance(v,str) and v.strip() for v in value.values()), f'{label}: text')
     check(data.get('schemaVersion') == 1 and data.get('locales') == LOCALES, 'Mission schema/locales')
     check(isinstance(data.get('missions'),list) and data['missions'], 'Missing missions')
-    cards={c['id']:c for c in pack['cards']}; photos={p['file']:p for p in pack['photos']}; ids=set()
+    cards={c['id']:c for c in pack['cards']}; photos={p['file']:p for p in pack['photos']}; ids=set(); bundle_ids={b['id'] for b in pack['bundles']}
     for m in data['missions']:
         check(isinstance(m.get('id'),str) and m['id'] not in ids, 'Duplicate mission');ids.add(m['id'])
         check(m.get('status') in ['draft','content-ready'] and type(m.get('published')) is bool,'Publication state')
         check(not m['published'] or m['status']=='content-ready','Draft published')
         check(m.get('access') in ['basic','pass'] and type(m.get('essential')) is bool,'Access metadata')
+        check(m.get('category') in ['travel','food','daily','shopping','sightseeing'],'Mission category')
+        links=m.get('sourceBundleIds');check(isinstance(links,list) and links and len(links)==len(set(links)) and all(b in bundle_ids for b in links),'Mission bundle links')
         check(type(m.get('estimatedMinutes')) is int and m['estimatedMinutes']>0,'Duration')
         check(isinstance(m.get('prerequisites'),list),'Prerequisites')
         for key in ['title','goal','scopeNote','completion']:translations(m.get(key),key)

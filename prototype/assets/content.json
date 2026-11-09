@@ -113,7 +113,7 @@
     "korean": "동물원",
     "english": "Zoo",
     "context": "A place where you can see animals. The other letters are the zoo’s name.",
-    "category": "Travel & stays",
+    "category": "A day out",
     "photoIndex": 9,
     "imageId": "photo-09.jpg",
     "target": [
@@ -129,7 +129,7 @@
     "korean": "약",
     "english": "Medicine",
     "context": "This single character is often displayed outside a pharmacy.",
-    "category": "Shops",
+    "category": "Everyday services",
     "photoIndex": 4,
     "imageId": "photo-04.jpg",
     "target": [
@@ -149,10 +149,10 @@
     "photoIndex": 2,
     "imageId": "photo-02.jpg",
     "target": [
-      0.4,
-      0.449,
-      0.035,
-      0.034
+      0.395,
+      0.458,
+      0.04,
+      0.039
     ],
     "alt": "An alley lined with wooden buildings and vertical signs."
   },
@@ -165,10 +165,10 @@
     "photoIndex": 8,
     "imageId": "photo-08.jpg",
     "target": [
-      0.57,
-      0.39,
-      0.38,
-      0.2
+      0.435,
+      0.425,
+      0.408,
+      0.121
     ],
     "alt": "Two lines of large Korean lettering on a stone-filled wall."
   },
@@ -197,10 +197,10 @@
     "photoIndex": 10,
     "imageId": "photo-10.jpg",
     "target": [
-      0.445,
+      0.459,
       0.1,
-      0.143,
-      0.16
+      0.157,
+      0.166
     ],
     "alt": "An airport station sign naming Incheon Airport Terminal 2."
   },
@@ -213,10 +213,10 @@
     "photoIndex": 10,
     "imageId": "photo-10.jpg",
     "target": [
-      0.71,
-      0.12,
-      0.14,
-      0.16
+      0.68,
+      0.121,
+      0.17,
+      0.164
     ],
     "alt": "A terminal number and Korean lettering on an airport station sign."
   },
@@ -531,10 +531,10 @@
     "photoIndex": 19,
     "imageId": "photo-19.jpg",
     "target": [
-      0.123,
-      0.9,
-      0.112,
-      0.041
+      0.108,
+      0.891,
+      0.135,
+      0.065
     ],
     "alt": "White ordering-hours text on a black strip at the bottom of the menu."
   },
@@ -1031,9 +1031,9 @@
   },
   {
     "id": "exp_062",
-    "korean": "유실물",
-    "english": "Lost property",
-    "context": "Items lost or left behind. On this photographed label the word is part of 유실물함, a lost-property box.",
+    "korean": "역무실",
+    "english": "Station office",
+    "context": "This sign marks the station office, where you can ask station staff for help.",
     "category": "At the station",
     "photoIndex": 24,
     "imageId": "photo-24.jpg",
@@ -1043,7 +1043,7 @@
       0.026,
       0.021
     ],
-    "alt": "The first three characters on a white label above a glass cabinet."
+    "alt": "A station office sign above glass doors."
   },
   {
     "id": "exp_063",

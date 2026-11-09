@@ -32,9 +32,11 @@ const NubigoTravel=(()=>{
   const prep=preparation(trip,now),urgent=['essentials','short'].includes(prep.mode),inKorea=prep.mode==='in-korea';
   return bundles.map((b,i)=>{
    const policy=packPolicy[b.id]||{},fresh=b.expressions.filter(id=>!learning[id]).length;
-   const interested=(trip?.interests||[]).includes(policy.interest)||b.id==='everyday-essentials'&&(trip?.interests||[]).some(x=>['shopping','stay'].includes(x));
+   const directInterest=(trip?.interests||[]).includes(policy.interest);
+   const interested=directInterest||b.id==='everyday-essentials'&&(trip?.interests||[]).some(x=>['shopping','stay'].includes(x));
    const reason=urgent&&policy.essential?'Essential before arrival':inKorea&&b.id==='everyday-essentials'?'Useful during your stay':interested?'Matches your interests':policy.essential?'Start with the essentials':'Keep exploring';
-   const score=(fresh?1000:0)+(policy.essential?(urgent?200:40):0)+(interested?(urgent?30:80):0)+(inKorea&&b.id==='everyday-essentials'?200:0)-(inKorea&&b.id==='airport'?100:0)-i;
+   const arrivalPriority=urgent?(b.id==='airport'?80:b.id==='getting-around'?60:0):0;
+   const score=arrivalPriority+(fresh?1000:0)+(policy.essential?(urgent?200:40):0)+(interested?(urgent?30:directInterest?120:50):0)+(inKorea&&b.id==='everyday-essentials'?200:0)-(inKorea&&b.id==='airport'?100:0)-i;
    return {id:b.id,fresh,reason,score,basic:!!policy.basic};
   }).filter(b=>(pass||b.basic)&&b.fresh>0).sort((a,b)=>b.score-a.score);
  }

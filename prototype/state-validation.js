@@ -9,7 +9,7 @@ function validateSavedState(d,knownIds,expressionImages){
  const date=v=>{if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const [y,m,day]=v.split('-').map(Number),x=new Date(Date.UTC(y,m-1,day));return y>=1000&&x.getUTCFullYear()===y&&x.getUTCMonth()===m-1&&x.getUTCDate()===day;};
  const timestamp=v=>text(v)&&Number.isFinite(new Date(v).getTime());
  const check=(ok,label)=>{if(!ok)throw Error(`Invalid saved ${label}`);};
- const learning=(value,label)=>{check(record(value),label);check(rating(value.lastRating),`${label} rating`);check(integer(value.knownStreak),`${label} streak`);check(date(value.dueDate),`${label} due date`);check(timestamp(value.lastRatedAt),`${label} timestamp`);if(value.lastImageId!==undefined)check(typeof value.lastImageId==='string'&&/^photo-\d+\.jpg$/.test(value.lastImageId),`${label} image`);if(value.lastKnownAdvanceDate!==undefined&&value.lastKnownAdvanceDate!==null)check(date(value.lastKnownAdvanceDate),`${label} advance date`);};
+ const learning=(value,label)=>{check(record(value),label);if(value.quizCorrect!==undefined)check(typeof value.quizCorrect==='boolean',`${label} quiz result`);check(rating(value.lastRating),`${label} rating`);check(integer(value.knownStreak),`${label} streak`);check(date(value.dueDate),`${label} due date`);check(timestamp(value.lastRatedAt),`${label} timestamp`);if(value.lastImageId!==undefined)check(typeof value.lastImageId==='string'&&/^photo-\d+\.jpg$/.test(value.lastImageId),`${label} image`);if(value.lastKnownAdvanceDate!==undefined&&value.lastKnownAdvanceDate!==null)check(date(value.lastKnownAdvanceDate),`${label} advance date`);};
  check(record(d)&&d.schema===1,'schema');
  if(d.travel!==undefined&&d.travel!==null){const t=d.travel;
   check(record(t)&&t.version===1&&['planned','undecided','in-korea'].includes(t.status),'travel profile');
@@ -43,6 +43,7 @@ function validateSavedState(d,knownIds,expressionImages){
  if(s.quizRequired!==undefined)check(typeof s.quizRequired==='boolean','quiz requirement');
  if(s.quiz!==undefined){
   const quiz=s.quiz;check(record(quiz)&&Array.isArray(quiz.questions)&&quiz.questions.length<=s.queue.length&&integer(quiz.index)&&typeof quiz.completed==='boolean','quiz');
+  if(quiz.retry!==undefined)check(typeof quiz.retry==='boolean','quiz retry');if(quiz.retry)check(record(quiz.originalScore)&&integer(quiz.originalScore.correct)&&integer(quiz.originalScore.total)&&quiz.originalScore.correct<=quiz.originalScore.total&&quiz.originalScore.total<=s.queue.length&&!!s.studyCompletedDate&&s.leafRewardSettled===true,'original quiz result');
   const ids=new Set();for(const q of quiz.questions){check(record(q)&&queued.has(q.id)&&!ids.has(q.id)&&s.queue.some(v=>v.id===q.id&&v.status==='rated'),'quiz expression');ids.add(q.id);check(Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=3&&new Set(q.options).size===q.options.length&&q.options.includes(q.id)&&q.options.every(id=>knownIds.has(id)),'quiz options');check(q.answer===null||q.options.includes(q.answer),'quiz answer');}
   check(quiz.questions.length?quiz.index<quiz.questions.length:quiz.index===0,'quiz index');
   check(!quiz.completed||(quiz.questions.length>0&&quiz.questions.every(q=>q.answer!==null)),'quiz completion');

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "locales": [
     "en",
     "ja",
@@ -16,7 +16,7 @@
       "published": true,
       "access": "basic",
       "essential": true,
-      "category": "transport",
+      "category": "travel",
       "estimatedMinutes": 5,
       "prerequisites": [],
       "evidenceReviewedOn": "2026-11-03",
@@ -475,6 +475,9 @@
           },
           "shuffleOptions": true
         }
+      ],
+      "sourceBundleIds": [
+        "airport"
       ]
     },
     {
@@ -1020,6 +1023,1979 @@
             }
           ],
           "correctOptionId": "entry"
+        }
+      ],
+      "sourceBundleIds": [
+        "beauty-shopping"
+      ]
+    },
+    {
+      "id": "train-ticket-trip",
+      "version": 1,
+      "status": "content-ready",
+      "published": true,
+      "access": "pass",
+      "essential": false,
+      "category": "travel",
+      "estimatedMinutes": 5,
+      "prerequisites": [],
+      "sourceBundleIds": [
+        "buying-tickets",
+        "train-information"
+      ],
+      "evidenceReviewedOn": "2026-11-04",
+      "review": {
+        "photoContent": "visually-reviewed",
+        "translations": "authored",
+        "nativeSpeakerReview": false,
+        "liveRouteVerified": false
+      },
+      "title": {
+        "en": "Buy a ticket and read station signs",
+        "ja": "切符を買って駅の表示を読む",
+        "zh-CN": "买票并读懂车站标识",
+        "zh-TW": "買票並讀懂車站標示",
+        "zh-HK": "買票及讀懂車站標示"
+      },
+      "goal": {
+        "en": "Find a ticket machine, understand counter notices and check departure information.",
+        "ja": "券売機を見つけ、窓口の案内と出発情報を読みましょう。",
+        "zh-CN": "找到售票机，读懂窗口提示和发车信息。",
+        "zh-TW": "找到售票機，讀懂窗口提示和發車資訊。",
+        "zh-HK": "找到售票機，讀懂櫃位提示和開車資訊。"
+      },
+      "scopeNote": {
+        "en": "Practise with archived photos from Soraepogu and Pyeongtaek stations. These are separate examples, not one route or a current timetable.",
+        "ja": "ソレポグ駅と平沢駅の過去の写真で練習します。別々の駅の例であり、ひとつの移動経路や現在の時刻表ではありません。",
+        "zh-CN": "使用苏莱浦口站和平泽站的历史照片练习。这是不同车站的示例，不是一条路线或当前时刻表。",
+        "zh-TW": "使用蘇萊浦口站和平澤站的歷史照片練習。這是不同車站的範例，不是一條路線或目前時刻表。",
+        "zh-HK": "使用蘇萊浦口站和平澤站的舊相片練習。這是不同車站的例子，並非同一條路線或現時時間表。"
+      },
+      "completion": {
+        "en": "You practised six signs for buying tickets and finding your way around a station.",
+        "ja": "切符の購入や駅の利用に役立つ6つの表示を練習しました。",
+        "zh-CN": "你练习了六种购票和车站出行标识。",
+        "zh-TW": "你練習了六種購票和車站交通標示。",
+        "zh-HK": "你練習了六種購票及車站出行標示。"
+      },
+      "steps": [
+        {
+          "id": "ticket-machine",
+          "expressionId": "exp_063",
+          "imageId": "photo-24.jpg",
+          "target": [
+            0.488,
+            0.392,
+            0.077,
+            0.061
+          ],
+          "photoContext": {
+            "en": "Ticket machines at Soraepogu Station; an archived station photo.",
+            "ja": "ソレポグ駅の券売機。過去に撮影された駅の写真です。",
+            "zh-CN": "苏莱浦口站售票机，使用的是历史车站照片。",
+            "zh-TW": "蘇萊浦口站售票機，使用的是歷史車站照片。",
+            "zh-HK": "蘇萊浦口站售票機，使用的是舊車站相片。"
+          },
+          "situation": {
+            "en": "You want to buy a ticket from a machine. Read the blue sign above the machines.",
+            "ja": "機械で切符を買いたいところです。機械の上の青い表示を読みましょう。",
+            "zh-CN": "你想使用机器买票。请读机器上方的蓝色标识。",
+            "zh-TW": "你想使用機器買票。請讀機器上方的藍色標示。",
+            "zh-HK": "你想用機器買票。請讀機器上方的藍色標示。"
+          },
+          "question": {
+            "en": "What is the 자동발매기 used for here?",
+            "ja": "ここで자동발매기は何に使いますか？",
+            "zh-CN": "这里的자동발매기用来做什么？",
+            "zh-TW": "這裡的자동발매기用來做什麼？",
+            "zh-HK": "這裏的자동발매기用來做甚麼？"
+          },
+          "hint": {
+            "en": "자동 means automatic. The full sign also includes 승차권, a travel ticket.",
+            "ja": "자동は自動のことです。表示には乗車券を意味する승차권もあります。",
+            "zh-CN": "자동表示自动，完整标识中还有表示车票的승차권。",
+            "zh-TW": "자동表示自動，完整標示中還有表示車票的승차권。",
+            "zh-HK": "자동表示自動，完整標示中還有表示車票的승차권。"
+          },
+          "explanation": {
+            "en": "A 승차권 자동발매기 is a ticket vending machine. This sign identifies the machines, not a baggage locker or a place to board.",
+            "ja": "승차권 자동발매기は自動券売機です。荷物用ロッカーや乗り場ではなく、切符を買う機械を示しています。",
+            "zh-CN": "승차권 자동발매기是自动售票机。标识指向买票的机器，不是行李柜或上车地点。",
+            "zh-TW": "승차권 자동발매기是自動售票機。標示指出買票的機器，不是行李櫃或上車地點。",
+            "zh-HK": "승차권 자동발매기是自動售票機。標示指出買票的機器，並非行李櫃或上車地點。"
+          },
+          "options": [
+            {
+              "id": "ticket",
+              "text": {
+                "en": "Buying a travel ticket",
+                "ja": "乗車券を買う",
+                "zh-CN": "购买车票",
+                "zh-TW": "購買車票",
+                "zh-HK": "購買車票"
+              }
+            },
+            {
+              "id": "luggage",
+              "text": {
+                "en": "Storing luggage",
+                "ja": "荷物を預ける",
+                "zh-CN": "寄存行李",
+                "zh-TW": "寄放行李",
+                "zh-HK": "寄存行李"
+              }
+            },
+            {
+              "id": "boarding",
+              "text": {
+                "en": "Boarding a train",
+                "ja": "列車に乗る",
+                "zh-CN": "上火车",
+                "zh-TW": "上火車",
+                "zh-HK": "上火車"
+              }
+            }
+          ],
+          "correctOptionId": "ticket",
+          "checkpoint": {
+            "from": 0,
+            "to": 1
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "ticket-change",
+          "expressionId": "exp_037",
+          "imageId": "photo-21.jpg",
+          "target": [
+            0.809,
+            0.413,
+            0.023,
+            0.022
+          ],
+          "photoContext": {
+            "en": "Pyeongtaek Station ticket hall, March 2024.",
+            "ja": "2024年3月撮影の平沢駅の切符売り場。",
+            "zh-CN": "2024年3月的平泽站售票大厅。",
+            "zh-TW": "2024年3月的平澤站售票大廳。",
+            "zh-HK": "2024年3月的平澤站售票大堂。"
+          },
+          "situation": {
+            "en": "Now look at another station. You already have a ticket and want to ask about changing it.",
+            "ja": "次は別の駅の例です。切符は持っていて、変更について相談したいところです。",
+            "zh-CN": "现在看另一个车站。你已经有车票，想询问能否改票。",
+            "zh-TW": "現在看另一個車站。你已經有車票，想詢問能否改票。",
+            "zh-HK": "現在看另一個車站。你已經有車票，想查詢能否更改。"
+          },
+          "question": {
+            "en": "What does 변경 on this ticket-counter sign mean?",
+            "ja": "この切符窓口の表示にある변경は何を意味しますか？",
+            "zh-CN": "售票窗口标识上的변경是什么意思？",
+            "zh-TW": "售票窗口標示上的변경是什麼意思？",
+            "zh-HK": "售票櫃位標示上的변경是甚麼意思？"
+          },
+          "hint": {
+            "en": "Look for the service word between 승차권 and 반환.",
+            "ja": "승차권と반환の間にある、手続きの言葉です。",
+            "zh-CN": "找出승차권和반환之间的服务用语。",
+            "zh-TW": "找出승차권和반환之間的服務用語。",
+            "zh-HK": "找出승차권和반환之間的服務用語。"
+          },
+          "explanation": {
+            "en": "변경 means change. Here it refers to ticket changes. The sign names a service; staff can explain whether your ticket can be changed.",
+            "ja": "변경は変更です。ここでは切符の変更を指します。実際に変更できるかどうかは窓口で確認しましょう。",
+            "zh-CN": "변경表示更改，这里指车票变更。标识列出服务项目，工作人员可说明你的车票是否能更改。",
+            "zh-TW": "변경表示更改，這裡指車票變更。標示列出服務項目，工作人員可說明你的車票是否能更改。",
+            "zh-HK": "변경表示更改，這裏指車票更改。標示列出服務項目，職員可說明你的車票是否可以更改。"
+          },
+          "options": [
+            {
+              "id": "change",
+              "text": {
+                "en": "Changing a ticket",
+                "ja": "切符の変更",
+                "zh-CN": "变更车票",
+                "zh-TW": "變更車票",
+                "zh-HK": "更改車票"
+              }
+            },
+            {
+              "id": "exit",
+              "text": {
+                "en": "Leaving the station",
+                "ja": "駅の外に出る",
+                "zh-CN": "离开车站",
+                "zh-TW": "離開車站",
+                "zh-HK": "離開車站"
+              }
+            },
+            {
+              "id": "depart",
+              "text": {
+                "en": "The train departure time",
+                "ja": "列車の出発時刻",
+                "zh-CN": "列车发车时间",
+                "zh-TW": "列車發車時間",
+                "zh-HK": "列車開車時間"
+              }
+            }
+          ],
+          "correctOptionId": "change",
+          "checkpoint": {
+            "from": 1,
+            "to": 2
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "priority-counter",
+          "expressionId": "exp_040",
+          "imageId": "photo-21.jpg",
+          "target": [
+            0.586,
+            0.419,
+            0.068,
+            0.036
+          ],
+          "photoContext": {
+            "en": "Pyeongtaek Station ticket hall, March 2024.",
+            "ja": "2024年3月撮影の平沢駅の切符売り場。",
+            "zh-CN": "2024年3月的平泽站售票大厅。",
+            "zh-TW": "2024年3月的平澤站售票大廳。",
+            "zh-HK": "2024年3月的平澤站售票大堂。"
+          },
+          "situation": {
+            "en": "There is more than one counter. Read the notice before choosing a queue.",
+            "ja": "窓口がいくつかあります。列に並ぶ前に案内を読みましょう。",
+            "zh-CN": "这里有多个窗口。排队前先读窗口提示。",
+            "zh-TW": "這裡有多個窗口。排隊前先讀窗口提示。",
+            "zh-HK": "這裏有多個櫃位。排隊前先讀櫃位提示。"
+          },
+          "question": {
+            "en": "What is a 우선창구?",
+            "ja": "우선창구はどのような窓口ですか？",
+            "zh-CN": "우선창구是什么窗口？",
+            "zh-TW": "우선창구是什麼窗口？",
+            "zh-HK": "우선창구是甚麼櫃位？"
+          },
+          "hint": {
+            "en": "우선 means priority. The same sign mentions 교통약자, passengers needing travel assistance.",
+            "ja": "우선は優先です。同じ表示には、移動に配慮が必要な人を指す교통약자もあります。",
+            "zh-CN": "우선表示优先。同一标识还写有교통약자，指需要出行协助的乘客。",
+            "zh-TW": "우선表示優先。同一標示還寫有교통약자，指需要交通協助的乘客。",
+            "zh-HK": "우선表示優先。同一標示還寫有교통약자，指需要出行協助的乘客。"
+          },
+          "explanation": {
+            "en": "우선창구 means priority counter. This notice gives priority to the groups listed on the sign; it is not a faster queue open to everyone.",
+            "ja": "우선창구は優先窓口です。この案内に書かれた対象者を優先する窓口で、誰でも使える速い列という意味ではありません。",
+            "zh-CN": "우선창구表示优先服务窗口。这里优先服务标识所列的人群，不是任何人都能使用的快速队伍。",
+            "zh-TW": "우선창구表示優先服務窗口。這裡優先服務標示所列的族群，不是任何人都能使用的快速隊伍。",
+            "zh-HK": "우선창구表示優先服務櫃位。這裏優先服務標示列明的人士，並非人人都可以使用的快捷隊伍。"
+          },
+          "options": [
+            {
+              "id": "priority",
+              "text": {
+                "en": "A priority-service counter",
+                "ja": "優先窓口",
+                "zh-CN": "优先服务窗口",
+                "zh-TW": "優先服務窗口",
+                "zh-HK": "優先服務櫃位"
+              }
+            },
+            {
+              "id": "fast",
+              "text": {
+                "en": "A fast queue for everyone",
+                "ja": "誰でも使える速い列",
+                "zh-CN": "所有人都可使用的快速队伍",
+                "zh-TW": "所有人都可使用的快速隊伍",
+                "zh-HK": "任何人都可以使用的快捷隊伍"
+              }
+            },
+            {
+              "id": "closed",
+              "text": {
+                "en": "A closed counter",
+                "ja": "閉まっている窓口",
+                "zh-CN": "已关闭的窗口",
+                "zh-TW": "已關閉的窗口",
+                "zh-HK": "已關閉的櫃位"
+              }
+            }
+          ],
+          "correctOptionId": "priority",
+          "checkpoint": {
+            "from": 2,
+            "to": 3
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "wait-in-line",
+          "expressionId": "exp_041",
+          "imageId": "photo-21.jpg",
+          "target": [
+            0.802,
+            0.613,
+            0.035,
+            0.06
+          ],
+          "photoContext": {
+            "en": "Pyeongtaek Station ticket hall, March 2024.",
+            "ja": "2024年3月撮影の平沢駅の切符売り場。",
+            "zh-CN": "2024年3月的平泽站售票大厅。",
+            "zh-TW": "2024年3月的平澤站售票大廳。",
+            "zh-HK": "2024年3月的平澤站售票大堂。"
+          },
+          "situation": {
+            "en": "You reach a queue marker in front of a counter. Read its instruction.",
+            "ja": "窓口前の列にある案内札まで来ました。指示を読みましょう。",
+            "zh-CN": "你走到窗口前的排队提示牌。读一读上面的指示。",
+            "zh-TW": "你走到窗口前的排隊提示牌。讀一讀上面的指示。",
+            "zh-HK": "你來到櫃位前的排隊提示牌。讀一讀上面的指示。"
+          },
+          "question": {
+            "en": "The sign says 여기서 기다려 주세요. What should you do?",
+            "ja": "案内札には여기서 기다려 주세요とあります。どうすればよいですか？",
+            "zh-CN": "提示牌写着여기서 기다려 주세요。你应该怎么做？",
+            "zh-TW": "提示牌寫著여기서 기다려 주세요。你應該怎麼做？",
+            "zh-HK": "提示牌寫着여기서 기다려 주세요。你應該怎樣做？"
+          },
+          "hint": {
+            "en": "여기서 means here. 기다려 주세요 is a polite request to wait.",
+            "ja": "여기서はここで、기다려 주세요は待ってくださいという丁寧なお願いです。",
+            "zh-CN": "여기서表示在这里，기다려 주세요是礼貌的等候请求。",
+            "zh-TW": "여기서表示在這裡，기다려 주세요是禮貌的等候請求。",
+            "zh-HK": "여기서表示在這裏，기다려 주세요是禮貌的等候請求。"
+          },
+          "explanation": {
+            "en": "Wait here at the marked point. 기다려 주세요 asks you to wait, not to pass the queue or enter a platform.",
+            "ja": "示された場所で待ちます。기다려 주세요は待ってくださいという意味で、列を抜かしたりホームに入ったりする指示ではありません。",
+            "zh-CN": "请在标示的位置等候。기다려 주세요是请等候的意思，不是让你越过队伍或进入站台。",
+            "zh-TW": "請在標示的位置等候。기다려 주세요是請等候的意思，不是讓你越過隊伍或進入月台。",
+            "zh-HK": "請在標示的位置等候。기다려 주세요是請等候的意思，並非叫你越過隊伍或進入月台。"
+          },
+          "options": [
+            {
+              "id": "wait",
+              "text": {
+                "en": "Wait at this point",
+                "ja": "この場所で待つ",
+                "zh-CN": "在此等候",
+                "zh-TW": "在此等候",
+                "zh-HK": "在此等候"
+              }
+            },
+            {
+              "id": "skip",
+              "text": {
+                "en": "Go past the queue",
+                "ja": "列を通り抜ける",
+                "zh-CN": "越过排队队伍",
+                "zh-TW": "越過排隊隊伍",
+                "zh-HK": "越過排隊隊伍"
+              }
+            },
+            {
+              "id": "board",
+              "text": {
+                "en": "Board a train now",
+                "ja": "今すぐ列車に乗る",
+                "zh-CN": "现在上火车",
+                "zh-TW": "現在上火車",
+                "zh-HK": "現在上火車"
+              }
+            }
+          ],
+          "correctOptionId": "wait",
+          "checkpoint": {
+            "from": 3,
+            "to": 4
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "departure-time",
+          "expressionId": "exp_043",
+          "imageId": "photo-21.jpg",
+          "target": [
+            0.423,
+            0.286,
+            0.025,
+            0.013
+          ],
+          "photoContext": {
+            "en": "Pyeongtaek Station ticket hall, March 2024.",
+            "ja": "2024年3月撮影の平沢駅の切符売り場。",
+            "zh-CN": "2024年3月的平泽站售票大厅。",
+            "zh-TW": "2024年3月的平澤站售票大廳。",
+            "zh-HK": "2024年3月的平澤站售票大堂。"
+          },
+          "situation": {
+            "en": "Next, read a heading on the station information board.",
+            "ja": "次は駅の電光掲示板の見出しを読みましょう。",
+            "zh-CN": "接下来，读车站信息屏上的栏目标题。",
+            "zh-TW": "接下來，讀車站資訊螢幕上的欄位標題。",
+            "zh-HK": "接下來，讀車站資訊屏幕上的欄位標題。"
+          },
+          "question": {
+            "en": "Which information belongs under 출발시간?",
+            "ja": "출발시간の欄には何が表示されますか？",
+            "zh-CN": "출발시간一栏显示什么信息？",
+            "zh-TW": "출발시간一欄顯示什麼資訊？",
+            "zh-HK": "출발시간一欄顯示甚麼資訊？"
+          },
+          "hint": {
+            "en": "출발 means departure and 시간 means time.",
+            "ja": "출발は出発、시간は時間です。",
+            "zh-CN": "출발表示出发，시간表示时间。",
+            "zh-TW": "출발表示出發，시간表示時間。",
+            "zh-HK": "출발表示出發，시간表示時間。"
+          },
+          "explanation": {
+            "en": "출발시간 means departure time: when a train leaves. It is not the journey duration or the ticket price. Use the current board for your actual trip.",
+            "ja": "출발시간は列車が出発する時刻です。所要時間や運賃ではありません。実際の旅行ではその場の最新の表示を確認しましょう。",
+            "zh-CN": "출발시간表示列车发车时间，不是旅程时长或票价。实际出行时请查看当时的信息屏。",
+            "zh-TW": "출발시간表示列車發車時間，不是旅程長度或票價。實際旅行時請查看當時的資訊螢幕。",
+            "zh-HK": "출발시간表示列車開車時間，並非車程或票價。實際出行時請查看當時的資訊屏幕。"
+          },
+          "options": [
+            {
+              "id": "departure",
+              "text": {
+                "en": "When the train leaves",
+                "ja": "列車が出発する時刻",
+                "zh-CN": "列车何时出发",
+                "zh-TW": "列車何時出發",
+                "zh-HK": "列車何時開出"
+              }
+            },
+            {
+              "id": "duration",
+              "text": {
+                "en": "How long the journey takes",
+                "ja": "移動にかかる時間",
+                "zh-CN": "旅程需要多久",
+                "zh-TW": "旅程需要多久",
+                "zh-HK": "車程需要多久"
+              }
+            },
+            {
+              "id": "price",
+              "text": {
+                "en": "How much the ticket costs",
+                "ja": "切符の値段",
+                "zh-CN": "车票价格",
+                "zh-TW": "車票價格",
+                "zh-HK": "車票價格"
+              }
+            }
+          ],
+          "correctOptionId": "departure",
+          "checkpoint": {
+            "from": 4,
+            "to": 5
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "platform-word",
+          "expressionId": "exp_046",
+          "imageId": "photo-21.jpg",
+          "target": [
+            0.844,
+            0.17,
+            0.082,
+            0.048
+          ],
+          "photoContext": {
+            "en": "Pyeongtaek Station ticket hall, March 2024.",
+            "ja": "2024年3月撮影の平沢駅の切符売り場。",
+            "zh-CN": "2024年3月的平泽站售票大厅。",
+            "zh-TW": "2024年3月的平澤站售票大廳。",
+            "zh-HK": "2024年3月的平澤站售票大堂。"
+          },
+          "situation": {
+            "en": "Finally, spot the word 승강장 in a station notice.",
+            "ja": "最後に、駅の案内文にある승강장という言葉を見つけましょう。",
+            "zh-CN": "最后，找出车站通知中的승강장。",
+            "zh-TW": "最後，找出車站通知中的승강장。",
+            "zh-HK": "最後，找出車站告示中的승강장。"
+          },
+          "question": {
+            "en": "What place does 승강장 refer to?",
+            "ja": "승강장はどの場所を指しますか？",
+            "zh-CN": "승강장指什么地方？",
+            "zh-TW": "승강장指什麼地方？",
+            "zh-HK": "승강장指甚麼地方？"
+          },
+          "hint": {
+            "en": "It is the area where passengers get on and off trains.",
+            "ja": "列車に乗り降りする場所です。",
+            "zh-CN": "这是乘客上下火车的区域。",
+            "zh-TW": "這是乘客上下火車的區域。",
+            "zh-HK": "這是乘客上下火車的區域。"
+          },
+          "explanation": {
+            "en": "승강장 means platform. This photo shows the word inside a notice; it does not assign a platform to your train. Check your current departure information.",
+            "ja": "승강장はホームです。写真では案内文の中に使われています。あなたの列車のホーム番号ではないので、現在の出発案内を確認しましょう。",
+            "zh-CN": "승강장表示站台。照片中这个词出现在通知里，并没有指定你所乘列车的站台。请查看当前发车信息。",
+            "zh-TW": "승강장表示月台。照片中這個詞出現在通知裡，並沒有指定你所搭列車的月台。請查看目前發車資訊。",
+            "zh-HK": "승강장表示月台。相片中這個詞出現在告示內，並沒有指定你所乘列車的月台。請查看現時開車資訊。"
+          },
+          "options": [
+            {
+              "id": "platform",
+              "text": {
+                "en": "The train platform",
+                "ja": "列車のホーム",
+                "zh-CN": "火车站台",
+                "zh-TW": "火車月台",
+                "zh-HK": "火車月台"
+              }
+            },
+            {
+              "id": "office",
+              "text": {
+                "en": "The ticket counter",
+                "ja": "切符の窓口",
+                "zh-CN": "售票窗口",
+                "zh-TW": "售票窗口",
+                "zh-HK": "售票櫃位"
+              }
+            },
+            {
+              "id": "restroom",
+              "text": {
+                "en": "The restroom",
+                "ja": "トイレ",
+                "zh-CN": "洗手间",
+                "zh-TW": "洗手間",
+                "zh-HK": "洗手間"
+              }
+            }
+          ],
+          "correctOptionId": "platform",
+          "checkpoint": {
+            "from": 5,
+            "to": 6
+          },
+          "shuffleOptions": true
+        }
+      ]
+    },
+    {
+      "id": "cafe-ordering",
+      "version": 1,
+      "status": "content-ready",
+      "published": true,
+      "access": "pass",
+      "essential": false,
+      "category": "food",
+      "estimatedMinutes": 5,
+      "prerequisites": [],
+      "sourceBundleIds": [
+        "cafe-break",
+        "cafe-choices"
+      ],
+      "evidenceReviewedOn": "2026-11-04",
+      "review": {
+        "photoContent": "visually-reviewed",
+        "translations": "authored",
+        "nativeSpeakerReview": false,
+        "liveRouteVerified": false
+      },
+      "title": {
+        "en": "Choose a drink at a cafe",
+        "ja": "カフェで飲み物を選ぶ",
+        "zh-CN": "在咖啡馆选饮品",
+        "zh-TW": "在咖啡廳選飲品",
+        "zh-HK": "在咖啡店選飲品"
+      },
+      "goal": {
+        "en": "Find a cafe and read drink names, labels and seasonal notes.",
+        "ja": "カフェを見つけ、飲み物の名前や季節限定の表示を読もう。",
+        "zh-CN": "找到咖啡馆，读懂饮品名称、标签和季节限定说明。",
+        "zh-TW": "找到咖啡廳，讀懂飲品名稱、標示和季節限定說明。",
+        "zh-HK": "找到咖啡店，讀懂飲品名稱、標示和季節限定說明。"
+      },
+      "scopeNote": {
+        "en": "Practise with a storefront photo and a menu from a different cafe. Menu items, prices and availability are examples, not current offers.",
+        "ja": "店頭の写真と別のカフェのメニューで練習します。商品・価格・販売状況は現在の案内ではありません。",
+        "zh-CN": "使用店面照片和另一家咖啡馆的菜单练习。商品、价格及供应情况仅为示例，并非当前信息。",
+        "zh-TW": "使用店面照片和另一家咖啡廳的菜單練習。品項、價格及供應情況僅為範例，並非目前資訊。",
+        "zh-HK": "使用店面相片和另一間咖啡店的餐牌練習。飲品、價格及供應情況只作示例，並非現時資訊。"
+      },
+      "completion": {
+        "en": "You practised five signs and menu labels for a cafe visit.",
+        "ja": "カフェで使える5つの表示を練習しました。",
+        "zh-CN": "你练习了五种咖啡馆招牌和菜单标识。",
+        "zh-TW": "你練習了五種咖啡廳招牌和菜單標示。",
+        "zh-HK": "你練習了五種咖啡店招牌和餐牌標示。"
+      },
+      "steps": [
+        {
+          "id": "find-cafe",
+          "expressionId": "exp_003",
+          "imageId": "photo-03.jpg",
+          "target": [
+            0.51,
+            0.02,
+            0.22,
+            0.115
+          ],
+          "photoContext": {
+            "en": "커피 lettering on a cafe storefront.",
+            "ja": "カフェの店頭にある커피の文字。",
+            "zh-CN": "咖啡馆店面上的커피字样。",
+            "zh-TW": "咖啡廳店面上的커피字樣。",
+            "zh-HK": "咖啡店店面上的커피字樣。"
+          },
+          "situation": {
+            "en": "You want a coffee break. Read the word above this shop.",
+            "ja": "コーヒーを飲んで休憩したいところです。店の上の文字を読みましょう。",
+            "zh-CN": "你想喝杯咖啡休息一下。读一读店铺上方的文字。",
+            "zh-TW": "你想喝杯咖啡休息一下。讀一讀店家上方的文字。",
+            "zh-HK": "你想喝杯咖啡休息一下。看看店舖上方的文字。"
+          },
+          "question": {
+            "en": "What does 커피 tell you this shop serves?",
+            "ja": "커피は何を出す店だと教えていますか？",
+            "zh-CN": "커피说明这家店提供什么？",
+            "zh-TW": "커피表示這家店提供什麼？",
+            "zh-HK": "커피表示這間店供應甚麼？"
+          },
+          "hint": {
+            "en": "Say 커피 aloud. It sounds like an English drink name.",
+            "ja": "커피を声に出してみましょう。英語の飲み物の名前に似ています。",
+            "zh-CN": "试着读出커피，它的发音像一个英文饮品名称。",
+            "zh-TW": "試著讀出커피，它的發音像一個英文飲品名稱。",
+            "zh-HK": "試試讀出커피，發音像一個英文飲品名稱。"
+          },
+          "explanation": {
+            "en": "커피 means coffee. It is a useful word to recognize on cafe signs.",
+            "ja": "커피はコーヒーです。カフェの看板で見つけると役立つ言葉です。",
+            "zh-CN": "커피是咖啡。认出这个词，有助于寻找咖啡馆。",
+            "zh-TW": "커피是咖啡。認出這個詞，有助於尋找咖啡廳。",
+            "zh-HK": "커피是咖啡。認得這個詞，有助你尋找咖啡店。"
+          },
+          "options": [
+            {
+              "id": "coffee",
+              "text": {
+                "en": "Coffee",
+                "ja": "コーヒー",
+                "zh-CN": "咖啡",
+                "zh-TW": "咖啡",
+                "zh-HK": "咖啡"
+              }
+            },
+            {
+              "id": "medicine",
+              "text": {
+                "en": "Medicine",
+                "ja": "薬",
+                "zh-CN": "药品",
+                "zh-TW": "藥品",
+                "zh-HK": "藥物"
+              }
+            },
+            {
+              "id": "tickets",
+              "text": {
+                "en": "Train tickets",
+                "ja": "列車の切符",
+                "zh-CN": "火车票",
+                "zh-TW": "火車票",
+                "zh-HK": "火車票"
+              }
+            }
+          ],
+          "correctOptionId": "coffee",
+          "checkpoint": {
+            "from": 0,
+            "to": 1
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "green-tea",
+          "expressionId": "exp_025",
+          "imageId": "photo-18.jpg",
+          "target": [
+            0.523,
+            0.412,
+            0.132,
+            0.047
+          ],
+          "photoContext": {
+            "en": "A Korean cafe menu used for reading practice.",
+            "ja": "読む練習に使う韓国語のカフェメニュー。",
+            "zh-CN": "用于阅读练习的韩文咖啡馆菜单。",
+            "zh-TW": "用於閱讀練習的韓文咖啡廳菜單。",
+            "zh-HK": "用作閱讀練習的韓文咖啡店餐牌。"
+          },
+          "situation": {
+            "en": "Now practise reading a cafe menu. You would like green tea.",
+            "ja": "次はカフェのメニューです。緑茶を飲みたいと思っています。",
+            "zh-CN": "接着练习读菜单。你想喝绿茶。",
+            "zh-TW": "接著練習讀菜單。你想喝綠茶。",
+            "zh-HK": "接着練習看餐牌。你想喝綠茶。"
+          },
+          "question": {
+            "en": "The menu says 녹차. Which drink is it?",
+            "ja": "メニューの녹차は、どの飲み物ですか？",
+            "zh-CN": "菜单上的녹차是哪种饮品？",
+            "zh-TW": "菜單上的녹차是哪種飲品？",
+            "zh-HK": "餐牌上的녹차是哪種飲品？"
+          },
+          "hint": {
+            "en": "차 can mean tea in drink names.",
+            "ja": "飲み物の名前では、차はお茶を意味します。",
+            "zh-CN": "在饮品名称中，차可以表示茶。",
+            "zh-TW": "在飲品名稱中，차可以表示茶。",
+            "zh-HK": "在飲品名稱中，차可以表示茶。"
+          },
+          "explanation": {
+            "en": "녹차 means green tea. The nearby 카페인 label refers to caffeine.",
+            "ja": "녹차は緑茶です。隣の카페인はカフェインを意味します。",
+            "zh-CN": "녹차是绿茶。旁边的카페인表示咖啡因。",
+            "zh-TW": "녹차是綠茶。旁邊的카페인表示咖啡因。",
+            "zh-HK": "녹차是綠茶。旁邊的카페인表示咖啡因。"
+          },
+          "options": [
+            {
+              "id": "green",
+              "text": {
+                "en": "Green tea",
+                "ja": "緑茶",
+                "zh-CN": "绿茶",
+                "zh-TW": "綠茶",
+                "zh-HK": "綠茶"
+              }
+            },
+            {
+              "id": "chocolate",
+              "text": {
+                "en": "Chocolate latte",
+                "ja": "チョコレートラテ",
+                "zh-CN": "巧克力拿铁",
+                "zh-TW": "巧克力拿鐵",
+                "zh-HK": "朱古力拿鐵"
+              }
+            },
+            {
+              "id": "peach",
+              "text": {
+                "en": "Peach smoothie",
+                "ja": "ピーチスムージー",
+                "zh-CN": "桃子冰沙",
+                "zh-TW": "水蜜桃冰沙",
+                "zh-HK": "桃味沙冰"
+              }
+            }
+          ],
+          "correctOptionId": "green",
+          "checkpoint": {
+            "from": 1,
+            "to": 2
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "decaf-label",
+          "expressionId": "exp_050",
+          "imageId": "photo-18.jpg",
+          "target": [
+            0.641,
+            0.137,
+            0.077,
+            0.047
+          ],
+          "photoContext": {
+            "en": "A Korean cafe menu used for reading practice.",
+            "ja": "読む練習に使う韓国語のカフェメニュー。",
+            "zh-CN": "用于阅读练习的韩文咖啡馆菜单。",
+            "zh-TW": "用於閱讀練習的韓文咖啡廳菜單。",
+            "zh-HK": "用作閱讀練習的韓文咖啡店餐牌。"
+          },
+          "situation": {
+            "en": "You are comparing the labels beside different teas.",
+            "ja": "お茶の名前の横にある表示を比べています。",
+            "zh-CN": "你正在比较不同茶饮旁的标签。",
+            "zh-TW": "你正在比較不同茶飲旁的標示。",
+            "zh-HK": "你正在比較不同茶飲旁的標示。"
+          },
+          "question": {
+            "en": "What does 디카페인 describe?",
+            "ja": "디카페인は何を表す言葉ですか？",
+            "zh-CN": "디카페인描述的是什么？",
+            "zh-TW": "디카페인描述的是什麼？",
+            "zh-HK": "디카페인描述的是甚麼？"
+          },
+          "hint": {
+            "en": "This is a drink label, not a price or size.",
+            "ja": "これは飲み物の説明で、値段やサイズではありません。",
+            "zh-CN": "这是饮品说明，不是价格或杯型。",
+            "zh-TW": "這是飲品說明，不是價格或杯型。",
+            "zh-HK": "這是飲品說明，不是價格或杯型。"
+          },
+          "explanation": {
+            "en": "디카페인 means decaffeinated. Here it labels one tea entry, not every drink on the menu.",
+            "ja": "디카페인はデカフェです。ここでは一つのお茶に付いた表示で、メニュー全体には当てはまりません。",
+            "zh-CN": "디카페인表示脱咖啡因。这里是某一款茶的标注，不是说整张菜单上的饮品都如此。",
+            "zh-TW": "디카페인表示去咖啡因。這裡是某一款茶的標註，不是指整張菜單上的飲品都如此。",
+            "zh-HK": "디카페인表示去咖啡因。這裏只標示其中一款茶，不代表餐牌上的所有飲品。"
+          },
+          "options": [
+            {
+              "id": "decaf",
+              "text": {
+                "en": "Decaffeinated",
+                "ja": "デカフェ",
+                "zh-CN": "脱咖啡因",
+                "zh-TW": "去咖啡因",
+                "zh-HK": "去咖啡因"
+              }
+            },
+            {
+              "id": "large",
+              "text": {
+                "en": "Large size",
+                "ja": "大きいサイズ",
+                "zh-CN": "大杯",
+                "zh-TW": "大杯",
+                "zh-HK": "大杯"
+              }
+            },
+            {
+              "id": "iced",
+              "text": {
+                "en": "Served with ice",
+                "ja": "氷入り",
+                "zh-CN": "加冰",
+                "zh-TW": "加冰",
+                "zh-HK": "加冰"
+              }
+            }
+          ],
+          "correctOptionId": "decaf",
+          "checkpoint": {
+            "from": 2,
+            "to": 3
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "seasonal",
+          "expressionId": "exp_054",
+          "imageId": "photo-18.jpg",
+          "target": [
+            0.172,
+            0.6,
+            0.142,
+            0.047
+          ],
+          "photoContext": {
+            "en": "A Korean cafe menu used for reading practice.",
+            "ja": "読む練習に使う韓国語のカフェメニュー。",
+            "zh-CN": "用于阅读练习的韩文咖啡馆菜单。",
+            "zh-TW": "用於閱讀練習的韓文咖啡廳菜單。",
+            "zh-HK": "用作閱讀練習的韓文咖啡店餐牌。"
+          },
+          "situation": {
+            "en": "A smoothie catches your eye. Read the note after its name.",
+            "ja": "気になるスムージーを見つけました。名前の後の注記を読みましょう。",
+            "zh-CN": "你看中了一款冰沙。读一读名称后面的说明。",
+            "zh-TW": "你看中了一款冰沙。讀一讀名稱後面的說明。",
+            "zh-HK": "你看中了一款沙冰。看看名稱後面的說明。"
+          },
+          "question": {
+            "en": "What does 시즌 메뉴 mean for availability?",
+            "ja": "시즌 메뉴は販売時期について何を意味しますか？",
+            "zh-CN": "시즌 메뉴对供应时间有什么提示？",
+            "zh-TW": "시즌 메뉴對供應時間有什麼提示？",
+            "zh-HK": "시즌 메뉴對供應時間有甚麼提示？"
+          },
+          "hint": {
+            "en": "시즌 sounds like “season”.",
+            "ja": "시즌は英語のseasonに似ています。",
+            "zh-CN": "시즌的发音像英文season。",
+            "zh-TW": "시즌的發音像英文season。",
+            "zh-HK": "시즌的發音像英文season。"
+          },
+          "explanation": {
+            "en": "시즌 메뉴 means a seasonal item. This note says summer; ask whether it is available now.",
+            "ja": "시즌 메뉴は季節限定メニューです。この注記は夏と書いてあります。今注文できるか確認しましょう。",
+            "zh-CN": "시즌 메뉴是季节限定品项。这条说明写着夏季，点单时可以确认现在是否供应。",
+            "zh-TW": "시즌 메뉴是季節限定品項。這條說明寫著夏季，點餐時可以確認目前是否供應。",
+            "zh-HK": "시즌 메뉴是季節限定飲品。這項寫着夏季，點餐時可確認現在是否供應。"
+          },
+          "options": [
+            {
+              "id": "season",
+              "text": {
+                "en": "Offered during a particular season",
+                "ja": "特定の季節に販売",
+                "zh-CN": "在特定季节供应",
+                "zh-TW": "在特定季節供應",
+                "zh-HK": "在特定季節供應"
+              }
+            },
+            {
+              "id": "all",
+              "text": {
+                "en": "Always available all year",
+                "ja": "一年中いつでも販売",
+                "zh-CN": "全年随时供应",
+                "zh-TW": "全年隨時供應",
+                "zh-HK": "全年隨時供應"
+              }
+            },
+            {
+              "id": "free",
+              "text": {
+                "en": "Free with every order",
+                "ja": "注文すると必ず無料",
+                "zh-CN": "每次点单都免费赠送",
+                "zh-TW": "每次點餐都免費贈送",
+                "zh-HK": "每次點餐都免費贈送"
+              }
+            }
+          ],
+          "correctOptionId": "season",
+          "checkpoint": {
+            "from": 3,
+            "to": 4
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "citron-tea",
+          "expressionId": "exp_028",
+          "imageId": "photo-18.jpg",
+          "target": [
+            0.582,
+            0.704,
+            0.08,
+            0.051
+          ],
+          "photoContext": {
+            "en": "A Korean cafe menu used for reading practice.",
+            "ja": "読む練習に使う韓国語のカフェメニュー。",
+            "zh-CN": "用于阅读练习的韩文咖啡馆菜单。",
+            "zh-TW": "用於閱讀練習的韓文咖啡廳菜單。",
+            "zh-HK": "用作閱讀練習的韓文咖啡店餐牌。"
+          },
+          "situation": {
+            "en": "You decide to look for a citrus tea. Read 유자차 in the handmade-tea section.",
+            "ja": "かんきつ系のお茶を探すことにしました。手作り茶の欄の유자차を読みましょう。",
+            "zh-CN": "你决定找一款柑橘类茶饮。读一读手工茶区的유자차。",
+            "zh-TW": "你決定找一款柑橘類茶飲。讀一讀手作茶區的유자차。",
+            "zh-HK": "你決定找一款柑橘類茶飲。看看手工茶一欄的유자차。"
+          },
+          "question": {
+            "en": "Which drink would you order by saying 유자차?",
+            "ja": "유자차と言って注文するのは、どの飲み物ですか？",
+            "zh-CN": "说유자차是在点哪种饮品？",
+            "zh-TW": "說유자차是在點哪種飲品？",
+            "zh-HK": "說유자차是在點哪種飲品？"
+          },
+          "hint": {
+            "en": "유자 is yuja, a citrus fruit. 차 means tea.",
+            "ja": "유자はユズ、차はお茶です。",
+            "zh-CN": "유자是柚子类的柑橘果实，차表示茶。",
+            "zh-TW": "유자是柚子類的柑橘果實，차表示茶。",
+            "zh-HK": "유자是柚子類的柑橘果實，차表示茶。"
+          },
+          "explanation": {
+            "en": "유자차 is yuja (citron) tea. The preceding 고흥 is a place name, not part of the drink name.",
+            "ja": "유자차はユズ茶です。前の고흥は地名のコフンで、飲み物の名前ではありません。",
+            "zh-CN": "유자차是柚子茶。前面的고흥是地名高兴，不是饮品名称的一部分。",
+            "zh-TW": "유자차是柚子茶。前面的고흥是地名高興，不是飲品名稱的一部分。",
+            "zh-HK": "유자차是柚子茶。前面的고흥是地名高興，不是飲品名稱的一部分。"
+          },
+          "options": [
+            {
+              "id": "citron",
+              "text": {
+                "en": "Citron tea",
+                "ja": "ユズ茶",
+                "zh-CN": "柚子茶",
+                "zh-TW": "柚子茶",
+                "zh-HK": "柚子茶"
+              }
+            },
+            {
+              "id": "coffee",
+              "text": {
+                "en": "Coffee",
+                "ja": "コーヒー",
+                "zh-CN": "咖啡",
+                "zh-TW": "咖啡",
+                "zh-HK": "咖啡"
+              }
+            },
+            {
+              "id": "strawberry",
+              "text": {
+                "en": "Strawberry latte",
+                "ja": "イチゴラテ",
+                "zh-CN": "草莓拿铁",
+                "zh-TW": "草莓拿鐵",
+                "zh-HK": "士多啤梨拿鐵"
+              }
+            }
+          ],
+          "correctOptionId": "citron",
+          "checkpoint": {
+            "from": 4,
+            "to": 5
+          },
+          "shuffleOptions": true
+        }
+      ]
+    },
+    {
+      "id": "everyday-stops",
+      "version": 1,
+      "status": "content-ready",
+      "published": true,
+      "access": "basic",
+      "essential": true,
+      "category": "daily",
+      "estimatedMinutes": 5,
+      "prerequisites": [],
+      "sourceBundleIds": [
+        "everyday-essentials"
+      ],
+      "evidenceReviewedOn": "2026-11-04",
+      "review": {
+        "photoContent": "visually-reviewed",
+        "translations": "authored",
+        "nativeSpeakerReview": false,
+        "liveRouteVerified": false
+      },
+      "title": {
+        "en": "Find everyday essentials",
+        "ja": "街で必要な場所を見つける",
+        "zh-CN": "寻找日常所需",
+        "zh-TW": "尋找日常所需",
+        "zh-HK": "尋找日常所需"
+      },
+      "goal": {
+        "en": "Find a restroom, a convenience store and a pharmacy, then understand opening hours and sold-out notices.",
+        "ja": "トイレ・コンビニ・薬局を見つけ、営業時間や売り切れの表示を読もう。",
+        "zh-CN": "找到洗手间、便利店和药店，并读懂营业时间及售罄提示。",
+        "zh-TW": "找到洗手間、便利商店和藥局，並讀懂營業時間及售完提示。",
+        "zh-HK": "找到洗手間、便利店和藥房，並讀懂營業時間及售罄提示。"
+      },
+      "scopeNote": {
+        "en": "These photos show different places. Practise the words rather than following one route. Check current opening hours and stock at the shop.",
+        "ja": "異なる場所の写真で言葉を練習します。一つの道順ではありません。現在の営業時間や在庫は店で確認してください。",
+        "zh-CN": "这些照片来自不同地点，用于练习词语，不是一条连续路线。当前营业时间及库存请以店内信息为准。",
+        "zh-TW": "這些照片來自不同地點，用於練習詞語，不是一條連續路線。目前營業時間及庫存請以店內資訊為準。",
+        "zh-HK": "這些相片來自不同地點，用作練習詞語，並非一條連續路線。現時營業時間及存貨請以店內資訊為準。"
+      },
+      "completion": {
+        "en": "You practised five signs for everyday needs in Korea.",
+        "ja": "韓国での日常に役立つ5つの表示を練習しました。",
+        "zh-CN": "你练习了五种韩国日常生活中常见的标识。",
+        "zh-TW": "你練習了五種韓國日常生活中常見的標示。",
+        "zh-HK": "你練習了五種韓國日常生活中常見的標示。"
+      },
+      "steps": [
+        {
+          "id": "restroom",
+          "expressionId": "exp_018",
+          "imageId": "photo-14.jpg",
+          "target": [
+            0.01,
+            0.08,
+            0.68,
+            0.9
+          ],
+          "photoContext": {
+            "en": "A green restroom sign with Korean lettering.",
+            "ja": "韓国語が書かれた緑色のトイレの表示。",
+            "zh-CN": "带有韩文的绿色洗手间标识。",
+            "zh-TW": "帶有韓文的綠色洗手間標示。",
+            "zh-HK": "印有韓文的綠色洗手間標示。"
+          },
+          "situation": {
+            "en": "You need to find a restroom while walking around.",
+            "ja": "街を歩いていてトイレを探しています。",
+            "zh-CN": "逛街途中，你需要找洗手间。",
+            "zh-TW": "逛街途中，你需要找洗手間。",
+            "zh-HK": "逛街途中，你需要找洗手間。"
+          },
+          "question": {
+            "en": "What does 화장실 help you find?",
+            "ja": "화장실は何を見つけるための表示ですか？",
+            "zh-CN": "화장실指的是哪个地方？",
+            "zh-TW": "화장실指的是哪個地方？",
+            "zh-HK": "화장실指的是哪個地方？"
+          },
+          "hint": {
+            "en": "Think of a place with toilets and washbasins.",
+            "ja": "便器や洗面台のある場所を考えてみましょう。",
+            "zh-CN": "想一想有马桶和洗手台的地方。",
+            "zh-TW": "想一想有馬桶和洗手台的地方。",
+            "zh-HK": "想想有廁所和洗手盆的地方。"
+          },
+          "explanation": {
+            "en": "화장실 means restroom. This is the word to look for when you need a toilet.",
+            "ja": "화장실はトイレです。トイレが必要なときに探す言葉です。",
+            "zh-CN": "화장실是洗手间。需要上厕所时，可以寻找这个词。",
+            "zh-TW": "화장실是洗手間。需要上廁所時，可以尋找這個詞。",
+            "zh-HK": "화장실是洗手間。需要上廁所時，可以找這個詞。"
+          },
+          "options": [
+            {
+              "id": "toilet",
+              "text": {
+                "en": "A restroom",
+                "ja": "トイレ",
+                "zh-CN": "洗手间",
+                "zh-TW": "洗手間",
+                "zh-HK": "洗手間"
+              }
+            },
+            {
+              "id": "shop",
+              "text": {
+                "en": "A convenience store",
+                "ja": "コンビニ",
+                "zh-CN": "便利店",
+                "zh-TW": "便利商店",
+                "zh-HK": "便利店"
+              }
+            },
+            {
+              "id": "station",
+              "text": {
+                "en": "A station",
+                "ja": "駅",
+                "zh-CN": "车站",
+                "zh-TW": "車站",
+                "zh-HK": "車站"
+              }
+            }
+          ],
+          "correctOptionId": "toilet",
+          "checkpoint": {
+            "from": 0,
+            "to": 1
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "convenience",
+          "expressionId": "exp_019",
+          "imageId": "photo-15.jpg",
+          "target": [
+            0.34,
+            0.26,
+            0.56,
+            0.48
+          ],
+          "photoContext": {
+            "en": "A photographed convenience-store sign.",
+            "ja": "写真に写ったコンビニの看板。",
+            "zh-CN": "照片中的便利店招牌。",
+            "zh-TW": "照片中的便利商店招牌。",
+            "zh-HK": "相片中的便利店招牌。"
+          },
+          "situation": {
+            "en": "Next, you want to buy a drink and a snack.",
+            "ja": "次に、飲み物と軽食を買いたいところです。",
+            "zh-CN": "接着，你想买饮料和零食。",
+            "zh-TW": "接著，你想買飲料和零食。",
+            "zh-HK": "接着，你想買飲品和零食。"
+          },
+          "question": {
+            "en": "Which type of shop does 편의점 identify?",
+            "ja": "편의점はどんな店を表しますか？",
+            "zh-CN": "편의점是哪种商店？",
+            "zh-TW": "편의점是哪種商店？",
+            "zh-HK": "편의점是哪種商店？"
+          },
+          "hint": {
+            "en": "It sells small everyday items, drinks and snacks.",
+            "ja": "日用品や飲み物、お菓子などを売る店です。",
+            "zh-CN": "它出售日用品、饮料和零食。",
+            "zh-TW": "它販售日用品、飲料和零食。",
+            "zh-HK": "它售賣日用品、飲品和零食。"
+          },
+          "explanation": {
+            "en": "편의점 means convenience store. The extra character before it belongs to this shop’s name.",
+            "ja": "편의점はコンビニです。前に付いている一文字は、この店の名前の一部です。",
+            "zh-CN": "편의점是便利店。它前面多出的一个字属于这家店的店名。",
+            "zh-TW": "편의점是便利商店。它前面多出的一個字屬於這家店的店名。",
+            "zh-HK": "편의점是便利店。前面多出的一個字是這間店店名的一部分。"
+          },
+          "options": [
+            {
+              "id": "convenience",
+              "text": {
+                "en": "A convenience store",
+                "ja": "コンビニ",
+                "zh-CN": "便利店",
+                "zh-TW": "便利商店",
+                "zh-HK": "便利店"
+              }
+            },
+            {
+              "id": "pharmacy",
+              "text": {
+                "en": "A pharmacy",
+                "ja": "薬局",
+                "zh-CN": "药店",
+                "zh-TW": "藥局",
+                "zh-HK": "藥房"
+              }
+            },
+            {
+              "id": "post",
+              "text": {
+                "en": "A post office",
+                "ja": "郵便局",
+                "zh-CN": "邮局",
+                "zh-TW": "郵局",
+                "zh-HK": "郵局"
+              }
+            }
+          ],
+          "correctOptionId": "convenience",
+          "checkpoint": {
+            "from": 1,
+            "to": 2
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "hours",
+          "expressionId": "exp_020",
+          "imageId": "photo-15.jpg",
+          "target": [
+            0.26,
+            0.83,
+            0.19,
+            0.14
+          ],
+          "photoContext": {
+            "en": "A photographed convenience-store sign.",
+            "ja": "写真に写ったコンビニの看板。",
+            "zh-CN": "照片中的便利店招牌。",
+            "zh-TW": "照片中的便利商店招牌。",
+            "zh-HK": "相片中的便利店招牌。"
+          },
+          "situation": {
+            "en": "You notice 24시 on the same store sign.",
+            "ja": "同じ店の看板に24시と書かれています。",
+            "zh-CN": "你注意到同一块招牌上写着24시。",
+            "zh-TW": "你注意到同一塊招牌上寫著24시。",
+            "zh-HK": "你留意到同一塊招牌上寫着24시。"
+          },
+          "question": {
+            "en": "What opening-hours message does 24시 advertise?",
+            "ja": "24시はどんな営業時間を宣伝していますか？",
+            "zh-CN": "24시宣传的是哪种营业时间？",
+            "zh-TW": "24시標示的是哪種營業時間？",
+            "zh-HK": "24시標示的是哪種營業時間？"
+          },
+          "hint": {
+            "en": "A full day has 24 hours.",
+            "ja": "一日は24時間です。",
+            "zh-CN": "一天有24小时。",
+            "zh-TW": "一天有24小時。",
+            "zh-HK": "一天有24小時。"
+          },
+          "explanation": {
+            "en": "24시 advertises 24-hour opening here. This is a photo example; check the shop’s current hours when visiting.",
+            "ja": "ここでの24시は24時間営業を表します。写真の例なので、訪れる際は現在の営業時間を確認しましょう。",
+            "zh-CN": "这里的24시表示24小时营业。这是照片示例，到店时仍需确认当前营业时间。",
+            "zh-TW": "這裡的24시表示24小時營業。這是照片範例，到店時仍需確認目前營業時間。",
+            "zh-HK": "這裏的24시表示24小時營業。這是相片示例，到店時仍需確認現時營業時間。"
+          },
+          "options": [
+            {
+              "id": "all-day",
+              "text": {
+                "en": "Open 24 hours",
+                "ja": "24時間営業",
+                "zh-CN": "24小时营业",
+                "zh-TW": "24小時營業",
+                "zh-HK": "24小時營業"
+              }
+            },
+            {
+              "id": "afternoon",
+              "text": {
+                "en": "Open from 2 to 4 p.m.",
+                "ja": "午後2時から4時まで営業",
+                "zh-CN": "下午2点至4点营业",
+                "zh-TW": "下午2點至4點營業",
+                "zh-HK": "下午2時至4時營業"
+              }
+            },
+            {
+              "id": "weekend",
+              "text": {
+                "en": "Open only on weekends",
+                "ja": "週末だけ営業",
+                "zh-CN": "仅周末营业",
+                "zh-TW": "僅週末營業",
+                "zh-HK": "只在週末營業"
+              }
+            }
+          ],
+          "correctOptionId": "all-day",
+          "checkpoint": {
+            "from": 2,
+            "to": 3
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "pharmacy",
+          "expressionId": "exp_001",
+          "imageId": "photo-04.jpg",
+          "target": [
+            0.49,
+            0.37,
+            0.07,
+            0.22
+          ],
+          "photoContext": {
+            "en": "약국 written vertically on a pharmacy storefront.",
+            "ja": "薬局の店頭に縦書きされた약국。",
+            "zh-CN": "药店店面上竖写的약국。",
+            "zh-TW": "藥局店面上直寫的약국。",
+            "zh-HK": "藥房店面上直寫的약국。"
+          },
+          "situation": {
+            "en": "You want to find a pharmacy. Read the last two characters on this vertical sign.",
+            "ja": "薬局を探しています。縦の看板の最後の二文字を読みましょう。",
+            "zh-CN": "你想找药店。读一读这块竖排招牌最后的两个字。",
+            "zh-TW": "你想找藥局。讀一讀這塊直排招牌最後的兩個字。",
+            "zh-HK": "你想找藥房。看看這塊直排招牌最後的兩個字。"
+          },
+          "question": {
+            "en": "Which place is marked by 약국?",
+            "ja": "약국はどんな場所を表しますか？",
+            "zh-CN": "약국标示的是哪个地方？",
+            "zh-TW": "약국標示的是哪個地方？",
+            "zh-HK": "약국標示的是哪個地方？"
+          },
+          "hint": {
+            "en": "약 is the Korean word for medicine.",
+            "ja": "약は韓国語で薬という意味です。",
+            "zh-CN": "약在韩文中表示药。",
+            "zh-TW": "약在韓文中表示藥。",
+            "zh-HK": "약在韓文中表示藥。"
+          },
+          "explanation": {
+            "en": "약국 means pharmacy. On this sign, the characters above it are part of the shop’s name.",
+            "ja": "약국は薬局です。この看板では、上の文字が店名の一部です。",
+            "zh-CN": "약국是药店。这块招牌上，它上方的字属于店名。",
+            "zh-TW": "약국是藥局。這塊招牌上，它上方的字屬於店名。",
+            "zh-HK": "약국是藥房。這塊招牌上，它上方的字是店名的一部分。"
+          },
+          "options": [
+            {
+              "id": "pharmacy",
+              "text": {
+                "en": "A pharmacy",
+                "ja": "薬局",
+                "zh-CN": "药店",
+                "zh-TW": "藥局",
+                "zh-HK": "藥房"
+              }
+            },
+            {
+              "id": "restroom",
+              "text": {
+                "en": "A restroom",
+                "ja": "トイレ",
+                "zh-CN": "洗手间",
+                "zh-TW": "洗手間",
+                "zh-HK": "洗手間"
+              }
+            },
+            {
+              "id": "cafe",
+              "text": {
+                "en": "A cafe",
+                "ja": "カフェ",
+                "zh-CN": "咖啡馆",
+                "zh-TW": "咖啡廳",
+                "zh-HK": "咖啡店"
+              }
+            }
+          ],
+          "correctOptionId": "pharmacy",
+          "checkpoint": {
+            "from": 3,
+            "to": 4
+          },
+          "shuffleOptions": true
+        },
+        {
+          "id": "sold-out",
+          "expressionId": "exp_002",
+          "imageId": "photo-00.jpg",
+          "target": [
+            0.16,
+            0.15,
+            0.22,
+            0.38
+          ],
+          "photoContext": {
+            "en": "A 2020 pharmacy notice about masks being sold out.",
+            "ja": "マスクの売り切れを知らせる2020年の薬局の掲示。",
+            "zh-CN": "2020年药店关于口罩售罄的告示。",
+            "zh-TW": "2020年藥局關於口罩售完的告示。",
+            "zh-HK": "2020年藥房關於口罩售罄的告示。"
+          },
+          "situation": {
+            "en": "At another pharmacy, you see 품절 on a notice for masks.",
+            "ja": "別の薬局では、マスクの掲示に품절とあります。",
+            "zh-CN": "在另一家药店，你看到口罩告示上写着품절。",
+            "zh-TW": "在另一家藥局，你看到口罩告示上寫著품절。",
+            "zh-HK": "在另一間藥房，你看到口罩告示上寫着품절。"
+          },
+          "question": {
+            "en": "What does 품절 tell you about the listed item?",
+            "ja": "품절は掲示された商品について何を伝えていますか？",
+            "zh-CN": "품절说明告示中的商品怎么了？",
+            "zh-TW": "품절說明告示中的商品怎麼了？",
+            "zh-HK": "품절表示告示中的貨品怎麼了？"
+          },
+          "hint": {
+            "en": "This describes stock, not the shop’s opening hours.",
+            "ja": "これは在庫の表示で、店の営業時間ではありません。",
+            "zh-CN": "这是库存说明，不是营业时间。",
+            "zh-TW": "這是庫存說明，不是營業時間。",
+            "zh-HK": "這是存貨說明，不是營業時間。"
+          },
+          "explanation": {
+            "en": "품절 means sold out. It refers to the masks in this old notice, not every product or a closed shop.",
+            "ja": "품절は売り切れです。この古い掲示ではマスクについて書いてあり、全商品や閉店を意味しません。",
+            "zh-CN": "품절表示售罄。这张旧告示说的是口罩，不代表所有商品都售罄，也不表示店铺关门。",
+            "zh-TW": "품절表示售完。這張舊告示說的是口罩，不代表所有商品都售完，也不表示店家關門。",
+            "zh-HK": "품절表示售罄。這張舊告示說的是口罩，不代表所有貨品都售罄，也不表示店舖關門。"
+          },
+          "options": [
+            {
+              "id": "sold",
+              "text": {
+                "en": "It is sold out",
+                "ja": "売り切れている",
+                "zh-CN": "已售罄",
+                "zh-TW": "已售完",
+                "zh-HK": "已售罄"
+              }
+            },
+            {
+              "id": "discount",
+              "text": {
+                "en": "It is discounted",
+                "ja": "値引きされている",
+                "zh-CN": "正在打折",
+                "zh-TW": "正在打折",
+                "zh-HK": "正在減價"
+              }
+            },
+            {
+              "id": "closed",
+              "text": {
+                "en": "The shop is closed",
+                "ja": "店が閉まっている",
+                "zh-CN": "店铺已关门",
+                "zh-TW": "店家已關門",
+                "zh-HK": "店舖已關門"
+              }
+            }
+          ],
+          "correctOptionId": "sold",
+          "checkpoint": {
+            "from": 4,
+            "to": 5
+          },
+          "shuffleOptions": true
+        }
+      ]
+    },
+    {
+      "id": "restaurant-ordering",
+      "version": 1,
+      "status": "content-ready",
+      "published": true,
+      "access": "pass",
+      "essential": false,
+      "category": "food",
+      "sourceBundleIds": [
+        "eating-out"
+      ],
+      "estimatedMinutes": 5,
+      "prerequisites": [],
+      "evidenceReviewedOn": "2026-11-04",
+      "review": {
+        "photoContent": "visually-reviewed",
+        "translations": "authored",
+        "nativeSpeakerReview": false,
+        "liveRouteVerified": false
+      },
+      "title": {
+        "en": "Read a restaurant menu",
+        "ja": "食事のメニューを読む",
+        "zh-CN": "看懂餐厅菜单",
+        "zh-TW": "看懂餐廳菜單",
+        "zh-HK": "看懂餐廳餐牌"
+      },
+      "goal": {
+        "en": "Recognize food choices and find ordering-hour information.",
+        "ja": "料理の名前を見分け、注文できる時間の表示を探しましょう。",
+        "zh-CN": "认出菜品名称，找到可点餐时段的信息。",
+        "zh-TW": "認出餐點名稱，找到可點餐時段的資訊。",
+        "zh-HK": "認出菜式名稱，找到可以落單的時段資訊。"
+      },
+      "scopeNote": {
+        "en": "Practise with a shop sign and a menu from different places. The pictured prices and ordering hours are examples from the source images.",
+        "ja": "異なる場所の看板とメニューで練習します。写っている価格や注文時間は、元の画像にある例です。",
+        "zh-CN": "使用不同地点的店铺招牌和菜单练习。图中的价格和点餐时间仅为原图中的示例。",
+        "zh-TW": "使用不同地點的店家招牌和菜單練習。圖中的價格和點餐時間僅為原圖中的範例。",
+        "zh-HK": "使用不同地點的店舖招牌和餐牌練習。圖中的價錢和落單時間只是原圖中的例子。"
+      },
+      "completion": {
+        "en": "You can recognize four food words and the label for ordering hours.",
+        "ja": "4つの料理の言葉と、注文時間の表示を練習しました。",
+        "zh-CN": "你练习了四个食物词语和点餐时间标识。",
+        "zh-TW": "你練習了四個食物詞語和點餐時間標示。",
+        "zh-HK": "你練習了四個食物詞語和落單時間標示。"
+      },
+      "steps": [
+        {
+          "id": "spot-gimbap",
+          "expressionId": "exp_021",
+          "imageId": "photo-16.jpg",
+          "target": [
+            0.08,
+            0.12,
+            0.84,
+            0.76
+          ],
+          "checkpoint": {
+            "from": 0,
+            "to": 1
+          },
+          "photoContext": {
+            "en": "A real shop sign showing the word 김밥.",
+            "ja": "김밥と書かれた実際のお店の看板。",
+            "zh-CN": "写着김밥的真实店铺招牌。",
+            "zh-TW": "寫著김밥的真實店家招牌。",
+            "zh-HK": "寫着김밥的真實店舖招牌。"
+          },
+          "situation": {
+            "en": "You are looking for something to eat. Read the large letters on this shop sign.",
+            "ja": "食事ができるお店を探しています。看板の大きな文字を読みましょう。",
+            "zh-CN": "你正在找吃饭的地方。读一读这块招牌上的大字。",
+            "zh-TW": "你正在找吃飯的地方。讀一讀這塊招牌上的大字。",
+            "zh-HK": "你正在找地方吃飯。讀一讀這塊招牌上的大字。"
+          },
+          "question": {
+            "en": "What food does 김밥 name?",
+            "ja": "김밥はどの食べ物ですか？",
+            "zh-CN": "김밥是哪种食物？",
+            "zh-TW": "김밥是哪種食物？",
+            "zh-HK": "김밥是哪種食物？"
+          },
+          "hint": {
+            "en": "Read the two syllables 김 and 밥 together.",
+            "ja": "김と밥の2つの音節を続けて読みましょう。",
+            "zh-CN": "把김和밥两个音节连起来读。",
+            "zh-TW": "把김和밥兩個音節連起來讀。",
+            "zh-HK": "把김和밥兩個音節連起來讀。"
+          },
+          "explanation": {
+            "en": "김밥 means gimbap: rice and fillings rolled in seaweed. This sign helps you recognize the food name.",
+            "ja": "김밥は、ご飯や具を海苔で巻いたキンパです。この看板で料理名を見分けられます。",
+            "zh-CN": "김밥是紫菜包饭，用紫菜卷住米饭和配料。这块招牌能帮助你认出食物名称。",
+            "zh-TW": "김밥是海苔飯捲，用海苔捲住米飯和配料。這塊招牌能幫助你認出食物名稱。",
+            "zh-HK": "김밥是韓式紫菜飯卷，用紫菜包着米飯和配料。這塊招牌能幫助你認出食物名稱。"
+          },
+          "options": [
+            {
+              "id": "spot-gimbap-1",
+              "text": {
+                "en": "Gimbap",
+                "ja": "キンパ",
+                "zh-CN": "紫菜包饭",
+                "zh-TW": "海苔飯捲",
+                "zh-HK": "韓式紫菜飯卷"
+              }
+            },
+            {
+              "id": "spot-gimbap-2",
+              "text": {
+                "en": "Coffee",
+                "ja": "コーヒー",
+                "zh-CN": "咖啡",
+                "zh-TW": "咖啡",
+                "zh-HK": "咖啡"
+              }
+            },
+            {
+              "id": "spot-gimbap-3",
+              "text": {
+                "en": "Ice cream",
+                "ja": "アイスクリーム",
+                "zh-CN": "冰淇淋",
+                "zh-TW": "冰淇淋",
+                "zh-HK": "雪糕"
+              }
+            }
+          ],
+          "correctOptionId": "spot-gimbap-1",
+          "shuffleOptions": true
+        },
+        {
+          "id": "choose-pasta",
+          "expressionId": "exp_029",
+          "imageId": "photo-19.jpg",
+          "target": [
+            0.238,
+            0.136,
+            0.09,
+            0.05
+          ],
+          "checkpoint": {
+            "from": 1,
+            "to": 2
+          },
+          "photoContext": {
+            "en": "Korean wording on a photographed restaurant menu.",
+            "ja": "飲食店のメニュー画像にある韓国語の表記。",
+            "zh-CN": "餐厅菜单图片中的韩文用语。",
+            "zh-TW": "餐廳菜單圖片中的韓文用語。",
+            "zh-HK": "餐廳餐牌圖片中的韓文用語。"
+          },
+          "situation": {
+            "en": "Now compare choices on a restaurant menu. Start with the word 파스타.",
+            "ja": "次は飲食店のメニューを見比べます。まず파스타を読みましょう。",
+            "zh-CN": "接着比较餐厅菜单上的选择。先读파스타。",
+            "zh-TW": "接著比較餐廳菜單上的選擇。先讀파스타。",
+            "zh-HK": "接着比較餐廳餐牌上的選擇。先讀파스타。"
+          },
+          "question": {
+            "en": "Which food is 파스타?",
+            "ja": "파스타はどの料理ですか？",
+            "zh-CN": "파스타是哪种食物？",
+            "zh-TW": "파스타是哪種餐點？",
+            "zh-HK": "파스타是哪種食物？"
+          },
+          "hint": {
+            "en": "It sounds similar to its English name.",
+            "ja": "英語の料理名と似た響きです。",
+            "zh-CN": "它的发音与英文名称相近。",
+            "zh-TW": "它的發音與英文名稱相近。",
+            "zh-HK": "它的發音與英文名稱相近。"
+          },
+          "explanation": {
+            "en": "파스타 means pasta. The other words in a menu item describe the particular pasta dish.",
+            "ja": "파스타はパスタです。メニューのほかの言葉は、そのパスタの種類を説明しています。",
+            "zh-CN": "파스타指意大利面。菜名中的其他词语说明具体的意面种类。",
+            "zh-TW": "파스타指義大利麵。菜名中的其他詞語說明具體的義大利麵種類。",
+            "zh-HK": "파스타指意粉。菜名中的其他詞語說明具體的意粉種類。"
+          },
+          "options": [
+            {
+              "id": "choose-pasta-1",
+              "text": {
+                "en": "Pasta",
+                "ja": "パスタ",
+                "zh-CN": "意大利面",
+                "zh-TW": "義大利麵",
+                "zh-HK": "意粉"
+              }
+            },
+            {
+              "id": "choose-pasta-2",
+              "text": {
+                "en": "Pizza",
+                "ja": "ピザ",
+                "zh-CN": "披萨",
+                "zh-TW": "披薩",
+                "zh-HK": "薄餅"
+              }
+            },
+            {
+              "id": "choose-pasta-3",
+              "text": {
+                "en": "Steak",
+                "ja": "ステーキ",
+                "zh-CN": "牛排",
+                "zh-TW": "牛排",
+                "zh-HK": "牛扒"
+              }
+            }
+          ],
+          "correctOptionId": "choose-pasta-1",
+          "shuffleOptions": true
+        },
+        {
+          "id": "choose-pizza",
+          "expressionId": "exp_030",
+          "imageId": "photo-19.jpg",
+          "target": [
+            0.62,
+            0.136,
+            0.055,
+            0.05
+          ],
+          "checkpoint": {
+            "from": 2,
+            "to": 3
+          },
+          "photoContext": {
+            "en": "Korean wording on a photographed restaurant menu.",
+            "ja": "飲食店のメニュー画像にある韓国語の表記。",
+            "zh-CN": "餐厅菜单图片中的韩文用语。",
+            "zh-TW": "餐廳菜單圖片中的韓文用語。",
+            "zh-HK": "餐廳餐牌圖片中的韓文用語。"
+          },
+          "situation": {
+            "en": "Look at another part of the same menu. Find the word 피자 in the dish name.",
+            "ja": "同じメニューの別の部分を見ます。料理名の中の피자を探しましょう。",
+            "zh-CN": "看看同一张菜单的另一部分。找到菜名中的피자。",
+            "zh-TW": "看看同一張菜單的另一部分。找到菜名中的피자。",
+            "zh-HK": "看看同一張餐牌的另一部分。找到菜名中的피자。"
+          },
+          "question": {
+            "en": "What does 피자 mean?",
+            "ja": "피자は何という意味ですか？",
+            "zh-CN": "피자是什么意思？",
+            "zh-TW": "피자是什麼意思？",
+            "zh-HK": "피자是甚麼意思？"
+          },
+          "hint": {
+            "en": "This is another familiar food name written in Hangul.",
+            "ja": "これも、よく知っている料理名をハングルで書いたものです。",
+            "zh-CN": "这也是一个用韩文写出的常见食物名称。",
+            "zh-TW": "這也是一個用韓文寫出的常見食物名稱。",
+            "zh-HK": "這也是一個用韓文寫出的常見食物名稱。"
+          },
+          "explanation": {
+            "en": "피자 means pizza. Here the word appears at the end of a menu item.",
+            "ja": "피자はピザです。ここでは料理名の最後に書かれています。",
+            "zh-CN": "피자指披萨。这里出现在菜名的末尾。",
+            "zh-TW": "피자指披薩。這裡出現在菜名的末尾。",
+            "zh-HK": "피자指薄餅。這裏出現在菜名的末尾。"
+          },
+          "options": [
+            {
+              "id": "choose-pizza-1",
+              "text": {
+                "en": "Pizza",
+                "ja": "ピザ",
+                "zh-CN": "披萨",
+                "zh-TW": "披薩",
+                "zh-HK": "薄餅"
+              }
+            },
+            {
+              "id": "choose-pizza-2",
+              "text": {
+                "en": "Soup",
+                "ja": "スープ",
+                "zh-CN": "汤",
+                "zh-TW": "湯",
+                "zh-HK": "湯"
+              }
+            },
+            {
+              "id": "choose-pizza-3",
+              "text": {
+                "en": "Sandwich",
+                "ja": "サンドイッチ",
+                "zh-CN": "三明治",
+                "zh-TW": "三明治",
+                "zh-HK": "三文治"
+              }
+            }
+          ],
+          "correctOptionId": "choose-pizza-1",
+          "shuffleOptions": true
+        },
+        {
+          "id": "choose-salad",
+          "expressionId": "exp_031",
+          "imageId": "photo-19.jpg",
+          "target": [
+            0.743,
+            0.754,
+            0.074,
+            0.05
+          ],
+          "checkpoint": {
+            "from": 3,
+            "to": 4
+          },
+          "photoContext": {
+            "en": "Korean wording on a photographed restaurant menu.",
+            "ja": "飲食店のメニュー画像にある韓国語の表記。",
+            "zh-CN": "餐厅菜单图片中的韩文用语。",
+            "zh-TW": "餐廳菜單圖片中的韓文用語。",
+            "zh-HK": "餐廳餐牌圖片中的韓文用語。"
+          },
+          "situation": {
+            "en": "You want to compare one more option. Read 샐러드 on the menu.",
+            "ja": "もう一つの候補も見比べます。メニューの샐러드を読みましょう。",
+            "zh-CN": "你还想比较一个选项。读一读菜单上的샐러드。",
+            "zh-TW": "你還想比較一個選項。讀一讀菜單上的샐러드。",
+            "zh-HK": "你還想比較一個選項。讀一讀餐牌上的샐러드。"
+          },
+          "question": {
+            "en": "Which dish type is 샐러드?",
+            "ja": "샐러드はどの種類の料理ですか？",
+            "zh-CN": "샐러드是哪类菜品？",
+            "zh-TW": "샐러드是哪類餐點？",
+            "zh-HK": "샐러드是哪類菜式？"
+          },
+          "hint": {
+            "en": "The word has three syllables: 샐 · 러 · 드.",
+            "ja": "샐・러・드の3つの音節です。",
+            "zh-CN": "这个词有三个音节：샐·러·드。",
+            "zh-TW": "這個詞有三個音節：샐·러·드。",
+            "zh-HK": "這個詞有三個音節：샐·러·드。"
+          },
+          "explanation": {
+            "en": "샐러드 means salad. Read the full menu item to learn which salad is offered.",
+            "ja": "샐러드はサラダです。どんなサラダかは、料理名全体を読んで確認しましょう。",
+            "zh-CN": "샐러드指沙拉。阅读完整菜名，才能知道是哪一种沙拉。",
+            "zh-TW": "샐러드指沙拉。閱讀完整菜名，才能知道是哪一種沙拉。",
+            "zh-HK": "샐러드指沙律。閱讀完整菜名，才能知道是哪一種沙律。"
+          },
+          "options": [
+            {
+              "id": "choose-salad-1",
+              "text": {
+                "en": "Salad",
+                "ja": "サラダ",
+                "zh-CN": "沙拉",
+                "zh-TW": "沙拉",
+                "zh-HK": "沙律"
+              }
+            },
+            {
+              "id": "choose-salad-2",
+              "text": {
+                "en": "Smoothie",
+                "ja": "スムージー",
+                "zh-CN": "冰沙",
+                "zh-TW": "冰沙",
+                "zh-HK": "沙冰"
+              }
+            },
+            {
+              "id": "choose-salad-3",
+              "text": {
+                "en": "Pasta",
+                "ja": "パスタ",
+                "zh-CN": "意大利面",
+                "zh-TW": "義大利麵",
+                "zh-HK": "意粉"
+              }
+            }
+          ],
+          "correctOptionId": "choose-salad-1",
+          "shuffleOptions": true
+        },
+        {
+          "id": "check-ordering-hours",
+          "expressionId": "exp_032",
+          "imageId": "photo-19.jpg",
+          "target": [
+            0.108,
+            0.891,
+            0.135,
+            0.065
+          ],
+          "checkpoint": {
+            "from": 4,
+            "to": 5
+          },
+          "photoContext": {
+            "en": "Korean wording on a photographed restaurant menu.",
+            "ja": "飲食店のメニュー画像にある韓国語の表記。",
+            "zh-CN": "餐厅菜单图片中的韩文用语。",
+            "zh-TW": "餐廳菜單圖片中的韓文用語。",
+            "zh-HK": "餐廳餐牌圖片中的韓文用語。"
+          },
+          "situation": {
+            "en": "Before ordering, read the notice at the bottom of the menu. Focus on 주문시간.",
+            "ja": "注文する前に、メニュー下部の案内を読みます。주문시간に注目しましょう。",
+            "zh-CN": "点餐前，读一读菜单底部的提示，注意주문시간。",
+            "zh-TW": "點餐前，讀一讀菜單底部的提示，注意주문시간。",
+            "zh-HK": "落單前，讀一讀餐牌底部的提示，留意주문시간。"
+          },
+          "question": {
+            "en": "What information does 주문시간 introduce?",
+            "ja": "주문시간は何についての案内ですか？",
+            "zh-CN": "주문시간介绍的是哪类信息？",
+            "zh-TW": "주문시간介紹的是哪類資訊？",
+            "zh-HK": "주문시간介紹的是哪類資訊？"
+          },
+          "hint": {
+            "en": "주문 means ordering, and 시간 means time.",
+            "ja": "주문は注文、시간は時間です。",
+            "zh-CN": "주문是点餐，시간是时间。",
+            "zh-TW": "주문是點餐，시간是時間。",
+            "zh-HK": "주문是落單，시간是時間。"
+          },
+          "explanation": {
+            "en": "주문시간 means ordering hours. It tells you when orders are accepted; check the restaurant’s current notice when you visit.",
+            "ja": "주문시간は注文を受け付ける時間です。お店に行ったときは、その時点の案内を確認しましょう。",
+            "zh-CN": "주문시간指接受点餐的时段。到店时请确认餐厅当时的提示。",
+            "zh-TW": "주문시간指接受點餐的時段。到店時請確認餐廳當時的提示。",
+            "zh-HK": "주문시간指接受落單的時段。到店時請確認餐廳當時的提示。"
+          },
+          "options": [
+            {
+              "id": "check-ordering-hours-1",
+              "text": {
+                "en": "When you can place an order",
+                "ja": "注文できる時間",
+                "zh-CN": "可以点餐的时段",
+                "zh-TW": "可以點餐的時段",
+                "zh-HK": "可以落單的時段"
+              }
+            },
+            {
+              "id": "check-ordering-hours-2",
+              "text": {
+                "en": "The total bill",
+                "ja": "お会計の合計金額",
+                "zh-CN": "账单总金额",
+                "zh-TW": "帳單總金額",
+                "zh-HK": "帳單總金額"
+              }
+            },
+            {
+              "id": "check-ordering-hours-3",
+              "text": {
+                "en": "Your reservation time",
+                "ja": "予約した時間",
+                "zh-CN": "你的预约时间",
+                "zh-TW": "你的預約時間",
+                "zh-HK": "你的預約時間"
+              }
+            }
+          ],
+          "correctOptionId": "check-ordering-hours-1",
+          "shuffleOptions": true
         }
       ]
     }

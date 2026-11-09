@@ -23,7 +23,7 @@
 |---|---|---|
 | 콘텐츠 | 63개 고유 표현·이미지 25장(사진 23장·메뉴 2장), 학습에 쓰는 이미지는 24장 | 60표현 수량 목표 충족. 독립 검수·녹음은 미완료 |
 | 묶음 | 기존 7묶음 유지 + 기차표 9 / 역 안내판 7 / 공원 6 / 카페 선택 6 / 메뉴 재료 6개 | 공항버스는 같은 ID로 공유. 묶음 수 합계는 고유 표현 수와 다름 |
-| 음성 | 기기 한국어 TTS | 검수 녹음 없음. 기기 음성이 없으면 재생 불가, 오프라인 음성은 기기에 의존 |
+| 음성 | 타입캐스트 은경 MP3 81개 내장 | 내장 음성은 오프라인 재생. 파일이 없는 표현만 기기 한국어 TTS 사용. 발음 품질 별도 검수 필요 |
 | 저장 | schema=1 단일 localStorage 레코드 | 계정·서버·기기 간 동기화·백업 복원 없음 |
 | 결제 | pass boolean으로 체험 전환 | 실제 결제·구매 복원·만료 검증 없음 |
 | 계측 | 평가·되돌리기 이벤트 | 전체 파일럿 행동 이벤트·제품 효과 측정 없음 |
@@ -188,3 +188,11 @@ Home에는 3개 추천만 표시한다. 새 표현이 있는 묶음을 우선하
 ### 0.10.9 nubigo 브랜드
 
 브랜드 표시와 HTML 제목·파비콘·Android 이름/아이콘/시작 테마를 nubigo로 맞춘다. 앱 ID·저장 키·schema·통신 이름은 기존 값으로 유지해 브랜드 변경이 기록 초기화로 이어지지 않게 한다. 로고 원본은 재생성하지 않고 승인 PNG를 보관한다. `npm run brand:build`는 Pillow로 외곽 투명화·크기 변환·Android 마스크 여백/단색 레이어만 내보낸다. `brand-qa.cjs`는 320/390px 로고 일치와 기존 기록을 읽는 탐색이 원문을 변경하지 않는지 확인한다.
+
+### Quiz readiness and missed-answer retry
+
+- Home shows quiz-based readiness for airport, transport and everyday essentials; the travel plan shows all packs. Counts use each expression's latest recorded quiz answer, not swipe ratings. The same expression contributes to every relevant pack.
+- Legacy records retain their learning history. Only answers in a retained quiz can be backfilled; older swipe-only history is not treated as a correct quiz answer.
+- Completed quiz results offer missed-answer retry through Turtle Pass, consistent with existing review access. A retry contains only the latest attempt's incorrect questions, preserves the initial score, resumes after reload and updates readiness.
+- A retry cannot consume another daily session or award another leaf/calendar completion. Spaced review remains scheduled after a corrected error.
+- QA: `prototype/readiness-retry-qa.cjs` covers free/pass access, quiz completion, retry persistence, quota/reward invariants, original scores and five-language narrow layouts. Build web assets before running with Playwright available.

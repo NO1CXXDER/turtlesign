@@ -51,6 +51,8 @@ class ContentCatalogTests(unittest.TestCase):
             'unknown pack expression': lambda c: c['bundles'][0]['expressions'].append('exp_999'),
             'duplicate pack expression': lambda c: c['bundles'][0]['expressions'].append(c['bundles'][0]['expressions'][0]),
             'unknown cover': lambda c: c['bundles'][0].update(coverImageId='photo-999.jpg'),
+            'unknown category': lambda c: c['bundles'][0].update(category='unknown'),
+            'missing category': lambda c: c['bundles'][0].pop('category'),
             'duplicate pack ID': lambda c: c['bundles'].append(copy.deepcopy(c['bundles'][0])),
             'uncovered card': lambda c: c['cards'].append(dict(c['cards'][0], id='exp_999')),
         }
