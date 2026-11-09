@@ -196,3 +196,11 @@ Home에는 3개 추천만 표시한다. 새 표현이 있는 묶음을 우선하
 - Completed quiz results offer missed-answer retry through Turtle Pass, consistent with existing review access. A retry contains only the latest attempt's incorrect questions, preserves the initial score, resumes after reload and updates readiness.
 - A retry cannot consume another daily session or award another leaf/calendar completion. Spaced review remains scheduled after a corrected error.
 - QA: `prototype/readiness-retry-qa.cjs` covers free/pass access, quiz completion, retry persistence, quota/reward invariants, original scores and five-language narrow layouts. Build web assets before running with Playwright available.
+
+### Connected journey
+
+Home → Explore journey → Start mission opens “Your first journey in Korea”: Airport (terminal/destination), Train (ticket machine/platform), Near your stay (exit/convenience store). Six real-photo questions form an imagined trip; this is not live navigation or a verified route to accommodation.
+
+The three chapter labels and turtle path stay visible while answering. Wrong answers do not advance the turtle; correct answers advance one stop. Completing a chapter reveals the next stop. Existing mission snapshots preserve interrupted journeys, and filtered review keeps only the relevant chapters. The basic mission consumes one free daily session; existing pass and one-leaf-per-day policies remain unchanged.
+
+`prototype/connected-journey-qa.cjs` verifies all five locales, chapter transitions, movement, reload/resume, quota, rewards and filtered review. `test_mission_catalog.py` rejects invalid chapter order and missing translations. Native-speaker review is still pending.

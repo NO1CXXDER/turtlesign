@@ -481,3 +481,13 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .readiness-row progress::-webkit-progress-bar{background:#e9efdf;border-radius:999px}
 .readiness-row progress::-webkit-progress-value{background:#58bd00;border-radius:999px}
 .readiness-row progress::-moz-progress-bar{background:#58bd00;border-radius:999px}
+
+.journey-entry{margin:18px 0;padding:16px;border:2px solid #dbe8ce;border-radius:22px;background:#f5faee}
+.journey-entry h3{margin:0 0 6px}.journey-entry>.btn{width:100%;white-space:normal}
+.journey-chapters{display:flex;list-style:none;gap:8px;padding:0;margin:16px 0;align-items:stretch}
+.journey-chapters li{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#637357;font-size:12px;line-height:1.4;padding:8px 3px;border-bottom:3px solid #dce6d3}
+.journey-chapters li>span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#edf3e5;border:1px solid #b7cba3;font-weight:800}
+.journey-chapters li strong{overflow-wrap:anywhere}.journey-chapters .current{border-color:#58bd00;color:#315b19}.journey-chapters .current>span,.journey-chapters .done>span{background:#d5f4b6;color:#315b19}.journey-chapters .done{border-color:#8ac95e}
+.journey-transition{margin:14px 0;padding:14px;border-radius:16px;background:#edf8df;border:1px solid #badb9c}.journey-transition p{margin:5px 0 0}
+
+.journey-map{flex-shrink:0;padding:0 22px;background:#fff;border-bottom:1px solid #e7eddf}.journey-map .journey-chapters{margin:0 0 8px}.journey-map .mission-route{margin:8px 12px 4px}.journey-map .mission-route p{margin:4px 0;font-size:11px}

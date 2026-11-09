@@ -29,10 +29,20 @@ class MissionContractTests(unittest.TestCase):
 
     def test_session_expansion(self):
         rows={m['id']:m for m in self.data['missions']}
-        self.assertEqual(len(rows),6)
-        self.assertEqual(sum(len(m['steps']) for m in rows.values()),32)
+        self.assertEqual(len(rows),7)
+        self.assertEqual(sum(len(m['steps']) for m in rows.values()),38)
         for name,count,category,access in [('train-ticket-trip',6,'travel','pass'),('cafe-ordering',5,'food','pass'),('everyday-stops',5,'daily','basic'),('restaurant-ordering',5,'food','pass')]:
             self.assertEqual((len(rows[name]['steps']),rows[name]['category'],rows[name]['access']),(count,category,access))
+
+    def test_connected_journey_chapters(self):
+        mission=next(m for m in self.data['missions'] if m['id']=='arrival-to-neighborhood')
+        self.assertEqual([s['chapterId'] for s in mission['steps']],['airport','airport','rail','rail','stay','stay'])
+        broken=copy.deepcopy(self.data)
+        broken['missions'][-1]['steps'][0]['chapterId']='stay'
+        with self.assertRaises(ValueError): validate_missions(broken,self.pack)
+        broken=copy.deepcopy(self.data)
+        del broken['missions'][-1]['chapters'][0]['title']['ja']
+        with self.assertRaises(ValueError): validate_missions(broken,self.pack)
 
     def test_rejects_broken_content(self):
         def wrong_category(m): m['category']='unknown'

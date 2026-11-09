@@ -858,7 +858,11 @@
     "First attempt: {0} / {1}": "初回：{0} / {1}",
     "Retry: {0} / {1}": "再挑戦：{0} / {1}",
     "All missed signs corrected.": "間違えた標識をすべて正解できました。",
-    "Finish retry": "再挑戦を終了"
+    "Finish retry": "再挑戦を終了",
+    "Connected journey": "つながる旅の練習",
+    "Explore journey": "旅の練習を見る",
+    "Stage complete": "この区間をクリア",
+    "Next stop": "次の目的地"
   },
   "zh-CN": {
     "Home": "首页",
@@ -1719,7 +1723,11 @@
     "First attempt: {0} / {1}": "首次答题：{0} / {1}",
     "Retry: {0} / {1}": "重做结果：{0} / {1}",
     "All missed signs corrected.": "所有错题都答对了。",
-    "Finish retry": "完成重做"
+    "Finish retry": "完成重做",
+    "Connected journey": "连贯旅程练习",
+    "Explore journey": "查看旅程",
+    "Stage complete": "本阶段完成",
+    "Next stop": "下一站"
   },
   "zh-TW": {
     "Home": "首頁",
@@ -2580,7 +2588,11 @@
     "First attempt: {0} / {1}": "首次作答：{0} / {1}",
     "Retry: {0} / {1}": "重做結果：{0} / {1}",
     "All missed signs corrected.": "所有錯題都答對了。",
-    "Finish retry": "完成重做"
+    "Finish retry": "完成重做",
+    "Connected journey": "連貫旅程練習",
+    "Explore journey": "查看旅程",
+    "Stage complete": "本階段完成",
+    "Next stop": "下一站"
   },
   "zh-HK": {
     "Home": "首頁",
@@ -3441,6 +3453,10 @@
     "First attempt: {0} / {1}": "首次答題：{0} / {1}",
     "Retry: {0} / {1}": "重做結果：{0} / {1}",
     "All missed signs corrected.": "所有錯題都答對了。",
-    "Finish retry": "完成重做"
+    "Finish retry": "完成重做",
+    "Connected journey": "連貫旅程練習",
+    "Explore journey": "查看旅程",
+    "Stage complete": "本階段完成",
+    "Next stop": "下一站"
   }
 }

@@ -49,6 +49,11 @@ const NubigoMissions=(()=>{
    const localized=v=>check(obj(v)&&['en','ja','zh-CN','zh-TW','zh-HK'].every(l=>typeof v[l]==='string'&&v[l].length>0));
    for(const k of ['title','scopeNote','completion','goal'])localized(m[k]);
    check(Array.isArray(s.answers)&&s.answers.length===m.steps.length&&Number.isInteger(s.cursor)&&s.cursor>=0&&s.cursor<s.answers.length);
+   if(m.chapters!==undefined){
+    check(Array.isArray(m.chapters)&&m.chapters.length>0&&m.chapters.length<=6);
+    const ids=m.chapters.map(c=>c.id);check(ids.every(id=>typeof id==='string'&&id.length>0)&&new Set(ids).size===ids.length);m.chapters.forEach(c=>localized(c.title));
+    const positions=m.steps.map(step=>ids.indexOf(step.chapterId));check(positions.every((v,i)=>v>=0&&(i===0||v>=positions[i-1])));
+   }
    const ids=new Set();m.steps.forEach((step,i)=>{check(obj(step)&&typeof step.id==='string'&&!ids.has(step.id));ids.add(step.id);check(knownIds.has(step.expressionId)&&expressionImages?.get(step.expressionId)?.has(step.imageId));
     for(const k of ['photoContext','situation','question','hint','explanation'])localized(step[k]);
     check(Array.isArray(step.target)&&step.target.length===4&&step.target.every(v=>typeof v==='number'&&Number.isFinite(v)));const [x,y,w,h]=step.target;check(x>=0&&y>=0&&w>0&&h>0&&x+w<=1&&y+h<=1);

@@ -24,6 +24,12 @@ def validate_missions(data, pack):
         check(isinstance(m.get('prerequisites'),list),'Prerequisites')
         for key in ['title','goal','scopeNote','completion']:translations(m.get(key),key)
         check(isinstance(m.get('steps'),list) and len(m['steps'])>=1,'Steps')
+        if 'chapters' in m:
+            chapters=m['chapters'];check(isinstance(chapters,list) and 1<=len(chapters)<=6,'Journey chapters')
+            chapter_ids=[c.get('id') for c in chapters];check(all(chapter_ids) and len(set(chapter_ids))==len(chapter_ids),'Chapter IDs')
+            for c in chapters:translations(c.get('title'),'Chapter title')
+            sequence=[s.get('chapterId') for s in m['steps']];check(all(c in chapter_ids for c in sequence),'Unknown chapter')
+            positions=[chapter_ids.index(c) for c in sequence];check(positions==sorted(positions) and set(sequence)==set(chapter_ids),'Chapter sequence')
         steps=set()
         for index,s in enumerate(m['steps']):
             check(s.get('id') and s['id'] not in steps,'Step ID');steps.add(s['id'])
