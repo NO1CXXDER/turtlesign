@@ -6,7 +6,7 @@ for(const lang of ['en','ja','zh-CN','zh-TW','zh-HK']){
  await page.evaluate(lang=>{localStorage.setItem('nubigo-ui-language',lang);localStorage.setItem('sign-korean-design-v02',JSON.stringify({schema:1,onboardingDone:true,autoAudio:false,learning:{},events:[],session:null,pass:lang!=='en',daily:{},turtle:{food:0,fed:0},coachVersion:2,coachProgress:{home:3,learn:3,reward:2,review:1,dismissed:true}}));},lang);
  await page.reload();await page.locator('#launch-splash').waitFor({state:'hidden'});
  const act=async a=>page.locator(`#app [data-action="${a}"]`).first().click(),state=()=>page.evaluate(()=>SignKorean.getState());
- await page.locator('.journey-entry [data-action="mission-outline"]').click();assert.equal(await page.locator('.journey-chapters li').count(),3);await act('mission-start');
+ await page.locator('[data-home-panel="2"]').click();await page.locator('.journey-entry [data-action="mission-outline"]').click();assert.equal(await page.locator('.journey-chapters li').count(),3);await act('mission-start');
  let s=await state();assert.equal(s.missionSession.snapshot.steps.length,6);const quota=JSON.stringify(s.studyQuota),run=s.missionSession.id;
  for(let i=0;i<6;i++){
   await page.locator('.mission-option:enabled').first().waitFor();s=await state();const step=s.missionSession.snapshot.steps[i];

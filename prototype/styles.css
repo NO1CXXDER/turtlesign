@@ -491,3 +491,19 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .journey-transition{margin:14px 0;padding:14px;border-radius:16px;background:#edf8df;border:1px solid #badb9c}.journey-transition p{margin:5px 0 0}
 
 .journey-map{flex-shrink:0;padding:0 22px;background:#fff;border-bottom:1px solid #e7eddf}.journey-map .journey-chapters{margin:0 0 8px}.journey-map .mission-route{margin:8px 12px 4px}.journey-map .mission-route p{margin:4px 0;font-size:11px}
+
+button.plan-badge{cursor:pointer;font-family:inherit}button.plan-badge:focus-visible{outline:3px solid #367f16;outline-offset:2px}
+.pass-status{padding:8px 0 16px}.pass-status h2{font-size:24px;margin:12px 0}.pass-status p,.pass-policy{font-size:12px;line-height:1.5;color:var(--muted)}
+.pass-comparison{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid #cddfbc;border-radius:16px;overflow:hidden;text-align:center;font-size:12px}
+.pass-comparison-title{text-align:left;font-size:17px;font-weight:800;line-height:1.5;margin:0 0 10px;overflow:visible}.pass-comparison th,.pass-comparison td{padding:12px 7px;overflow-wrap:anywhere;border-bottom:1px solid #dfe9d5;vertical-align:middle;line-height:1.45}
+.pass-comparison thead th{background:#edf5e3}.pass-comparison th:first-child{width:34%;text-align:left}.pass-comparison td:last-child,.pass-comparison th:last-child{background:#e8f7d8;color:#31551f;font-weight:800}.pass-comparison tbody tr:last-child>*{border-bottom:0}.pass-end-note{text-align:left;font-size:12px;line-height:1.5}.pass-end-note p{margin-bottom:0}.pass-management .bottom-cta .btn{white-space:normal}
+
+/* One home card at a time; calendar is the landing panel. */
+.home-deck{min-width:0;width:100%}.home-deck-tabs{display:flex;justify-content:center;gap:2px;margin:0 0 6px;padding:0;background:transparent}
+.home-deck-tabs button{display:grid;place-items:center;flex:none;width:32px;height:28px;min-width:0;padding:0;border:0;border-radius:12px;background:transparent;box-shadow:none}
+.home-deck-dot{display:block;width:7px;height:7px;border-radius:50%;background:#d1ddc6}
+.home-deck-tabs button[aria-selected="true"] .home-deck-dot{background:#58bd00}
+.home-deck-tabs button:focus-visible{outline:2px solid #367f16;outline-offset:1px}
+.home-deck-track{display:flex;gap:12px;align-items:flex-start;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.home-deck-track::-webkit-scrollbar{display:none}.home-deck-panel{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:3px 3px 8px;overflow:hidden}
+.home-deck-panel>.travel-readiness,.home-deck-panel>.journey-entry,.home-deck-panel>.turtle-home-card{margin:0;width:100%}

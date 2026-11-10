@@ -204,3 +204,13 @@ Home → Explore journey → Start mission opens “Your first journey in Korea�
 The three chapter labels and turtle path stay visible while answering. Wrong answers do not advance the turtle; correct answers advance one stop. Completing a chapter reveals the next stop. Existing mission snapshots preserve interrupted journeys, and filtered review keeps only the relevant chapters. The basic mission consumes one free daily session; existing pass and one-leaf-per-day policies remain unchanged.
 
 `prototype/connected-journey-qa.cjs` verifies all five locales, chapter transitions, movement, reload/resume, quota, rewards and filtered review. `test_mission_catalog.py` rejects invalid chapter order and missing translations. Native-speaker review is still pending.
+
+### Turtle Pass management
+
+The header Free/Turtle Pass badge is a keyboard-accessible button opening a single plan-management screen. It compares only the five differing benefits (daily sessions, content access, review/retry, daily leaf, growth). Settings opens the same screen. Users can start or end the preview there; ending immediately returns to Free while retaining progress, stored leaves and growth. The screen clearly states that this is a preview without payment, subscription or automatic renewal. Production billing/cancellation is not implemented.
+
+`prototype/pass-management-qa.cjs` covers badge/settings entry, start/end/restart, persisted state, unchanged leaf/growth data and all five locales at 320px width.
+
+### Home horizontal overview
+
+Home displays Calendar (default), Travel readiness, and Connected journey as horizontally snapping panels instead of stacked cards. Swipe or use the three dots (with accessible labels); arrow keys, Home and End also switch panels. Offscreen panels are inert. The swipe area fills the remaining home overview space, including the blank space below short cards, and expands for taller content. Card spacing and inset padding prevent neighboring borders from appearing at fractional widths. A fresh launch selects Calendar; returning from a pack, mission preview or travel plan retains the last selected panel. Changing calendar months does not reset the selected month. Travel plan retains its full overview. `prototype/home-deck-qa.cjs` covers native touch swipe, keyboard/tabs, snap alignment, navigation and all five locales at narrow widths.

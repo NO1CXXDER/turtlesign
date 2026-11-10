@@ -26,7 +26,7 @@ const{chromium}=require('playwright'),assert=require('assert/strict'),{pathToFil
    await p.evaluate(lang=>localStorage.setItem('nubigo-ui-language',lang),lang);await p.reload();await p.locator('#launch-splash').waitFor({state:'hidden'});
    assert.equal(await p.locator('.readiness-row progress').first().getAttribute('value'),String(count));
    assert(await p.locator('.travel-readiness').evaluate(el=>el.scrollWidth<=el.clientWidth));
-   await p.setViewportSize({width:320,height:800});await p.locator('.travel-readiness').evaluate(el=>{el.closest('.scroll').scrollTop+=el.getBoundingClientRect().top-el.closest('.scroll').getBoundingClientRect().top;});await p.locator('.travel-readiness').screenshot({path:`/tmp/nubigo-readiness-${lang}.png`});
+   await p.locator('[data-home-panel="1"]').click();await p.setViewportSize({width:320,height:800});await p.locator('.travel-readiness').evaluate(el=>{el.closest('.scroll').scrollTop+=el.getBoundingClientRect().top-el.closest('.scroll').getBoundingClientRect().top;});await p.locator('.travel-readiness').screenshot({path:`/tmp/nubigo-readiness-${lang}.png`});
   }
  }
  assert.deepEqual(errors,[]);await p.close();
